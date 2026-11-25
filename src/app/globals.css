@@ -1,26 +1,333 @@
 @import "tailwindcss";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Core Velouté Stitch Color Palette */
+  --color-primary: var(--stitch-primary);
+  --color-on-primary: var(--stitch-on-primary);
+  --color-primary-container: var(--stitch-primary-container);
+  --color-on-primary-container: var(--stitch-on-primary-container);
+  --color-primary-fixed: var(--stitch-primary-fixed);
+  --color-primary-fixed-dim: var(--stitch-primary-fixed-dim);
+  --color-on-primary-fixed: var(--stitch-on-primary-fixed);
+  --color-on-primary-fixed-variant: var(--stitch-on-primary-fixed-variant);
+  --color-inverse-primary: var(--stitch-inverse-primary);
+
+  --color-secondary: var(--stitch-secondary);
+  --color-on-secondary: var(--stitch-on-secondary);
+  --color-secondary-container: var(--stitch-secondary-container);
+  --color-on-secondary-container: var(--stitch-on-secondary-container);
+  --color-secondary-fixed: var(--stitch-secondary-fixed);
+  --color-secondary-fixed-dim: var(--stitch-secondary-fixed-dim);
+  --color-on-secondary-fixed: var(--stitch-on-secondary-fixed);
+  --color-on-secondary-fixed-variant: var(--stitch-on-secondary-fixed-variant);
+
+  --color-tertiary: var(--stitch-tertiary);
+  --color-on-tertiary: var(--stitch-on-tertiary);
+  --color-tertiary-container: var(--stitch-tertiary-container);
+  --color-on-tertiary-container: var(--stitch-on-tertiary-container);
+  --color-tertiary-fixed: var(--stitch-tertiary-fixed);
+  --color-tertiary-fixed-dim: var(--stitch-tertiary-fixed-dim);
+  --color-on-tertiary-fixed: var(--stitch-on-tertiary-fixed);
+  --color-on-tertiary-fixed-variant: var(--stitch-on-tertiary-fixed-variant);
+
+  --color-surface: var(--stitch-surface);
+  --color-surface-dim: var(--stitch-surface-dim);
+  --color-surface-bright: var(--stitch-surface-bright);
+  --color-surface-container-lowest: var(--stitch-surface-container-lowest);
+  --color-surface-container-low: var(--stitch-surface-container-low);
+  --color-surface-container: var(--stitch-surface-container);
+  --color-surface-container-high: var(--stitch-surface-container-high);
+  --color-surface-container-highest: var(--stitch-surface-container-highest);
+  --color-surface-variant: var(--stitch-surface-variant);
+  --color-surface-tint: var(--stitch-surface-tint);
+  --color-on-surface: var(--stitch-on-surface);
+  --color-on-surface-variant: var(--stitch-on-surface-variant);
+  --color-inverse-surface: var(--stitch-inverse-surface);
+  --color-inverse-on-surface: var(--stitch-inverse-on-surface);
+
+  --color-background: var(--stitch-background);
+  --color-on-background: var(--stitch-on-background);
+  --color-outline: var(--stitch-outline);
+  --color-outline-variant: var(--stitch-outline-variant);
+
+  --color-error: var(--stitch-error);
+  --color-on-error: var(--stitch-on-error);
+  --color-error-container: var(--stitch-error-container);
+  --color-on-error-container: var(--stitch-on-error-container);
+
+  /* shadcn compatibility mappings */
+  --color-foreground: var(--stitch-on-surface);
+  --color-card: var(--stitch-surface-container-lowest);
+  --color-card-foreground: var(--stitch-on-surface);
+  --color-popover: var(--stitch-surface-container-lowest);
+  --color-popover-foreground: var(--stitch-on-surface);
+  --color-primary-foreground: var(--stitch-on-primary);
+  --color-secondary-foreground: var(--stitch-on-secondary);
+  --color-muted: var(--stitch-surface-container);
+  --color-muted-foreground: var(--stitch-on-surface-variant);
+  --color-accent: var(--stitch-surface-container-high);
+  --color-accent-foreground: var(--stitch-on-surface);
+  --color-destructive: var(--stitch-error);
+  --color-border: var(--stitch-outline-variant);
+  --color-input: var(--stitch-surface-container-high);
+  --color-ring: var(--stitch-primary);
+
+  /* Typography */
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+  --font-serif: var(--font-playfair), "Playfair Display", serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-heading: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+  --font-headline-xl: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+  --font-headline-lg: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+  --font-headline-md: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+  --font-headline-sm: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+  --font-body-lg: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+  --font-body-md: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+  --font-body-sm: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+  --font-label-lg: var(--font-inter), "Inter", sans-serif;
+  --font-label-md: var(--font-inter), "Inter", sans-serif;
+  --font-label-sm: var(--font-inter), "Inter", sans-serif;
+  --font-numeral-price: var(--font-inter), "Inter", monospace;
+  --font-numeral-timer: var(--font-inter), "Inter", monospace;
+
+  /* Stitch Spacing Scale */
+  --spacing-space-xs: 0.25rem;
+  --spacing-space-sm: 0.5rem;
+  --spacing-space-md: 1rem;
+  --spacing-space-lg: 1.5rem;
+  --spacing-space-xl: 2.5rem;
+  --spacing-gutter: 1rem;
+  --spacing-gutter-tablet: 1.5rem;
+  --spacing-gutter-desktop: 2rem;
+  --spacing-margin: 1rem;
+  --spacing-margin-tablet: 2rem;
+  --spacing-margin-desktop: 3rem;
+
+  /* Radii */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+  --radius-3xl: 1.5rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --radius: 0.5rem;
+  --stitch-surface: #f8f9ff;
+  --stitch-surface-dim: #cbdbf5;
+  --stitch-surface-bright: #f8f9ff;
+  --stitch-surface-container-lowest: #ffffff;
+  --stitch-surface-container-low: #eff4ff;
+  --stitch-surface-container: #e5eeff;
+  --stitch-surface-container-high: #dce9ff;
+  --stitch-surface-container-highest: #d3e4fe;
+  --stitch-surface-variant: #d3e4fe;
+  --stitch-surface-tint: #9d4300;
+  --stitch-on-surface: #0b1c30;
+  --stitch-on-surface-variant: #584237;
+  --stitch-inverse-surface: #213145;
+  --stitch-inverse-on-surface: #eaf1ff;
+
+  --stitch-background: #f8f9ff;
+  --stitch-on-background: #0b1c30;
+  --stitch-outline: #8c7164;
+  --stitch-outline-variant: #e0c0b1;
+
+  --stitch-primary: #9d4300;
+  --stitch-on-primary: #ffffff;
+  --stitch-primary-container: #f97316;
+  --stitch-on-primary-container: #582200;
+  --stitch-primary-fixed: #ffdbca;
+  --stitch-primary-fixed-dim: #ffb690;
+  --stitch-on-primary-fixed: #341100;
+  --stitch-on-primary-fixed-variant: #783200;
+  --stitch-inverse-primary: #ffb690;
+
+  --stitch-secondary: #565e74;
+  --stitch-on-secondary: #ffffff;
+  --stitch-secondary-container: #dae2fd;
+  --stitch-on-secondary-container: #5c647a;
+  --stitch-secondary-fixed: #dae2fd;
+  --stitch-secondary-fixed-dim: #bec6e0;
+  --stitch-on-secondary-fixed: #131b2e;
+  --stitch-on-secondary-fixed-variant: #3f465c;
+
+  --stitch-tertiary: #006c49;
+  --stitch-on-tertiary: #ffffff;
+  --stitch-tertiary-container: #00b07a;
+  --stitch-on-tertiary-container: #003b26;
+  --stitch-tertiary-fixed: #6ffbbe;
+  --stitch-tertiary-fixed-dim: #4edea3;
+  --stitch-on-tertiary-fixed: #002113;
+  --stitch-on-tertiary-fixed-variant: #005236;
+
+  --stitch-error: #ba1a1a;
+  --stitch-on-error: #ffffff;
+  --stitch-error-container: #ffdad6;
+  --stitch-on-error-container: #93000a;
+}
+
+.dark {
+  --stitch-surface: #121110;
+  --stitch-surface-dim: #121110;
+  --stitch-surface-bright: #2b2723;
+  --stitch-surface-container-lowest: #171614;
+  --stitch-surface-container-low: #1a1816;
+  --stitch-surface-container: #23201d;
+  --stitch-surface-container-high: #2c2824;
+  --stitch-surface-container-highest: #332e29;
+  --stitch-surface-variant: #2b2723;
+  --stitch-surface-tint: #e2632b;
+  --stitch-on-surface: #f5f0e6;
+  --stitch-on-surface-variant: #a89f91;
+  --stitch-inverse-surface: #f5f0e6;
+  --stitch-inverse-on-surface: #121110;
+
+  --stitch-background: #121110;
+  --stitch-on-background: #f5f0e6;
+  --stitch-outline: #60564d;
+  --stitch-outline-variant: #3d3731;
+
+  --stitch-primary: #e2632b;
+  --stitch-on-primary: #ffffff;
+  --stitch-primary-container: #c24b18;
+  --stitch-on-primary-container: #fff5f2;
+  --stitch-primary-fixed: #ffdbcf;
+  --stitch-primary-fixed-dim: #ffb59b;
+  --stitch-on-primary-fixed: #380d00;
+  --stitch-on-primary-fixed-variant: #812900;
+  --stitch-inverse-primary: #a03400;
+
+  --stitch-secondary: #a89f91;
+  --stitch-on-secondary: #ffffff;
+  --stitch-secondary-container: #2d2926;
+  --stitch-on-secondary-container: #cdc5c3;
+  --stitch-secondary-fixed: #e9e1df;
+  --stitch-secondary-fixed-dim: #cdc5c3;
+  --stitch-on-secondary-fixed: #1e1b1a;
+  --stitch-on-secondary-fixed-variant: #4b4644;
+
+  --stitch-tertiary: #4ade80;
+  --stitch-on-tertiary: #ffffff;
+  --stitch-tertiary-container: #274834;
+  --stitch-on-tertiary-container: #bceecb;
+  --stitch-tertiary-fixed: #bceecb;
+  --stitch-tertiary-fixed-dim: #a0d2b0;
+  --stitch-on-tertiary-fixed: #002110;
+  --stitch-on-tertiary-fixed-variant: #214f36;
+
+  --stitch-error: #f87171;
+  --stitch-on-error: #ffffff;
+  --stitch-error-container: #561a1a;
+  --stitch-on-error-container: #ffdad6;
+}
+
+/* Exact Stitch Typography Utility Classes */
+.text-headline-xl {
+  font-family: var(--font-heading);
+  font-size: 48px;
+  line-height: 56px;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+
+.text-headline-lg {
+  font-family: var(--font-heading);
+  font-size: 36px;
+  line-height: 44px;
+  letter-spacing: -0.015em;
+  font-weight: 500;
+}
+
+.text-headline-md {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+}
+
+.text-headline-sm {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+}
+
+.text-body-lg {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 400;
+}
+
+.text-body-md {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 24px;
+  font-weight: 400;
+}
+
+.text-body-sm {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 400;
+}
+
+.text-label-lg {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.text-label-md {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+}
+
+.text-label-sm {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 14px;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--stitch-surface);
+    color: var(--stitch-on-surface);
+    font-family: var(--font-sans);
+  }
+  * {
+    border-color: var(--stitch-outline-variant);
+    outline-color: oklch(from var(--stitch-primary) l c h / 50%);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
 }

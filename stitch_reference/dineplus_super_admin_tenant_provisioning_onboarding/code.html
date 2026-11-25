@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-surface-variant": "#584237", "on-error": "#ffffff", "on-background": "#0b1c30", "primary-fixed": "#ffdbca", "surface": "#f8f9ff", "secondary-fixed": "#dae2fd", "background": "#f8f9ff", "surface-container-low": "#eff4ff", "primary": "#9d4300", "on-surface": "#0b1c30", "surface-tint": "#9d4300", "tertiary": "#006c49", "secondary-container": "#dae2fd", "on-primary-container": "#582200", "surface-container-lowest": "#ffffff", "inverse-on-surface": "#eaf1ff", "on-error-container": "#93000a", "primary-fixed-dim": "#ffb690", "tertiary-fixed": "#6ffbbe", "on-tertiary-container": "#003b26", "inverse-primary": "#ffb690", "on-secondary": "#ffffff", "on-secondary-container": "#5c647a", "tertiary-container": "#00b07a", "on-secondary-fixed-variant": "#3f465c", "on-tertiary": "#ffffff", "surface-container": "#e5eeff", "outline-variant": "#e0c0b1", "on-primary-fixed-variant": "#783200", "error": "#ba1a1a", "secondary": "#565e74", "on-secondary-fixed": "#131b2e", "on-primary": "#ffffff", "secondary-fixed-dim": "#bec6e0", "inverse-surface": "#213145", "surface-bright": "#f8f9ff", "primary-container": "#f97316", "on-tertiary-fixed": "#002113", "surface-container-high": "#dce9ff", "on-tertiary-fixed-variant": "#005236", "surface-variant": "#d3e4fe", "on-primary-fixed": "#341100", "error-container": "#ffdad6", "surface-container-highest": "#d3e4fe", "tertiary-fixed-dim": "#4edea3", "outline": "#8c7164", "surface-dim": "#cbdbf5" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-xl": "2.5rem", "space-xs": "0.25rem", "space-sm": "0.5rem", "margin": "2rem", "gutter-mobile": "1rem", "gutter": "1.5rem", "space-lg": "1.5rem", "space-md": "1rem", "margin-mobile": "1rem" }, "fontFamily": { "label-lg": ["Inter"], "numeral-price": ["Inter"], "headline-sm": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "label-sm": ["Inter"], "body-md": ["Plus Jakarta Sans"], "label-md": ["Inter"], "display-lg": ["Plus Jakarta Sans"], "numeral-timer": ["Inter"], "body-sm": ["Plus Jakarta Sans"], "display-lg-mobile": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "headline-xl": ["Plus Jakarta Sans"], "headline-xl-mobile": ["Plus Jakarta Sans"], "title-md": ["Plus Jakarta Sans"] }, "fontSize": { "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }], "numeral-price": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }], "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }], "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "700" }], "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }], "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }], "numeral-timer": ["13px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }], "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }], "display-lg-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "800" }], "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "headline-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700" }], "headline-xl-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.015em", "fontWeight": "700" }], "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }] } } } };</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased min-h-screen"><aside class="fixed left-0 top-0 h-screen w-72 bg-inverse-surface text-inverse-on-surface z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.06)]"><div class="flex flex-col h-full overflow-y-auto"><div class="px-6 py-5 flex items-center gap-3 bg-inverse-surface"><div class="w-9 h-9 rounded-xl bg-primary-container flex items-center justify-center shadow-sm"><span class="material-symbols-outlined text-on-primary-container text-[20px]">restaurant_menu</span></div><div class="flex flex-col"><div class="flex items-center gap-2"><span class="font-headline-sm text-title-md text-surface-container-lowest font-bold tracking-tight">DinePlus</span><span class="px-1.5 py-0.5 rounded bg-primary text-on-primary font-label-sm text-label-sm uppercase tracking-wider">Super Admin</span></div><span class="font-label-sm text-label-sm text-surface-dim uppercase tracking-wider font-semibold">Platform Command Center</span></div></div><div class="px-4 py-2"><div class="p-3 rounded-xl bg-surface-container-highest/10 flex items-center justify-between"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-tertiary-container animate-pulse"></span><span class="font-label-sm text-label-sm text-tertiary-fixed font-bold uppercase tracking-wider">Production v4.8.2</span></div><span class="font-numeral-timer text-numeral-timer text-surface-dim">p95: 18ms</span></div></div><nav class="flex-1 px-3 py-2 space-y-6" data-active-classes="bg-primary-container text-on-primary-container font-label-lg rounded-xl shadow-sm"><div class="space-y-1"><p class="px-3 font-label-sm text-label-sm font-bold uppercase tracking-wider text-surface-dim/70">Platform Pulse</p><a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-label-lg text-label-lg text-surface-dim hover:bg-surface-container-highest/20 hover:text-surface-container-lowest transition-colors" data-path="overview-and-metrics" href="#"><span class="material-symbols-outlined text-[20px]">analytics</span><span>Overview &amp; Metrics</span></a><a class="flex items-center justify-between px-3 py-2.5 rounded-xl font-label-lg text-label-lg text-surface-dim hover:bg-surface-container-highest/20 hover:text-surface-container-lowest transition-colors" data-path="tenant-directory" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">store</span><span>Tenant Directory</span></div><span class="px-2 py-0.5 rounded-full bg-surface-container-highest/20 font-label-sm text-label-sm text-surface-container-lowest">1,420</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-label-lg text-label-lg text-surface-dim hover:bg-surface-container-highest/20 hover:text-surface-container-lowest transition-colors" data-path="subscription-plans-and-mrr" href="#"><span class="material-symbols-outlined text-[20px]">monetization_on</span><span>Subscription Plans &amp; MRR</span></a><a class="flex items-center justify-between px-3 py-2.5 rounded-xl font-label-lg text-label-lg text-surface-dim hover:bg-surface-container-highest/20 hover:text-surface-container-lowest transition-colors" data-path="global-order-stream" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">stream</span><span>Global Order Stream</span></div><span class="flex h-2 w-2 relative"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-container opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-primary-container"></span></span></a></div><div class="space-y-1"><p class="px-3 font-label-sm text-label-sm font-bold uppercase tracking-wider text-surface-dim/70">Financials &amp; Billing</p><a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-label-lg text-label-lg text-surface-dim hover:bg-surface-container-highest/20 hover:text-surface-container-lowest transition-colors" data-path="stripe-connect-and-payouts" href="#"><span class="material-symbols-outlined text-[20px]">account_balance</span><span>Stripe Connect &amp; Payouts</span></a><a class="flex items-center justify-between px-3 py-2.5 rounded-xl font-label-lg text-label-lg text-surface-dim hover:bg-surface-container-highest/20 hover:text-surface-container-lowest transition-colors" data-path="invoices-and-failed-charges" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">receipt_long</span><span>Invoices &amp; Failed Charges</span></div><span class="px-2 py-0.5 rounded-full bg-error-container font-label-sm text-label-sm text-on-error-container">3 alert</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-label-lg text-label-lg text-surface-dim hover:bg-surface-container-highest/20 hover:text-surface-container-lowest transition-colors" data-path="plan-tiers-and-add-ons" href="#"><span class="material-symbols-outlined text-[20px]">layers</span><span>Plan Tiers &amp; Add-ons</span></a></div><div class="space-y-1"><p class="px-3 font-label-sm text-label-sm font-bold uppercase tracking-wider text-surface-dim/70">Infrastructure &amp; Ops</p><a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-label-lg text-label-lg text-surface-dim hover:bg-surface-container-highest/20 hover:text-surface-container-lowest transition-colors" data-path="system-health-and-api-latency" href="#"><span class="material-symbols-outlined text-[20px]">monitor_heart</span><span>System Health &amp; API Latency</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-label-lg text-label-lg text-surface-dim hover:bg-surface-container-highest/20 hover:text-surface-container-lowest transition-colors" data-path="multi-tenant-isolation-and-db" href="#"><span class="material-symbols-outlined text-[20px]">database</span><span>Multi-Tenant Isolation &amp; DB</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-label-lg text-label-lg text-surface-dim hover:bg-surface-container-highest/20 hover:text-surface-container-lowest transition-colors" data-path="audit-logs-and-compliance" href="#"><span class="material-symbols-outlined text-[20px]">verified_user</span><span>Audit Logs &amp; Compliance</span></a></div></nav></div><div class="p-4 bg-inverse-surface/90 m-3 rounded-xl shadow-[0_1px_8px_rgba(0,0,0,0.12)] space-y-3"><div class="flex items-center justify-between"><span class="font-label-sm text-label-sm text-surface-dim uppercase tracking-wider">Platform Telemetry</span><span class="inline-flex items-center gap-1 font-numeral-timer text-numeral-timer text-tertiary-fixed"><span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed"></span>Live</span></div><div class="space-y-1.5"><div class="flex justify-between items-center text-surface-dim font-body-sm text-body-sm"><span>Today's API Load</span><span class="text-surface-container-lowest font-numeral-timer text-numeral-timer font-bold">4.8M calls</span></div><div class="flex justify-between items-center text-surface-dim font-body-sm text-body-sm"><span>Global Uptime</span><span class="text-tertiary-fixed font-numeral-timer text-numeral-timer font-bold">99.98%</span></div></div><div class="pt-2 flex items-center justify-between text-surface-dim font-label-sm text-label-sm"><a class="hover:text-surface-container-lowest transition-colors flex items-center gap-1" href="#"><span class="material-symbols-outlined text-[16px]">menu_book</span>Docs</a><button class="px-2 py-1 rounded bg-surface-container-highest/20 text-surface-container-lowest hover:bg-error/30 hover:text-on-error transition-colors flex items-center gap-1 font-label-sm text-label-sm"><span class="material-symbols-outlined text-[14px]">power_settings_new</span>Maint Mode</button></div></div></aside><div class="pl-72 flex flex-col min-h-screen"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-8"><div class="flex items-center gap-6 flex-1 max-w-2xl"><div class="relative w-full"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span><input class="w-full pl-10 pr-12 py-2 rounded-xl bg-surface-container-low text-on-surface placeholder:text-on-surface-variant/60 font-body-md text-body-md focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Search restaurants, owners, tenant ID, Stripe subscription ID... ⌘K" type="text"/><span class="absolute right-3 top-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded bg-surface-container-high font-label-sm text-label-sm text-on-surface-variant font-semibold">⌘K</span></div></div><div class="flex items-center gap-5"><div class="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-low font-label-sm text-label-sm"><span class="w-2 h-2 rounded-full bg-tertiary"></span><span class="text-on-surface font-semibold">All Services Operational</span><span class="text-on-surface-variant">•</span><span class="text-on-surface-variant font-numeral-timer text-numeral-timer">99.98% Uptime</span><span class="text-on-surface-variant">•</span><span class="text-tertiary font-semibold">Webhooks Synced</span></div><div class="relative"><button class="relative p-2 rounded-full hover:bg-surface-container-low text-on-surface-variant hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-primary-container ring-2 ring-surface"></span></button></div><div class="flex items-center gap-3 pl-2"><div class="flex flex-col text-right hidden sm:flex"><span class="font-label-lg text-label-lg text-on-surface leading-tight font-bold">Alex Vance</span><span class="font-label-sm text-label-sm text-on-surface-variant">Chief Platform Architect</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 w-full pt-16 bg-surface px-8 py-6"><div class="flex flex-col w-full">
+<!-- Interactive Modal Container: Automated Restaurant Provisioning Engine -->
+<div class="fixed inset-0 z-50 flex items-center justify-center p-4 lg:p-6 bg-inverse-surface/60 backdrop-blur-md transition-opacity duration-300" id="provision-modal-backdrop">
+<div class="relative w-full max-w-4xl max-h-[92vh] flex flex-col bg-surface-container-lowest rounded-xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+<!-- Modal Top Bar -->
+<div class="flex items-center justify-between px-7 py-5 bg-surface-container-lowest border-b border-surface-container">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[24px]">rocket_launch</span>
+</div>
+<div>
+<div class="flex items-center gap-2.5">
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">Automated Restaurant Provisioning Engine</h2>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-container/15 text-tertiary font-label-sm text-label-sm font-bold uppercase tracking-wider flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>
+                Instant Pipeline
+              </span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary">Zero-downtime multi-tenant DB isolation, encrypted keys &amp; owner invite orchestration</p>
+</div>
+</div>
+<button class="p-2 rounded-lg text-secondary hover:text-on-surface hover:bg-surface-container-low transition-colors" onclick="document.getElementById('provision-modal-backdrop').classList.add('hidden')" title="Close modal">
+<span class="material-symbols-outlined text-[22px]">close</span>
+</button>
+</div>
+<!-- Stepper Indicator -->
+<div class="px-7 py-3 bg-surface-container-low/60 border-b border-surface-container flex items-center justify-between overflow-x-auto gap-4">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm font-bold flex items-center justify-center">1</span>
+<span class="font-label-md text-label-md font-bold text-on-surface">Identity &amp; Routing</span>
+</div>
+<div class="h-0.5 w-8 bg-primary-container/40"></div>
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm font-bold flex items-center justify-center">2</span>
+<span class="font-label-md text-label-md font-bold text-on-surface">Tenant Owner</span>
+</div>
+<div class="h-0.5 w-8 bg-primary-container/40"></div>
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm font-bold flex items-center justify-center">3</span>
+<span class="font-label-md text-label-md font-bold text-on-surface">Tier &amp; Limits</span>
+</div>
+<div class="h-0.5 w-8 bg-primary-container/40"></div>
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-full bg-primary text-on-primary font-label-sm text-label-sm font-bold flex items-center justify-center ring-2 ring-primary/20">4</span>
+<span class="font-label-md text-label-md font-bold text-primary">Provisioning Tasks</span>
+</div>
+</div>
+<!-- Modal Body (Scrollable Multi-Section Form) -->
+<div class="flex-1 overflow-y-auto px-7 py-6 space-y-6">
+<!-- Step 1: Restaurant Identity & Slug -->
+<div class="p-5 rounded-xl bg-surface-container-lowest shadow-sm border border-surface-container/70 space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">storefront</span>
+<h3 class="font-title-md text-title-md text-on-surface font-bold">1. Restaurant Identity &amp; Tenant Routing</h3>
+</div>
+<span class="font-label-sm text-label-sm text-secondary uppercase font-semibold">Tenant Partition Level: Isolated</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div>
+<label class="block font-label-sm text-label-sm font-bold text-secondary uppercase tracking-wider mb-1.5">Restaurant Legal Name</label>
+<input class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20 outline-none transition-all font-semibold" placeholder="e.g. Blue Fin Sushi Bar" type="text" value="The Copper Pan Bistro"/>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm font-bold text-secondary uppercase tracking-wider mb-1.5">Cuisine &amp; Brand Category</label>
+<select class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20 outline-none transition-all font-semibold">
+<option selected="">Fine Dining / European Contemporary</option>
+<option>Artisanal Bakery &amp; Cafe</option>
+<option>Authentic Italian Trattoria</option>
+<option>Japanese Ramen Bar &amp; Izakaya</option>
+<option>Fast-Casual Street Food</option>
+</select>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm font-bold text-secondary uppercase tracking-wider mb-1.5">Unique Tenant Slug &amp; Subdomain</label>
+<div class="flex items-center">
+<span class="px-3 py-2.5 bg-surface-container-high rounded-l-lg font-numeral-timer text-numeral-timer text-secondary font-semibold">https://</span>
+<input class="flex-1 px-3 py-2.5 bg-surface-container-low text-primary font-numeral-timer text-numeral-timer font-bold focus:bg-surface-container-lowest outline-none" type="text" value="copper-pan"/>
+<span class="px-3 py-2.5 bg-surface-container-high rounded-r-lg font-numeral-timer text-numeral-timer text-secondary font-semibold">.dineplus.app</span>
+</div>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm font-bold text-secondary uppercase tracking-wider mb-1.5">System Tenant Partition ID</label>
+<div class="flex items-center justify-between px-3.5 py-2.5 rounded-lg bg-surface-container-high/40 text-on-surface font-numeral-timer text-numeral-timer font-semibold">
+<span>tenant_cp_8910_prod</span>
+<span class="flex items-center gap-1 text-tertiary font-label-sm text-label-sm font-bold">
+<span class="material-symbols-outlined text-[16px]">verified</span> Auto-Assigned
+                </span>
+</div>
+</div>
+</div>
+</div>
+<!-- Step 2: Tenant Owner & Admin Access -->
+<div class="p-5 rounded-xl bg-surface-container-lowest shadow-sm border border-surface-container/70 space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">badge</span>
+<h3 class="font-title-md text-title-md text-on-surface font-bold">2. Primary Restaurant Owner &amp; Admin Workspace</h3>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-bold">Workspace Role: Tenant Admin</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div>
+<label class="block font-label-sm text-label-sm font-bold text-secondary uppercase tracking-wider mb-1.5">Owner Full Name</label>
+<input class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20 outline-none transition-all font-semibold" placeholder="e.g. Chef John Doe" type="text" value="Jennifer Miller"/>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm font-bold text-secondary uppercase tracking-wider mb-1.5">Owner Primary Email (Sign-in)</label>
+<input class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20 outline-none transition-all font-semibold" type="email" value="jennifer@copperpanbistro.com"/>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm font-bold text-secondary uppercase tracking-wider mb-1.5">Direct Cell Phone (SMS 2FA)</label>
+<input class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20 outline-none transition-all font-semibold" type="tel" value="+1 (415) 890-2341"/>
+</div>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-low/70 flex items-center gap-2.5 text-secondary font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[18px] text-primary">info</span>
+<span>Isolated workspace credentials and RBAC tokens are created automatically. The owner receives an encrypted zero-knowledge password establishment link.</span>
+</div>
+</div>
+<!-- Step 3: Subscription & Licensing Tier -->
+<div class="p-5 rounded-xl bg-surface-container-lowest shadow-sm border border-surface-container/70 space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">credit_card</span>
+<h3 class="font-title-md text-title-md text-on-surface font-bold">3. Subscription Tier &amp; Resource Entitlements</h3>
+</div>
+<span class="font-numeral-timer text-numeral-timer text-tertiary font-bold">Stripe Connect Ready</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+<!-- Plan Option 1 -->
+<label class="relative flex flex-col p-4 rounded-xl bg-surface-container-low cursor-pointer hover:bg-surface-container transition-all">
+<input class="absolute top-4 right-4 accent-primary" name="plan_tier" type="radio"/>
+<div class="font-label-md text-label-md font-bold text-on-surface">Starter Plan</div>
+<div class="font-numeral-price text-numeral-price text-primary font-bold my-1">$79<span class="font-body-sm text-body-sm text-secondary font-normal">/mo</span></div>
+<ul class="font-body-sm text-body-sm text-secondary space-y-1 mt-2">
+<li>• Up to 15 QR Tables</li>
+<li>• 1 Kitchen Display Station</li>
+<li>• Standard Menu Engine</li>
+</ul>
+</label>
+<!-- Plan Option 2 -->
+<label class="relative flex flex-col p-4 rounded-xl bg-surface-container-low cursor-pointer hover:bg-surface-container transition-all">
+<input class="absolute top-4 right-4 accent-primary" name="plan_tier" type="radio"/>
+<div class="font-label-md text-label-md font-bold text-on-surface">Growth Plan</div>
+<div class="font-numeral-price text-numeral-price text-primary font-bold my-1">$199<span class="font-body-sm text-body-sm text-secondary font-normal">/mo</span></div>
+<ul class="font-body-sm text-body-sm text-secondary space-y-1 mt-2">
+<li>• Up to 35 QR Tables</li>
+<li>• 3 KDS Displays + Waitstaff App</li>
+<li>• Stripe Direct Payouts</li>
+</ul>
+</label>
+<!-- Plan Option 3 (Selected) -->
+<label class="relative flex flex-col p-4 rounded-xl bg-primary-fixed/30 border-2 border-primary-container cursor-pointer transition-all shadow-sm">
+<input checked="" class="absolute top-4 right-4 accent-primary" name="plan_tier" type="radio"/>
+<div class="flex items-center gap-1.5">
+<span class="font-label-md text-label-md font-bold text-on-surface">Enterprise Plan</span>
+<span class="px-1.5 py-0.5 rounded bg-primary-container text-on-primary-container font-label-sm text-label-sm font-bold">Selected</span>
+</div>
+<div class="font-numeral-price text-numeral-price text-primary font-bold my-1">$399<span class="font-body-sm text-body-sm text-secondary font-normal">/mo</span></div>
+<ul class="font-body-sm text-body-sm text-secondary space-y-1 mt-2">
+<li>• Up to 60 QR Tables &amp; Bar Nodes</li>
+<li>• Unlimited KDS + Hardware bridges</li>
+<li>• Realtime Webhook streams</li>
+</ul>
+</label>
+</div>
+</div>
+<!-- Step 4: Automated Provisioning Pipeline Checkbox indicators -->
+<div class="p-5 rounded-xl bg-surface-container-low/50 space-y-3">
+<div class="flex items-center justify-between">
+<h4 class="font-label-md text-label-md font-bold text-on-surface uppercase tracking-wider">Automated Provisioning Pipeline Runlist</h4>
+<span class="font-label-sm text-label-sm text-tertiary font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">bolt</span> Automated Worker Ready
+            </span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+<label class="flex items-start gap-3 p-3 rounded-lg bg-surface-container-lowest shadow-sm cursor-pointer">
+<input checked="" class="mt-0.5 accent-primary h-4 w-4 rounded" type="checkbox"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-on-surface">Auto-generate Tenant DB Schema &amp; Keys</span>
+<span class="font-body-sm text-body-sm text-secondary">Dedicated PostgreSQL tenant partition with AES-256 field encryption</span>
+</div>
+</label>
+<label class="flex items-start gap-3 p-3 rounded-lg bg-surface-container-lowest shadow-sm cursor-pointer">
+<input checked="" class="mt-0.5 accent-primary h-4 w-4 rounded" type="checkbox"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-on-surface">Provision Dedicated Workspace Route</span>
+<span class="font-body-sm text-body-sm text-secondary">Mounts edge domain <code class="font-numeral-timer text-primary">copper-pan.dineplus.app/admin</code></span>
+</div>
+</label>
+<label class="flex items-start gap-3 p-3 rounded-lg bg-surface-container-lowest shadow-sm cursor-pointer">
+<input checked="" class="mt-0.5 accent-primary h-4 w-4 rounded" type="checkbox"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-on-surface">Dispatch Encrypted Owner Invitation</span>
+<span class="font-body-sm text-body-sm text-secondary">48-hour secure token sent to jennifer@copperpanbistro.com</span>
+</div>
+</label>
+<label class="flex items-start gap-3 p-3 rounded-lg bg-surface-container-lowest shadow-sm cursor-pointer">
+<input checked="" class="mt-0.5 accent-primary h-4 w-4 rounded" type="checkbox"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-on-surface">Seed Default Menu &amp; QR Table Registry</span>
+<span class="font-body-sm text-body-sm text-secondary">Pre-generates 48 cryptographically signed table QR code tokens</span>
+</div>
+</label>
+</div>
+</div>
+</div>
+<!-- Modal Footer -->
+<div class="flex items-center justify-between px-7 py-4 bg-surface-container-lowest border-t border-surface-container">
+<div class="flex items-center gap-2 text-secondary font-label-md text-label-md">
+<span class="material-symbols-outlined text-tertiary text-[20px]">timer</span>
+<span>Estimated Execution Duration: <strong class="text-on-surface font-numeral-timer text-numeral-timer font-bold">~1.2 seconds</strong></span>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-5 py-2.5 rounded-full font-label-lg text-label-lg font-bold text-secondary hover:bg-surface-container-low transition-colors" onclick="document.getElementById('provision-modal-backdrop').classList.add('hidden')">
+            Cancel
+          </button>
+<button class="px-6 py-2.5 rounded-full bg-primary-container text-on-primary-container font-label-lg text-label-lg font-bold hover:brightness-105 active:scale-95 shadow-md flex items-center gap-2 transition-all" onclick="document.getElementById('provision-modal-backdrop').classList.add('hidden')">
+<span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+<span>Confirm &amp; Provision Restaurant Workspace</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Central Multi-Tenant Architecture Banner -->
+<div class="p-6 rounded-2xl bg-inverse-surface text-inverse-on-surface shadow-md relative overflow-hidden mb-6">
+<div class="absolute -right-8 -top-8 w-64 h-64 rounded-full bg-primary-container/10 blur-3xl pointer-events-none"></div>
+<div class="absolute right-40 -bottom-10 w-48 h-48 rounded-full bg-tertiary-container/15 blur-2xl pointer-events-none"></div>
+<div class="relative z-10 flex flex-col xl:flex-row xl:items-center justify-between gap-6">
+<div class="space-y-3 max-w-4xl">
+<div class="flex items-center gap-2.5">
+<span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm font-bold uppercase tracking-wider">
+            Architecture Level 0
+          </span>
+<span class="text-surface-dim font-label-sm text-label-sm uppercase tracking-wider font-semibold">
+            Central DinePlus Operator Control Plane
+          </span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-surface-container-lowest font-bold tracking-tight">
+          Restaurant Tenant Directory &amp; Automated Onboarding
+        </h1>
+<p class="font-body-md text-body-md text-surface-dim leading-relaxed">
+          Multi-Tenant Service Provider Architecture: DinePlus central operator controls tenant provisioning, tenant isolation DB partitions, automated workspace creation, and tenant owner invitations. Isolated tenant workspaces enforce complete cross-tenant boundary security.
+        </p>
+<!-- Hierarchy Breadcrumb Visualizer -->
+<div class="pt-2 flex flex-wrap items-center gap-2 text-surface-dim font-label-sm text-label-sm">
+<div class="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-surface-container-highest/20 text-surface-container-lowest font-bold">
+<span class="material-symbols-outlined text-[16px] text-primary-container">shield_person</span>
+            Platform Owner (Super Admin)
+          </div>
+<span class="material-symbols-outlined text-surface-dim text-[16px]">chevron_right</span>
+<div class="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-surface-container-highest/20 text-surface-container-lowest font-bold">
+<span class="material-symbols-outlined text-[16px] text-tertiary-fixed">domain</span>
+            Restaurant Tenants (1,428)
+          </div>
+<span class="material-symbols-outlined text-surface-dim text-[16px]">chevron_right</span>
+<div class="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-surface-container-highest/10 text-surface-dim">
+<span class="material-symbols-outlined text-[16px]">manage_accounts</span>
+            Restaurant Admins &amp; Workspaces
+          </div>
+<span class="material-symbols-outlined text-surface-dim text-[16px]">chevron_right</span>
+<div class="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-surface-container-highest/10 text-surface-dim">
+<span class="material-symbols-outlined text-[16px]">soup_kitchen</span>
+            Kitchen &amp; Waitstaff
+          </div>
+<span class="material-symbols-outlined text-surface-dim text-[16px]">chevron_right</span>
+<div class="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-surface-container-highest/10 text-surface-dim">
+<span class="material-symbols-outlined text-[16px]">qr_code_scanner</span>
+            Guest QR Diners
+          </div>
+</div>
+</div>
+<!-- Action Button to Trigger Modal -->
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+<button class="px-6 py-3.5 rounded-full bg-primary-container text-on-primary-container font-label-lg text-label-lg font-bold hover:brightness-105 active:scale-95 shadow-lg flex items-center justify-center gap-2.5 transition-all" onclick="document.getElementById('provision-modal-backdrop').classList.remove('hidden')">
+<span class="material-symbols-outlined text-[22px]">add_circle</span>
+<span>+ Provision &amp; Onboard Restaurant</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Quick Stat Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+<!-- Stat 1 -->
+<div class="p-5 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-3">
+<span class="font-label-sm text-label-sm font-bold text-secondary uppercase tracking-wider">Total Active Tenants</span>
+<div class="w-8 h-8 rounded-lg bg-tertiary-container/15 text-tertiary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">storefront</span>
+</div>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-display-lg text-headline-xl text-on-surface font-extrabold tracking-tight">1,428</span>
+<span class="font-label-sm text-label-sm font-bold text-tertiary flex items-center">
+<span class="material-symbols-outlined text-[16px]">trending_up</span> +3.1%
+        </span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary mt-1">Across 18 global culinary clusters</p>
+</div>
+<!-- Stat 2 -->
+<div class="p-5 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-3">
+<span class="font-label-sm text-label-sm font-bold text-secondary uppercase tracking-wider">Pending Owner Invites</span>
+<div class="w-8 h-8 rounded-lg bg-primary-fixed text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">forward_to_inbox</span>
+</div>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-display-lg text-headline-xl text-on-surface font-extrabold tracking-tight">14</span>
+<span class="font-label-sm text-label-sm font-bold text-primary flex items-center">
+          Awaiting Activation
+        </span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary mt-1">Avg acceptance turnaround: 4.8h</p>
+</div>
+<!-- Stat 3 -->
+<div class="p-5 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-3">
+<span class="font-label-sm text-label-sm font-bold text-secondary uppercase tracking-wider">Provisioned This Month</span>
+<div class="w-8 h-8 rounded-lg bg-secondary-container text-on-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">domain_add</span>
+</div>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-display-lg text-headline-xl text-on-surface font-extrabold tracking-tight">+42</span>
+<span class="font-label-sm text-label-sm font-bold text-tertiary flex items-center">
+          MRR Pace +$9.4k
+        </span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary mt-1">100% automated worker success rate</p>
+</div>
+<!-- Stat 4 -->
+<div class="p-5 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-3">
+<span class="font-label-sm text-label-sm font-bold text-secondary uppercase tracking-wider">Tenant Data Isolation</span>
+<div class="w-8 h-8 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+</div>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-display-lg text-headline-xl text-tertiary font-extrabold tracking-tight">100%</span>
+<span class="font-label-sm text-label-sm font-bold text-tertiary">Verified</span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary mt-1">Zero cross-tenant data bleed incidents</p>
+</div>
+</div>
+<!-- Filter & Controls Toolbar -->
+<div class="p-4 rounded-xl bg-surface-container-lowest shadow-sm mb-4 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+<!-- Left Filter Tabs -->
+<div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0">
+<button class="px-4 py-2 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md font-bold whitespace-nowrap shadow-sm">
+        All Tenants (1,428)
+      </button>
+<button class="px-4 py-2 rounded-lg bg-surface-container-low text-secondary hover:text-on-surface font-label-md text-label-md font-bold whitespace-nowrap transition-colors">
+        Active Workspaces (1,409)
+      </button>
+<button class="px-4 py-2 rounded-lg bg-surface-container-low text-secondary hover:text-on-surface font-label-md text-label-md font-bold whitespace-nowrap transition-colors flex items-center gap-1.5">
+<span>Pending Invitations</span>
+<span class="px-1.5 py-0.2 rounded-full bg-primary-fixed text-primary font-label-sm text-label-sm">14</span>
+</button>
+<button class="px-4 py-2 rounded-lg bg-surface-container-low text-secondary hover:text-on-surface font-label-md text-label-md font-bold whitespace-nowrap transition-colors flex items-center gap-1.5">
+<span>Suspended / Billing</span>
+<span class="px-1.5 py-0.2 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm">5</span>
+</button>
+</div>
+<!-- Right Search & Quick Filters -->
+<div class="flex items-center gap-3">
+<div class="relative w-full md:w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-secondary text-[18px]">search</span>
+<input class="w-full pl-9 pr-3 py-1.5 rounded-lg bg-surface-container-low font-body-sm text-body-sm text-on-surface placeholder:text-secondary focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20 outline-none transition-all" placeholder="Filter by restaurant, owner, ID..." type="text"/>
+</div>
+<select class="px-3 py-1.5 rounded-lg bg-surface-container-low text-on-surface font-label-md text-label-md font-bold outline-none cursor-pointer">
+<option>All Tiers</option>
+<option>Enterprise ($399+)</option>
+<option>Growth ($199)</option>
+<option>Starter ($79)</option>
+</select>
+<button class="p-2 rounded-lg bg-surface-container-low text-secondary hover:text-on-surface transition-colors" title="Export CSV">
+<span class="material-symbols-outlined text-[20px]">download</span>
+</button>
+</div>
+</div>
+<!-- Main Tenant Roster Table Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden mb-8">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/70 border-b border-surface-container">
+<th class="px-6 py-3.5 font-label-sm text-label-sm font-bold uppercase tracking-wider text-secondary">Restaurant &amp; Tenant ID</th>
+<th class="px-6 py-3.5 font-label-sm text-label-sm font-bold uppercase tracking-wider text-secondary">Owner &amp; Admin Status</th>
+<th class="px-6 py-3.5 font-label-sm text-label-sm font-bold uppercase tracking-wider text-secondary">Isolation &amp; Cluster</th>
+<th class="px-6 py-3.5 font-label-sm text-label-sm font-bold uppercase tracking-wider text-secondary">Active Scale</th>
+<th class="px-6 py-3.5 font-label-sm text-label-sm font-bold uppercase tracking-wider text-secondary">30D Orders &amp; GMV</th>
+<th class="px-6 py-3.5 font-label-sm text-label-sm font-bold uppercase tracking-wider text-secondary">Subscription</th>
+<th class="px-6 py-3.5 font-label-sm text-label-sm font-bold uppercase tracking-wider text-secondary text-right">Super Admin Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<!-- Row 1: The Copper Pan Bistro -->
+<tr class="hover:bg-surface-container-low/40 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3.5">
+<img class="w-10 h-10 rounded-lg object-cover shadow-xs" data-alt="Warm modern bistro dining room with copper pendant lights, wooden dining tables, and ambient warm evening lighting in an upscale restaurant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNYegH1UoGjca-LBFxvMIE4ABHKN39IPVEqOIk-M7TrUQKD2WmnQWFpvmVbapDvuRrbCfumj_57iEdj5luQBWSB73TIKGrTbX2MYcMzXBjJrDtJfknJlNnJaymfbfD6-NWWSyKtDS9vADjBdORCD794NmXrdR_XOqS1f7IrF3PlYW6nYSmeRYnjNrPpJs2QXI_VNMZlixITmF1LvjBIujiwBdv-f86TQSp53Tsl2s"/>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-title-md text-on-surface font-bold">The Copper Pan Bistro</span>
+<span class="px-1.5 py-0.5 rounded bg-tertiary-container/15 text-tertiary font-label-sm text-label-sm font-bold">Live</span>
+</div>
+<div class="flex items-center gap-2 font-numeral-timer text-body-sm text-secondary">
+<span>copper-pan.dineplus.app</span>
+<span>•</span>
+<span class="text-on-surface-variant font-mono">ID: tenant_cp_8910</span>
+</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-bold">Jennifer Miller</span>
+<span class="font-body-sm text-body-sm text-secondary">jennifer@copperpanbistro.com</span>
+<span class="inline-flex items-center gap-1 text-tertiary font-label-sm text-label-sm font-bold mt-1">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Invite Accepted (Active)
+                </span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col gap-1">
+<span class="px-2 py-0.5 rounded bg-secondary-container/70 text-on-secondary-container font-label-sm text-label-sm font-bold w-fit">
+                  Cluster: us-east-04
+                </span>
+<div class="flex items-center gap-1.5 font-numeral-timer text-numeral-timer text-secondary">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span>AES-256 Partition (14ms)</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="font-numeral-price text-numeral-price text-on-surface font-bold">48 Tables</span>
+<span class="font-body-sm text-body-sm text-secondary">4 KDS Displays</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="font-numeral-price text-numeral-price text-on-surface font-bold">$148,290</span>
+<span class="font-body-sm text-body-sm text-secondary">3,410 QR orders</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="font-label-md text-label-md font-bold text-on-surface">Enterprise</span>
+<span class="font-numeral-price text-body-sm text-primary font-bold">$399/mo</span>
+</div>
+<span class="font-numeral-timer text-body-sm text-secondary">Auto-renews Nov 14</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-primary-container hover:text-on-primary-container text-on-surface font-label-md text-label-md font-bold transition-all flex items-center gap-1" title="Impersonate into restaurant admin workspace">
+<span class="material-symbols-outlined text-[16px]">login</span>
+<span>Impersonate</span>
+</button>
+<button class="p-1.5 rounded-lg text-secondary hover:text-on-surface hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2: L'Osteria del Sole -->
+<tr class="hover:bg-surface-container-low/40 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3.5">
+<img class="w-10 h-10 rounded-lg object-cover shadow-xs" data-alt="Rustic cozy Italian trattoria dining room with checkered napkins, wine racks, warm brick walls, and rustic wooden dining tables" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDazEKrXjwqXPs5JQzAg2c6PBub9mitA7CXYgaAfgu27j-F-SSc4ISisMifxlGuKEXu0h_XfqJV5KIrhMezn2dGaUt059MdSeyk0Qb5H27wyb9RHEpbAodbvh9iuhcCB6mfCHPH7sCCEvKRn68L3kSacpx1RcmEQnjsde_LXrLoNixppjdxWNzSdlmsbyb9cfUzsD9fmgHX_LOKmXGooVR5E5ORUgCi2rKaJa7oIfU"/>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-title-md text-on-surface font-bold">L'Osteria del Sole</span>
+<span class="px-1.5 py-0.5 rounded bg-tertiary-container/15 text-tertiary font-label-sm text-label-sm font-bold">Live</span>
+</div>
+<div class="flex items-center gap-2 font-numeral-timer text-body-sm text-secondary">
+<span>osteria-sole.dineplus.app</span>
+<span>•</span>
+<span class="text-on-surface-variant font-mono">ID: tenant_ost_4412</span>
+</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-bold">Marco Valente</span>
+<span class="font-body-sm text-body-sm text-secondary">marco@osteriadelsole.it</span>
+<span class="inline-flex items-center gap-1 text-tertiary font-label-sm text-label-sm font-bold mt-1">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Invite Accepted (Active)
+                </span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col gap-1">
+<span class="px-2 py-0.5 rounded bg-secondary-container/70 text-on-secondary-container font-label-sm text-label-sm font-bold w-fit">
+                  Cluster: eu-central-01
+                </span>
+<div class="flex items-center gap-1.5 font-numeral-timer text-numeral-timer text-secondary">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span>AES-256 Partition (22ms)</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="font-numeral-price text-numeral-price text-on-surface font-bold">22 Tables</span>
+<span class="font-body-sm text-body-sm text-secondary">2 KDS Displays</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="font-numeral-price text-numeral-price text-on-surface font-bold">$78,410</span>
+<span class="font-body-sm text-body-sm text-secondary">1,890 QR orders</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="font-label-md text-label-md font-bold text-on-surface">Growth</span>
+<span class="font-numeral-price text-body-sm text-primary font-bold">$199/mo</span>
+</div>
+<span class="font-numeral-timer text-body-sm text-secondary">Auto-renews Nov 19</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-primary-container hover:text-on-primary-container text-on-surface font-label-md text-label-md font-bold transition-all flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">login</span>
+<span>Impersonate</span>
+</button>
+<button class="p-1.5 rounded-lg text-secondary hover:text-on-surface hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3: Sakura Craft Ramen -->
+<tr class="hover:bg-surface-container-low/40 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3.5">
+<img class="w-10 h-10 rounded-lg object-cover shadow-xs" data-alt="Atmospheric Japanese craft ramen noodle bar with wooden counter seats, steaming bowls of ramen, and subtle warm lanterns" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJKseAmfUFyLGk9gGKHlrjbUizMoXxV6SmC58bRsRgcGYTFa2s8t1ZZI6WDgozJkJpXucT-JBtz9GrofAgTAvxhgWYrG2-xpv5B4dfH-SJby93oSvot_nfw6FLIwCSPoN9lbze3GWwa-8PYD5BFSQiXWgATA69eYq00icIS-3rAhWSJX31dGqxNWwUIJu06F-PzEjEoYNPK8T-rOrKnARsM-8GAEUDNNDGdzPHeeg"/>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-title-md text-on-surface font-bold">Sakura Craft Ramen</span>
+<span class="px-1.5 py-0.5 rounded bg-tertiary-container/15 text-tertiary font-label-sm text-label-sm font-bold">Live</span>
+</div>
+<div class="flex items-center gap-2 font-numeral-timer text-body-sm text-secondary">
+<span>sakura-ramen.dineplus.app</span>
+<span>•</span>
+<span class="text-on-surface-variant font-mono">ID: tenant_sk_9104</span>
+</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-bold">Kenji Sato</span>
+<span class="font-body-sm text-body-sm text-secondary">kenji@sakuraramen.com</span>
+<span class="inline-flex items-center gap-1 text-tertiary font-label-sm text-label-sm font-bold mt-1">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Invite Accepted (Active)
+                </span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col gap-1">
+<span class="px-2 py-0.5 rounded bg-secondary-container/70 text-on-secondary-container font-label-sm text-label-sm font-bold w-fit">
+                  Cluster: us-west-02
+                </span>
+<div class="flex items-center gap-1.5 font-numeral-timer text-numeral-timer text-secondary">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span>AES-256 Partition (11ms)</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="font-numeral-price text-numeral-price text-on-surface font-bold">64 Tables</span>
+<span class="font-body-sm text-body-sm text-secondary">6 KDS Displays</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="font-numeral-price text-numeral-price text-on-surface font-bold">$218,650</span>
+<span class="font-body-sm text-body-sm text-secondary">6,240 QR orders</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="font-label-md text-label-md font-bold text-on-surface">Enterprise Multi</span>
+<span class="font-numeral-price text-body-sm text-primary font-bold">$790/mo</span>
+</div>
+<span class="font-numeral-timer text-body-sm text-secondary">Auto-renews Nov 02</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-primary-container hover:text-on-primary-container text-on-surface font-label-md text-label-md font-bold transition-all flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">login</span>
+<span>Impersonate</span>
+</button>
+<button class="p-1.5 rounded-lg text-secondary hover:text-on-surface hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4: Le Petit Croissant (Pending Activation) -->
+<tr class="hover:bg-surface-container-low/40 transition-colors bg-primary-fixed/5">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed flex items-center justify-center text-primary font-bold font-headline-sm">
+                  LP
+                </div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-title-md text-on-surface font-bold">Le Petit Croissant</span>
+<span class="px-1.5 py-0.5 rounded bg-primary-fixed text-primary font-label-sm text-label-sm font-bold">Pending Invite</span>
+</div>
+<div class="flex items-center gap-2 font-numeral-timer text-body-sm text-secondary">
+<span>petit-croissant.dineplus.app</span>
+<span>•</span>
+<span class="text-on-surface-variant font-mono">ID: tenant_pc_2091</span>
+</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-bold">Chloe Dubois</span>
+<span class="font-body-sm text-body-sm text-secondary">chloe@lepetitcroissant.fr</span>
+<span class="inline-flex items-center gap-1 text-primary font-label-sm text-label-sm font-bold mt-1">
+<span class="material-symbols-outlined text-[14px]">hourglass_top</span> Token expires in 34h
+                </span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col gap-1">
+<span class="px-2 py-0.5 rounded bg-secondary-container/70 text-on-secondary-container font-label-sm text-label-sm font-bold w-fit">
+                  Cluster: eu-west-01
+                </span>
+<div class="flex items-center gap-1.5 font-numeral-timer text-numeral-timer text-tertiary">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span>Provisioned &amp; Seeded</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="font-numeral-price text-numeral-price text-on-surface font-bold">12 Tables</span>
+<span class="font-body-sm text-body-sm text-secondary">1 KDS Display</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="font-numeral-price text-numeral-price text-secondary font-bold">$0.00</span>
+<span class="font-body-sm text-body-sm text-secondary">Awaiting first shift</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="font-label-md text-label-md font-bold text-on-surface">Starter</span>
+<span class="font-numeral-price text-body-sm text-primary font-bold">$79/mo</span>
+</div>
+<span class="font-numeral-timer text-body-sm text-secondary">14-Day Free Trial</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="px-3 py-1.5 rounded-lg bg-primary-fixed text-on-primary-fixed-variant hover:bg-primary-container hover:text-on-primary-container font-label-md text-label-md font-bold transition-all flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">forward_to_inbox</span>
+<span>Resend Invite</span>
+</button>
+<button class="p-1.5 rounded-lg text-secondary hover:text-on-surface hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5: Taqueria Azteca (Suspended - Overdue Invoice) -->
+<tr class="hover:bg-surface-container-low/40 transition-colors bg-error-container/5">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center text-secondary font-bold font-headline-sm">
+                  TA
+                </div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-title-md text-on-surface font-bold">Taqueria Azteca</span>
+<span class="px-1.5 py-0.5 rounded bg-error-container text-on-error-container font-label-sm text-label-sm font-bold">Suspended</span>
+</div>
+<div class="flex items-center gap-2 font-numeral-timer text-body-sm text-secondary">
+<span>azteca.dineplus.app</span>
+<span>•</span>
+<span class="text-on-surface-variant font-mono">ID: tenant_tq_1102</span>
+</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-bold">Carlos Mendoza</span>
+<span class="font-body-sm text-body-sm text-secondary">carlos@taqueriaazteca.mx</span>
+<span class="inline-flex items-center gap-1 text-error font-label-sm text-label-sm font-bold mt-1">
+<span class="material-symbols-outlined text-[14px]">error</span> Billing Hold (Dunning)
+                </span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col gap-1">
+<span class="px-2 py-0.5 rounded bg-secondary-container/70 text-on-secondary-container font-label-sm text-label-sm font-bold w-fit">
+                  Cluster: us-south-01
+                </span>
+<div class="flex items-center gap-1.5 font-numeral-timer text-numeral-timer text-error">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span>Public Route Inactive</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="font-numeral-price text-numeral-price text-on-surface font-bold">18 Tables</span>
+<span class="font-body-sm text-body-sm text-secondary">1 KDS Display</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="font-numeral-price text-numeral-price text-on-surface font-bold">$24,190</span>
+<span class="font-body-sm text-body-sm text-secondary">580 QR orders (paused)</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="font-label-md text-label-md font-bold text-on-surface">Starter</span>
+<span class="font-numeral-price text-body-sm text-error font-bold font-bold">$79 Past Due</span>
+</div>
+<span class="font-numeral-timer text-body-sm text-error font-semibold">Failed on Oct 28</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-md text-label-md font-bold transition-all flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">credit_card_off</span>
+<span>Billing Portal</span>
+</button>
+<button class="p-1.5 rounded-lg text-secondary hover:text-on-surface hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Pagination & Metadata Footer -->
+<div class="px-6 py-4 bg-surface-container-low/50 border-t border-surface-container flex flex-col sm:flex-row items-center justify-between gap-4">
+<div class="flex items-center gap-4 text-secondary font-body-sm text-body-sm">
+<span>Showing <strong class="text-on-surface font-semibold">1 - 5</strong> of <strong class="text-on-surface font-semibold">1,428</strong> restaurant tenants</span>
+<div class="hidden sm:flex items-center gap-2">
+<span>Per page:</span>
+<select class="px-2 py-1 rounded bg-surface-container-lowest font-label-sm text-label-sm text-on-surface font-semibold outline-none">
+<option>10</option>
+<option>25</option>
+<option>50</option>
+<option>100</option>
+</select>
+</div>
+</div>
+<div class="flex items-center gap-1.5">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-lowest text-secondary hover:text-on-surface font-label-sm text-label-sm font-bold shadow-xs transition-colors disabled:opacity-50">
+          Previous
+        </button>
+<button class="w-8 h-8 rounded-lg bg-primary-container text-on-primary-container font-label-sm text-label-sm font-bold flex items-center justify-center shadow-xs">
+          1
+        </button>
+<button class="w-8 h-8 rounded-lg bg-surface-container-lowest text-secondary hover:text-on-surface font-label-sm text-label-sm font-bold flex items-center justify-center shadow-xs transition-colors">
+          2
+        </button>
+<button class="w-8 h-8 rounded-lg bg-surface-container-lowest text-secondary hover:text-on-surface font-label-sm text-label-sm font-bold flex items-center justify-center shadow-xs transition-colors">
+          3
+        </button>
+<span class="px-1 text-secondary">...</span>
+<button class="w-8 h-8 rounded-lg bg-surface-container-lowest text-secondary hover:text-on-surface font-label-sm text-label-sm font-bold flex items-center justify-center shadow-xs transition-colors">
+          286
+        </button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-lowest text-secondary hover:text-on-surface font-label-sm text-label-sm font-bold shadow-xs transition-colors">
+          Next
+        </button>
+</div>
+</div>
+</div>
+<!-- Bottom Architecture Audit Pane -->
+<div class="p-5 rounded-xl bg-surface-container-low border border-surface-container/80 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-surface-container-highest text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]">policy</span>
+</div>
+<div>
+<h4 class="font-label-md text-label-md font-bold text-on-surface">Super Admin Governance &amp; Multi-Tenant Partition Watcher</h4>
+<p class="font-body-sm text-body-sm text-secondary">DinePlus isolates all tenant data at runtime via Row-Level Security (RLS) policies and dedicated encrypted database schemas.</p>
+</div>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<div class="flex items-center gap-2 font-numeral-timer text-numeral-timer text-tertiary font-bold px-3 py-1.5 rounded-lg bg-surface-container-lowest shadow-xs">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span>All 1,428 Tenant Partitions Healthy</span>
+</div>
+<button class="px-3.5 py-1.5 rounded-lg bg-inverse-surface text-inverse-on-surface font-label-sm text-label-sm font-bold hover:bg-inverse-surface/90 transition-colors flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">sync_saved_locally</span>
+<span>Run Schema Audit</span>
+</button>
+</div>
+</div>
+</div></main></div></body></html>

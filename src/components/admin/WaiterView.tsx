@@ -1,0 +1,216 @@
+"use client";
+
+import { useState, useCallback } from "react";
+import { Bell, CheckCircle, Clock, Utensils } from "lucide-react";
+
+interface WaiterOrder {
+  _id: string;
+  tableNumber: string;
+  items: { name: string; quantity: number }[];
+  total: number;
+  updatedAt: string;
+}
+
+interface ServiceReq {
+  _id: string;
+  tableNumber: string;
+  type: string;
+  message?: string;
+  createdAt: string;
+}
+
+interface WaiterViewProps {
+  readyOrders: WaiterOrder[];
+  serviceRequests: ServiceReq[];
+  restaurantName: string;
+}
+
+function timeAgo(iso: string) {
+  const diff = Math.floor((Date.now() - new Date(iso).getTime()) / 1000);
+  if (diff < 60) return `${diff}s ago`;
+  if (diff < 3600) return `${Math.floor(diff / 60)}m ago`;
+  return `${Math.floor(diff / 3600)}h ago`;
+}
+
+const REQUEST_ICONS: Record<string, string> = {
+  waiter: "🛎️",
+  water: "💧",
+  bill: "🧾",
+  sommelier: "🍷",
+  turnover_clean: "🧹",
+};
+
+export default function WaiterView({ readyOrders: initial, serviceRequests: initialReqs, restaurantName }: WaiterViewProps) {
+  const [orders, setOrders] = useState<WaiterOrder[]>(initial);
+  const [requests, setRequests] = useState<ServiceReq[]>(initialReqs);
+
+  const confirmServed = useCallback(async (orderId: string) => {
+    await fetch(`/api/orders/${orderId}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ status: "served" }),
+    });
+    setOrders((prev) => prev.filter((o) => o._id !== orderId));
+  }, []);
+
+  const resolveRequest = useCallback(async (reqId: string) => {
+    await fetch(`/api/service-requests/${reqId}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ status: "resolved" }),
+    });
+    setRequests((prev) => prev.filter((r) => r._id !== reqId));
+  }, []);
+
+  return (
+    <div className="min-h-screen p-4 max-w-2xl mx-auto space-y-6" style={{ background: "var(--stitch-surface)" }}>
+      {/* Header */}
+      <div className="flex items-center justify-between pt-2">
+        <div>
+          <h1
+            className="text-2xl font-bold"
+            style={{ fontFamily: "var(--font-playfair)", color: "var(--stitch-on-surface)" }}
+          >
+            Waiter Station
+          </h1>
+          <p className="text-sm" style={{ color: "var(--stitch-on-surface-variant)" }}>
+            {restaurantName}
+          </p>
+        </div>
+        <div className="flex gap-3">
+          <span
+            className="px-3 py-1.5 rounded-full text-xs font-semibold"
+            style={{ background: "var(--stitch-primary-container)", color: "var(--stitch-primary)" }}
+          >
+            {orders.length} Ready
+          </span>
+          <span
+            className="px-3 py-1.5 rounded-full text-xs font-semibold"
+            style={{ background: "var(--stitch-error-container)", color: "var(--stitch-error)" }}
+          >
+            {requests.length} Requests
+          </span>
+        </div>
+      </div>
+
+      {/* Service Requests */}
+      {requests.length > 0 && (
+        <section>
+          <h2
+            className="text-sm font-bold uppercase tracking-widest mb-3 flex items-center gap-2"
+            style={{ color: "var(--stitch-error)" }}
+          >
+            <Bell className="w-4 h-4" /> Service Requests
+          </h2>
+          <div className="space-y-2">
+            {requests.map((req) => (
+              <div
+                key={req._id}
+                className="rounded-2xl border p-4 flex items-center justify-between gap-3"
+                style={{
+                  background: "var(--stitch-error-container)",
+                  borderColor: "var(--stitch-error)",
+                }}
+              >
+                <div className="flex items-center gap-3">
+                  <span className="text-xl">{REQUEST_ICONS[req.type] ?? "🛎️"}</span>
+                  <div>
+                    <p className="text-sm font-semibold" style={{ color: "var(--stitch-on-surface)" }}>
+                      Table {req.tableNumber} · {req.type.replace("_", " ")}
+                    </p>
+                    {req.message && (
+                      <p className="text-xs" style={{ color: "var(--stitch-on-surface-variant)" }}>
+                        {req.message}
+                      </p>
+                    )}
+                    <p className="text-xs" style={{ color: "var(--stitch-on-surface-variant)" }}>
+                      <Clock className="w-3 h-3 inline mr-1" />
+                      {timeAgo(req.createdAt)}
+                    </p>
+                  </div>
+                </div>
+                <button
+                  onClick={() => resolveRequest(req._id)}
+                  className="px-3 py-1.5 rounded-xl text-xs font-semibold shrink-0"
+                  style={{ background: "var(--stitch-primary)", color: "var(--stitch-on-primary)" }}
+                >
+                  Done
+                </button>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Ready Orders */}
+      <section>
+        <h2
+          className="text-sm font-bold uppercase tracking-widest mb-3 flex items-center gap-2"
+          style={{ color: "var(--stitch-tertiary)" }}
+        >
+          <Utensils className="w-4 h-4" /> Ready to Serve
+        </h2>
+        {orders.length === 0 ? (
+          <div
+            className="rounded-2xl border p-10 text-center"
+            style={{ background: "var(--stitch-surface-container)", borderColor: "var(--stitch-outline-variant)" }}
+          >
+            <CheckCircle className="w-10 h-10 mx-auto mb-3" style={{ color: "var(--stitch-tertiary)" }} />
+            <p className="text-sm" style={{ color: "var(--stitch-on-surface-variant)" }}>
+              No orders ready to serve
+            </p>
+          </div>
+        ) : (
+          <div className="space-y-3">
+            {orders.map((order) => (
+              <div
+                key={order._id}
+                className="rounded-2xl border p-5"
+                style={{
+                  background: "var(--stitch-surface-container-low)",
+                  borderColor: "var(--stitch-tertiary)",
+                }}
+              >
+                <div className="flex items-center justify-between mb-3">
+                  <span
+                    className="text-xl font-bold"
+                    style={{ color: "var(--stitch-on-surface)", fontFamily: "var(--font-playfair)" }}
+                  >
+                    Table {order.tableNumber}
+                  </span>
+                  <span className="text-sm font-semibold" style={{ color: "var(--stitch-primary)" }}>
+                    ${order.total?.toFixed(2)}
+                  </span>
+                </div>
+                <ul className="space-y-1 mb-4">
+                  {order.items.slice(0, 4).map((item, i) => (
+                    <li key={i} className="text-sm" style={{ color: "var(--stitch-on-surface-variant)" }}>
+                      {item.quantity}× {item.name}
+                    </li>
+                  ))}
+                  {order.items.length > 4 && (
+                    <li className="text-xs" style={{ color: "var(--stitch-on-surface-variant)" }}>
+                      +{order.items.length - 4} more items
+                    </li>
+                  )}
+                </ul>
+                <div className="flex gap-2">
+                  <button
+                    onClick={() => confirmServed(order._id)}
+                    className="flex-1 py-2.5 rounded-xl text-sm font-semibold"
+                    style={{ background: "var(--stitch-tertiary)", color: "var(--stitch-on-primary)" }}
+                  >
+                    ✓ Confirm Served
+                  </button>
+                </div>
+                <p className="text-xs mt-2" style={{ color: "var(--stitch-on-surface-variant)" }}>
+                  Ready {timeAgo(order.updatedAt)}
+                </p>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+    </div>
+  );
+}

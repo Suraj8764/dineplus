@@ -1,0 +1,248 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import {
+  LayoutDashboard,
+  ChefHat,
+  TableProperties,
+  UtensilsCrossed,
+  QrCode,
+  BarChart3,
+  Users,
+  Settings,
+  LogOut,
+  Menu,
+} from "lucide-react";
+import type { UserRole } from "@/models/User";
+
+interface StaffSession {
+  userId: string;
+  email: string;
+  name: string;
+  role: UserRole;
+  restaurantId: string;
+  restaurantSlug: string;
+  restaurantName: string;
+  title: string;
+  avatarUrl: string;
+}
+
+interface AdminShellProps {
+  session: StaffSession;
+  children: React.ReactNode;
+}
+
+const NAV_ITEMS = [
+  {
+    section: "Floor & Kitchen",
+    items: [
+      { href: "/admin", label: "Live Orders", icon: LayoutDashboard, exact: true },
+      { href: "/admin/kitchen", label: "Kitchen Display", icon: ChefHat },
+      { href: "/admin/tables", label: "Table Management", icon: TableProperties },
+    ],
+  },
+  {
+    section: "Catalogue & Growth",
+    items: [
+      { href: "/admin/menu", label: "Menu & Categories", icon: UtensilsCrossed },
+      { href: "/admin/qr", label: "QR Code Studio", icon: QrCode },
+      { href: "/admin/analytics", label: "Analytics & Sales", icon: BarChart3 },
+    ],
+  },
+  {
+    section: "Team",
+    items: [
+      { href: "/admin/staff", label: "Staff & Settings", icon: Users },
+      { href: "/admin/settings", label: "Brand Studio", icon: Settings },
+    ],
+  },
+];
+
+interface SidebarContentProps {
+  session: StaffSession;
+  pathname: string;
+  setSidebarOpen: (open: boolean) => void;
+  handleLogout: () => void;
+  loggingOut: boolean;
+}
+
+function SidebarContent({ session, pathname, setSidebarOpen, handleLogout, loggingOut }: SidebarContentProps) {
+  function isActive(href: string, exact = false) {
+    if (exact) return pathname === href;
+    return pathname.startsWith(href) && href !== "/admin";
+  }
+
+  return (
+    <aside
+      className="flex flex-col h-full w-72 border-r shrink-0"
+      style={{
+        background: "var(--stitch-surface-container-low)",
+        borderColor: "var(--stitch-outline-variant)",
+      }}
+    >
+      {/* Brand */}
+      <div
+        className="px-6 py-5 border-b flex items-center gap-3"
+        style={{ borderColor: "var(--stitch-outline-variant)" }}
+      >
+        <div
+          className="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold shrink-0"
+          style={{ background: "var(--stitch-primary)", color: "var(--stitch-on-primary)" }}
+        >
+          V
+        </div>
+        <div className="min-w-0">
+          <p
+            className="text-xs font-bold tracking-widest uppercase"
+            style={{ color: "var(--stitch-primary)", fontFamily: "var(--font-cinzel)" }}
+          >
+            Velouté
+          </p>
+          <p className="text-xs truncate" style={{ color: "var(--stitch-on-surface-variant)" }}>
+            {session.restaurantName}
+          </p>
+        </div>
+      </div>
+
+      {/* Nav */}
+      <nav className="flex-1 overflow-y-auto py-4 px-3 space-y-6">
+        {NAV_ITEMS.map((group) => (
+          <div key={group.section}>
+            <p
+              className="text-[10px] font-bold tracking-widest uppercase px-3 mb-2"
+              style={{ color: "var(--stitch-on-surface-variant)" }}
+            >
+              {group.section}
+            </p>
+            <ul className="space-y-0.5">
+              {group.items.map((item) => {
+                const active = isActive(item.href, item.exact);
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      onClick={() => setSidebarOpen(false)}
+                      className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors"
+                      style={{
+                        background: active ? "var(--stitch-primary-container)" : "transparent",
+                        color: active
+                          ? "var(--stitch-on-primary-container)"
+                          : "var(--stitch-on-surface-variant)",
+                      }}
+                    >
+                      <item.icon className="w-4 h-4 shrink-0" />
+                      {item.label}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
+      </nav>
+
+      {/* Profile */}
+      <div
+        className="px-4 py-4 border-t"
+        style={{ borderColor: "var(--stitch-outline-variant)" }}
+      >
+        <div className="flex items-center gap-3 px-2">
+          <div
+            className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0"
+            style={{ background: "var(--stitch-primary)", color: "var(--stitch-on-primary)" }}
+          >
+            {session.name.charAt(0).toUpperCase()}
+          </div>
+          <div className="flex-1 min-w-0">
+            <p className="text-sm font-semibold truncate" style={{ color: "var(--stitch-on-surface)" }}>
+              {session.name}
+            </p>
+            <p className="text-xs capitalize truncate" style={{ color: "var(--stitch-on-surface-variant)" }}>
+              {session.role}
+            </p>
+          </div>
+          <button
+            onClick={handleLogout}
+            disabled={loggingOut}
+            className="p-1.5 rounded-lg transition-opacity hover:opacity-70"
+            title="Sign out"
+          >
+            <LogOut className="w-4 h-4" style={{ color: "var(--stitch-on-surface-variant)" }} />
+          </button>
+        </div>
+      </div>
+    </aside>
+  );
+}
+
+export default function AdminShell({ session, children }: AdminShellProps) {
+  const pathname = usePathname();
+  const router = useRouter();
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
+
+  async function handleLogout() {
+    setLoggingOut(true);
+    await fetch("/api/auth/logout", { method: "POST" });
+    router.push("/admin/login");
+  }
+
+  return (
+    <div className="flex h-screen overflow-hidden" style={{ background: "var(--stitch-surface)" }}>
+      {/* Desktop sidebar */}
+      <div className="hidden lg:flex">
+        <SidebarContent
+          session={session}
+          pathname={pathname}
+          setSidebarOpen={setSidebarOpen}
+          handleLogout={handleLogout}
+          loggingOut={loggingOut}
+        />
+      </div>
+
+      {/* Mobile sidebar overlay */}
+      {sidebarOpen && (
+        <div className="lg:hidden fixed inset-0 z-40 flex">
+          <div className="fixed inset-0 bg-black/40" onClick={() => setSidebarOpen(false)} />
+          <div className="relative z-50 flex">
+            <SidebarContent
+              session={session}
+              pathname={pathname}
+              setSidebarOpen={setSidebarOpen}
+              handleLogout={handleLogout}
+              loggingOut={loggingOut}
+            />
+          </div>
+        </div>
+      )}
+
+      {/* Main content */}
+      <div className="flex flex-col flex-1 min-w-0 overflow-hidden">
+        {/* Mobile top bar */}
+        <header
+          className="lg:hidden flex items-center gap-3 px-4 py-3 border-b shrink-0"
+          style={{
+            background: "var(--stitch-surface-container-low)",
+            borderColor: "var(--stitch-outline-variant)",
+          }}
+        >
+          <button onClick={() => setSidebarOpen(true)} className="p-2 rounded-lg">
+            <Menu className="w-5 h-5" style={{ color: "var(--stitch-on-surface)" }} />
+          </button>
+          <span
+            className="font-semibold text-sm"
+            style={{ color: "var(--stitch-on-surface)", fontFamily: "var(--font-playfair)" }}
+          >
+            {session.restaurantName}
+          </span>
+        </header>
+
+        <main className="flex-1 overflow-y-auto">
+          {children}
+        </main>
+      </div>
+    </div>
+  );
+}

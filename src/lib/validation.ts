@@ -1,0 +1,189 @@
+import { z } from "zod";
+
+export const loginSchema = z.object({
+  email: z.string().email("Valid email required"),
+  password: z.string().min(4, "Password required"),
+});
+
+export const registerTenantSchema = z.object({
+  restaurantName: z.string().min(2).max(80),
+  subtitle: z.string().min(2).max(120).optional(),
+  cuisineType: z.string().min(2).max(80).optional(),
+  ownerName: z.string().min(2).max(80),
+  email: z.string().email(),
+  password: z.string().min(6, "Minimum 6 characters"),
+  currencySymbol: z.string().min(1).max(4).optional(),
+  tableCount: z.number().int().min(1).max(40).optional(),
+});
+
+export const selectedCustomizationInputSchema = z.object({
+  groupId: z.string().min(1),
+  optionId: z.string().min(1),
+});
+
+export const placeOrderSchema = z.object({
+  restaurantSlug: z.string().min(1),
+  tableToken: z.string().min(1),
+  guestSessionId: z.string().min(4).max(120),
+  guestLabel: z.string().max(60).optional(),
+  tipPercent: z.number().min(0).max(50).optional(),
+  items: z
+    .array(
+      z.object({
+        menuItemId: z.string().min(1),
+        quantity: z.number().int().min(1).max(30),
+        selectedCustomizations: z.array(selectedCustomizationInputSchema).default([]),
+        addPairing: z.boolean().default(false),
+        specialInstructions: z.string().max(240).optional(),
+      })
+    )
+    .min(1, "Order must contain at least one item"),
+});
+
+export const updateOrderSchema = z.object({
+  status: z
+    .enum([
+      "pending",
+      "accepted",
+      "preparing",
+      "ready",
+      "served",
+      "completed",
+      "rejected",
+      "cancelled",
+    ])
+    .optional(),
+  rejectionReason: z.string().max(240).optional(),
+  assignedChef: z.string().max(80).optional(),
+  assignedRunner: z.string().max(80).optional(),
+  itemIndex: z.number().int().min(0).optional(),
+  itemStatus: z.enum(["queued", "prepping", "plated", "done"]).optional(),
+});
+
+export const createServiceRequestSchema = z.object({
+  restaurantSlug: z.string().min(1),
+  tableToken: z.string().min(1),
+  guestSessionId: z.string().max(120).optional(),
+  type: z.enum(["waiter", "water", "bill", "sommelier", "turnover_clean"]),
+  note: z.string().min(1).max(240),
+});
+
+export const updateServiceRequestSchema = z.object({
+  status: z.enum(["active", "acknowledged", "resolved"]),
+});
+
+export const categorySchema = z.object({
+  name: z.string().min(2).max(60),
+  subtitle: z.string().max(140).optional(),
+  sortOrder: z.number().int().min(0).max(999).optional(),
+  isActive: z.boolean().optional(),
+});
+
+export const customizationGroupSchema = z.object({
+  id: z.string().min(1),
+  name: z.string().min(1).max(60),
+  required: z.boolean().default(false),
+  multiSelect: z.boolean().default(false),
+  options: z
+    .array(
+      z.object({
+        id: z.string().min(1),
+        label: z.string().min(1).max(80),
+        priceDelta: z.number().min(0).max(500).default(0),
+      })
+    )
+    .min(1),
+});
+
+export const menuItemSchema = z.object({
+  categoryId: z.string().min(1),
+  name: z.string().min(2).max(90),
+  description: z.string().min(4).max(500),
+  price: z.number().min(0).max(10000),
+  imageUrl: z.string().min(1),
+  originBadge: z.string().max(40).optional(),
+  isVeg: z.boolean().default(false),
+  dietaryTags: z.array(z.string()).default([]),
+  badges: z.array(z.string()).default([]),
+  highlightNote: z.string().max(80).optional(),
+  pairingNote: z.string().max(100).optional(),
+  pairingPrice: z.number().min(0).max(1000).optional(),
+  isSpotlight: z.boolean().default(false),
+  isAvailable: z.boolean().default(true),
+  prepTimeMins: z.number().int().min(1).max(180).default(14),
+  station: z.enum(["hot", "cold", "pasta", "grill", "bar", "pastry"]).default("hot"),
+  customizations: z.array(customizationGroupSchema).default([]),
+});
+
+export const tableCreateSchema = z.object({
+  tableNumber: z.string().min(1).max(12),
+  label: z.string().min(1).max(40).optional(),
+  zone: z.string().min(2).max(60),
+  capacity: z.number().int().min(1).max(24).default(4),
+});
+
+export const tableUpdateSchema = z.object({
+  label: z.string().min(1).max(40).optional(),
+  zone: z.string().min(2).max(60).optional(),
+  capacity: z.number().int().min(1).max(24).optional(),
+  status: z
+    .enum([
+      "available",
+      "occupied",
+      "order_new",
+      "preparing",
+      "ready",
+      "call_waiter",
+      "bill_requested",
+      "dirty",
+    ])
+    .optional(),
+  isActive: z.boolean().optional(),
+  regenerateQr: z.boolean().optional(),
+});
+
+export const settingsUpdateSchema = z.object({
+  restaurantName: z.string().min(2).max(80).optional(),
+  subtitle: z.string().min(2).max(120).optional(),
+  monogram: z.string().min(1).max(3).optional(),
+  isOpen: z.boolean().optional(),
+  activeServiceSession: z.string().min(2).max(80).optional(),
+  taxRate: z.number().min(0).max(0.5).optional(),
+  serviceChargeRate: z.number().min(0).max(0.3).optional(),
+  currencySymbol: z.string().min(1).max(4).optional(),
+  themePreset: z
+    .enum(["veloute-ivory", "noir-charcoal", "tuscan-clay", "kyoto-minimal"])
+    .optional(),
+  primaryColor: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),
+  surfaceColor: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),
+  botanicalColor: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),
+  cardFinish: z.enum(["pure-white", "subtle-cream", "warm-clay"]).optional(),
+  fontPairing: z
+    .enum(["playfair-jakarta", "grotesk-inter", "cinzel-outfit"])
+    .optional(),
+  cardRadius: z.enum(["sharp", "elegant", "pill"]).optional(),
+  photoFormat: z.enum(["1-1", "16-9", "row-thumb"]).optional(),
+  headerMode: z.enum(["icon-text", "wordmark", "minimal-crest"]).optional(),
+  standMaterial: z.enum(["walnut", "brass", "frosted-glass"]).optional(),
+  embedMedallion: z.boolean().optional(),
+  sequentialNumbers: z.boolean().optional(),
+  includeWifiPasscode: z.boolean().optional(),
+  wifiSsid: z.string().max(60).optional(),
+  wifiPasscode: z.string().max(60).optional(),
+  enableSommelierPairings: z.boolean().optional(),
+  enableDietaryFilter: z.boolean().optional(),
+  enableWaiterBeacon: z.boolean().optional(),
+  enableSplitBill: z.boolean().optional(),
+  enableGratuity: z.boolean().optional(),
+  audioChimeEnabled: z.boolean().optional(),
+  defaultDarkMode: z.boolean().optional(),
+});
+
+export const paymentSettleSchema = z.object({
+  tableId: z.string().min(1).optional(),
+  restaurantSlug: z.string().min(1).optional(),
+  tableToken: z.string().min(1).optional(),
+  method: z.enum(["card_terminal", "apple_pay", "google_pay", "upi", "cash", "split"]),
+  tipPercent: z.number().min(0).max(50).optional(),
+  splitCount: z.number().int().min(1).max(12).default(1),
+});

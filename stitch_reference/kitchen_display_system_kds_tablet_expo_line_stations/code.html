@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>DinePlus KDS</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "secondary-container": "#dae2fd", "surface-bright": "#f8f9ff", "on-tertiary-container": "#003b26", "on-primary-fixed": "#341100", "surface-container": "#e5eeff", "primary-container": "#f97316", "on-primary": "#ffffff", "on-surface": "#0b1c30", "on-primary-fixed-variant": "#783200", "surface-container-low": "#eff4ff", "surface-container-highest": "#d3e4fe", "surface-container-lowest": "#ffffff", "surface-container-high": "#dce9ff", "on-secondary-fixed-variant": "#3f465c", "secondary": "#565e74", "tertiary-fixed": "#6ffbbe", "primary-fixed-dim": "#ffb690", "on-tertiary-fixed-variant": "#005236", "on-background": "#0b1c30", "secondary-fixed-dim": "#bec6e0", "inverse-surface": "#213145", "error-container": "#ffdad6", "on-primary-container": "#582200", "tertiary-container": "#00b07a", "primary-fixed": "#ffdbca", "surface-dim": "#cbdbf5", "on-secondary-fixed": "#131b2e", "primary": "#9d4300", "outline": "#8c7164", "inverse-primary": "#ffb690", "on-tertiary": "#ffffff", "on-error-container": "#93000a", "error": "#ba1a1a", "on-tertiary-fixed": "#002113", "background": "#f8f9ff", "on-error": "#ffffff", "outline-variant": "#e0c0b1", "on-secondary": "#ffffff", "on-surface-variant": "#584237", "surface-tint": "#9d4300", "surface": "#f8f9ff", "inverse-on-surface": "#eaf1ff", "on-secondary-container": "#5c647a", "tertiary-fixed-dim": "#4edea3", "secondary-fixed": "#dae2fd", "tertiary": "#006c49", "surface-variant": "#d3e4fe" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "gutter-mobile": "1rem", "margin": "2rem", "space-xl": "2.5rem", "gutter": "1.5rem", "space-lg": "1.5rem", "space-sm": "0.5rem", "space-xs": "0.25rem", "space-md": "1rem", "margin-mobile": "1rem" }, "fontFamily": { "title-md": ["Plus Jakarta Sans"], "label-lg": ["Inter"], "label-sm": ["Inter"], "body-sm": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "numeral-timer": ["Inter"], "headline-xl": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "display-lg-mobile": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "headline-xl-mobile": ["Plus Jakarta Sans"], "label-md": ["Inter"], "display-lg": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "numeral-price": ["Inter"] }, "fontSize": { "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }], "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }], "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "700" }], "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }], "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }], "numeral-timer": ["13px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }], "headline-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700" }], "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }], "display-lg-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "800" }], "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "headline-xl-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.015em", "fontWeight": "700" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }], "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }], "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }], "numeral-price": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "700" }] } } } };</script></head><body class="bg-surface font-body-md text-on-surface select-none"><header class="fixed top-0 left-0 right-0 w-full z-50 bg-inverse-surface text-inverse-on-surface shadow-[0_2px_12px_rgba(0,0,0,0.16)]"><div class="h-20 w-full px-gutter flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md shrink-0"><div class="flex items-center gap-space-sm"><div class="w-9 h-9 rounded-lg bg-primary-container flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[22px]">soup_kitchen</span></div><div><span class="font-headline-sm text-headline-sm tracking-tight text-white block leading-none">DinePlus</span><span class="font-label-sm text-label-sm uppercase tracking-wider text-primary-fixed-dim block leading-none mt-1">Kitchen Display</span></div></div><div class="h-8 w-px bg-on-secondary-fixed-variant/40 hidden md:block"></div><div class="hidden lg:flex items-center gap-space-xs bg-surface-container-highest/10 px-space-md py-1.5 rounded-full"><span class="w-2.5 h-2.5 rounded-full bg-tertiary-container animate-pulse"></span><span class="font-label-md text-label-md text-white font-semibold">Chef Alexandre</span><span class="font-body-sm text-body-sm text-surface-dim">• Station: All Stations / Expo Mode</span></div></div><nav class="flex items-center gap-space-xs overflow-x-auto py-1 px-space-xs" data-active-classes="bg-primary-container text-on-primary font-bold shadow-sm"><a aria-current="page" class="px-space-md py-2 rounded-full transition-all whitespace-nowrap bg-primary-container text-on-primary font-bold shadow-sm" data-path="all-stations-expo" href="#">All Stations</a><a class="px-space-md py-2 rounded-full font-label-md text-label-md transition-all whitespace-nowrap bg-surface-container-highest/20 text-inverse-on-surface hover:bg-surface-container-highest/40 hover:text-white" data-path="grill-station" href="#">Grill 01</a><a class="px-space-md py-2 rounded-full font-label-md text-label-md transition-all whitespace-nowrap bg-surface-container-highest/20 text-inverse-on-surface hover:bg-surface-container-highest/40 hover:text-white" data-path="cold-larder-salads" href="#">Cold Larder &amp; Salads</a><a class="px-space-md py-2 rounded-full font-label-md text-label-md transition-all whitespace-nowrap bg-surface-container-highest/20 text-inverse-on-surface hover:bg-surface-container-highest/40 hover:text-white" data-path="pizza-oven" href="#">Pizza &amp; Oven</a><a class="px-space-md py-2 rounded-full font-label-md text-label-md transition-all whitespace-nowrap bg-surface-container-highest/20 text-inverse-on-surface hover:bg-surface-container-highest/40 hover:text-white" data-path="pasta-saute" href="#">Pasta &amp; Saute</a><a class="px-space-md py-2 rounded-full font-label-md text-label-md transition-all whitespace-nowrap bg-surface-container-highest/20 text-inverse-on-surface hover:bg-surface-container-highest/40 hover:text-white" data-path="beverage-bar" href="#">Beverage Bar</a></nav><div class="flex items-center gap-space-sm shrink-0"><div class="hidden xl:flex items-center gap-space-sm bg-surface-container-highest/15 px-space-md py-2 rounded-lg"><span class="material-symbols-outlined text-primary-fixed text-[20px]">local_fire_department</span><div class="flex flex-col text-left leading-none"><span class="font-label-sm text-label-sm font-bold text-primary-fixed uppercase">Lunch Rush</span><span class="font-numeral-timer text-numeral-timer text-inverse-on-surface mt-0.5">14 Active • Avg Prep 12.8m</span></div></div><button class="h-10 px-space-md rounded-lg bg-surface-container-highest/15 text-white flex items-center gap-space-xs font-label-md text-label-md hover:bg-surface-container-highest/30 transition-colors" title="Chime Alerts Active" type="button"><span class="material-symbols-outlined text-tertiary-fixed text-[20px]">notifications_active</span><span class="hidden md:inline font-semibold">Sound On</span></button><a class="h-10 px-space-md rounded-lg bg-surface-container-highest/15 text-white flex items-center gap-space-xs font-label-md text-label-md hover:bg-surface-container-highest/30 transition-colors" data-path="ticket-history-recall" href="#"><span class="material-symbols-outlined text-[20px]">history</span><span class="hidden md:inline font-semibold">Recall</span></a><button class="w-10 h-10 rounded-lg bg-surface-container-highest/15 text-white flex items-center justify-center hover:bg-surface-container-highest/30 transition-colors" title="Toggle Fullscreen" type="button"><span class="material-symbols-outlined text-[20px]">fullscreen</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-20 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<!-- TOP KITCHEN METRICS & LIVE FILTER CONTROL BAR -->
+<section class="w-full px-gutter py-space-sm bg-surface-container-low shadow-sm flex flex-col gap-space-sm">
+<!-- Row 1: High-Visibility Telemetry & View Toggles -->
+<div class="flex flex-wrap items-center justify-between gap-space-md">
+<!-- High-Contrast SLA Health Indicators -->
+<div class="flex items-center gap-space-xs sm:gap-space-sm overflow-x-auto py-1">
+<!-- Active Count -->
+<div class="flex items-center gap-space-xs bg-surface-container-lowest px-space-md py-2 rounded-lg shadow-sm">
+<span class="w-3 h-3 rounded-full bg-primary-container animate-pulse"></span>
+<div class="flex flex-col leading-tight">
+<span class="font-label-sm text-label-sm uppercase text-secondary">Active Orders</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-extrabold tracking-tight">9</span>
+</div>
+</div>
+<!-- Normal SLA (<12m) -->
+<div class="flex items-center gap-space-xs bg-surface-container-lowest px-space-md py-2 rounded-lg shadow-sm">
+<span class="w-3 h-3 rounded-full bg-tertiary"></span>
+<div class="flex flex-col leading-tight">
+<span class="font-label-sm text-label-sm uppercase text-secondary">Normal / &lt;12m</span>
+<span class="font-headline-sm text-headline-sm text-tertiary font-extrabold">6</span>
+</div>
+</div>
+<!-- Warning SLA (12-18m) -->
+<div class="flex items-center gap-space-xs bg-surface-container-lowest px-space-md py-2 rounded-lg shadow-sm">
+<span class="w-3 h-3 rounded-full bg-primary-container"></span>
+<div class="flex flex-col leading-tight">
+<span class="font-label-sm text-label-sm uppercase text-secondary">Warning / &gt;12m</span>
+<span class="font-headline-sm text-headline-sm text-primary font-extrabold">2</span>
+</div>
+</div>
+<!-- Critical Overdue (>18m) -->
+<div class="flex items-center gap-space-xs bg-error-container text-on-error-container px-space-md py-2 rounded-lg shadow-sm ring-1 ring-error/30 animate-pulse">
+<span class="material-symbols-outlined text-error text-[20px]">warning</span>
+<div class="flex flex-col leading-tight">
+<span class="font-label-sm text-label-sm uppercase text-on-error-container font-bold">Critical Overdue</span>
+<span class="font-headline-sm text-headline-sm text-error font-extrabold">1</span>
+</div>
+</div>
+</div>
+<!-- Quick Action Controls: Recall & View Switcher -->
+<div class="flex items-center gap-space-sm">
+<!-- Recall Previous Bump Button -->
+<button class="h-12 px-space-md rounded-lg bg-surface-container-highest text-on-surface flex items-center gap-space-xs font-label-lg text-label-lg shadow-sm active:scale-95 transition-all" id="recall-btn" onclick="triggerRecallToast()" type="button">
+<span class="material-symbols-outlined text-primary text-[22px]">undo</span>
+<div class="flex flex-col items-start leading-none">
+<span class="font-label-sm text-label-sm text-secondary uppercase font-bold">Recall Bumped</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">#DP-8912 (T08)</span>
+</div>
+</button>
+<!-- KDS View Mode Selector -->
+<div class="flex items-center bg-surface-container p-1 rounded-lg">
+<button class="h-10 px-space-md rounded-md bg-surface-container-lowest text-on-surface font-label-md text-label-md font-bold shadow-sm flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[18px]">grid_view</span>
+<span class="hidden sm:inline">Grid (4-Col)</span>
+</button>
+<button class="h-10 px-space-md rounded-md text-secondary hover:text-on-surface font-label-md text-label-md font-medium transition-colors flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[18px]">splitscreen</span>
+<span class="hidden md:inline">Compact</span>
+</button>
+<button class="h-10 px-space-md rounded-md text-secondary hover:text-on-surface font-label-md text-label-md font-medium transition-colors flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[18px]">pace</span>
+<span class="hidden md:inline">Course Timing</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Row 2: Station Routing Filters & Live Audio Alerts -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm pt-space-xs">
+<div class="flex items-center gap-space-xs overflow-x-auto py-0.5">
+<button class="h-10 px-space-md rounded-full bg-on-surface text-surface-lowest font-label-md text-label-md font-bold flex items-center gap-1.5 shadow-sm" type="button">
+<span>All Orders</span>
+<span class="bg-surface-container-lowest/25 px-2 py-0.5 rounded-full text-label-sm font-bold">9</span>
+</button>
+<button class="h-10 px-space-md rounded-full bg-surface-container-lowest text-on-surface hover:bg-surface-container font-label-md text-label-md font-semibold flex items-center gap-1.5 transition-colors" type="button">
+<span>Dine-In QR</span>
+<span class="bg-surface-container px-2 py-0.5 rounded-full text-label-sm font-bold text-secondary">7</span>
+</button>
+<button class="h-10 px-space-md rounded-full bg-surface-container-lowest text-on-surface hover:bg-surface-container font-label-md text-label-md font-semibold flex items-center gap-1.5 transition-colors" type="button">
+<span class="material-symbols-outlined text-primary text-[18px]">takeout_dining</span>
+<span>Takeout / Delivery</span>
+<span class="bg-surface-container px-2 py-0.5 rounded-full text-label-sm font-bold text-secondary">2</span>
+</button>
+<button class="h-10 px-space-md rounded-full bg-surface-container-lowest text-on-surface hover:bg-surface-container font-label-md text-label-md font-semibold flex items-center gap-1.5 transition-colors" type="button">
+<span class="material-symbols-outlined text-primary-container text-[18px]">star</span>
+<span>VIP Priority</span>
+<span class="bg-primary-container/20 text-on-primary-container px-2 py-0.5 rounded-full text-label-sm font-bold">1</span>
+</button>
+</div>
+<!-- Quick Audio & Heatlamp Dimmer Status -->
+<div class="hidden lg:flex items-center gap-space-md text-secondary font-label-sm text-label-sm">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-tertiary text-[18px]">volume_up</span>
+<span>Bumper Chimes: <strong class="text-on-surface">Active</strong></span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[18px]">sensors</span>
+<span>POS Direct Sync: <strong class="text-tertiary">Real-time (0.4s)</strong></span>
+</div>
+</div>
+</div>
+</section>
+<!-- KITCHEN ORDER TICKET (KOT) GRID DISPLAY -->
+<section class="w-full p-gutter grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-gutter items-start">
+<!-- TICKET 1: CRITICAL OVERDUE (Flashing Urgent Header / Red SLA) -->
+<article class="w-full flex flex-col bg-surface-container-lowest rounded-xl shadow-md overflow-hidden ring-2 ring-error transition-all duration-200" id="ticket-dp8919">
+<!-- Urgent Red Header -->
+<div class="bg-error px-space-md py-space-sm text-on-error flex items-center justify-between">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-headline-sm font-black tracking-tight">TABLE 02</span>
+<span class="px-2 py-0.5 rounded bg-error-container text-on-error-container font-label-sm text-label-sm font-bold">4 Guests</span>
+</div>
+<span class="font-label-sm text-label-sm opacity-90">Order #DP-8919 • Sarah K. • Dine-In QR</span>
+</div>
+<!-- Pulsing Timer Badge -->
+<div class="flex flex-col items-end">
+<div class="bg-error-container text-on-error-container px-space-sm py-1 rounded font-numeral-timer text-headline-sm font-black flex items-center gap-1 animate-pulse">
+<span class="material-symbols-outlined text-[20px]">timer_off</span>
+<span>19:42</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-error uppercase font-bold mt-0.5 tracking-wider">+4:42 OVER SLA</span>
+</div>
+</div>
+<!-- Ticket Items List -->
+<div class="p-space-md flex flex-col gap-space-sm divide-y-0">
+<!-- Item 1: Dry-aged Ribeye -->
+<div class="ticket-row group cursor-pointer p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors flex items-start justify-between gap-space-sm" onclick="toggleTicketItem(this)">
+<div class="flex items-start gap-space-sm flex-1 min-w-0">
+<span class="item-checkbox w-7 h-7 rounded-md bg-surface-container-lowest flex items-center justify-center text-secondary shrink-0 shadow-sm transition-transform active:scale-90">
+<span class="material-symbols-outlined text-[18px]">check_box_outline_blank</span>
+</span>
+<div class="flex flex-col min-w-0 flex-1">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="font-title-md text-title-md font-bold text-on-surface">1x Dry-aged Ribeye 14oz</span>
+<span class="px-2 py-0.5 rounded bg-primary-container text-on-primary font-label-sm text-label-sm font-extrabold uppercase">Grill 01</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-on-surface font-label-sm text-label-sm font-bold">Medium</span>
+</div>
+<p class="font-body-sm text-body-sm text-primary font-semibold mt-1">
+                Note: Charred Broccolini, Garlic Herb Butter, Coarse Maldon Salt
+              </p>
+</div>
+</div>
+</div>
+<!-- Item 2: Duck Confit -->
+<div class="ticket-row group cursor-pointer p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors flex items-start justify-between gap-space-sm" onclick="toggleTicketItem(this)">
+<div class="flex items-start gap-space-sm flex-1 min-w-0">
+<span class="item-checkbox w-7 h-7 rounded-md bg-surface-container-lowest flex items-center justify-center text-secondary shrink-0 shadow-sm transition-transform active:scale-90">
+<span class="material-symbols-outlined text-[18px]">check_box_outline_blank</span>
+</span>
+<div class="flex flex-col min-w-0 flex-1">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="font-title-md text-title-md font-bold text-on-surface">1x Slow-Roasted Duck Confit</span>
+<span class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-fixed font-label-sm text-label-sm font-extrabold uppercase">Saute 02</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant font-medium mt-1">
+                Note: Extra Cherry Jus reduction, ensure extra crispy skin
+              </p>
+</div>
+</div>
+</div>
+<!-- Item 3: Truffle Fries (ALREADY DONE) -->
+<div class="ticket-row group cursor-pointer p-space-sm rounded-lg bg-surface-container-highest/40 opacity-60 flex items-start justify-between gap-space-sm" onclick="toggleTicketItem(this)">
+<div class="flex items-start gap-space-sm flex-1 min-w-0">
+<span class="item-checkbox w-7 h-7 rounded-md bg-tertiary text-on-tertiary flex items-center justify-center shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[18px]">check</span>
+</span>
+<div class="flex flex-col min-w-0 flex-1">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="font-title-md text-title-md font-bold text-on-surface line-through">2x Truffle Fries w/ Pecorino</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-secondary font-label-sm text-label-sm font-bold uppercase">Fryer</span>
+<span class="px-2 py-0.5 rounded bg-tertiary text-on-tertiary font-label-sm text-label-sm font-bold">READY AT EXPO</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Item 4: Wine Bottle (Sent to Runner) -->
+<div class="p-space-sm rounded-lg bg-surface-container-highest/20 opacity-70 flex items-start justify-between gap-space-sm">
+<div class="flex items-start gap-space-sm flex-1 min-w-0">
+<span class="w-7 h-7 rounded-md bg-tertiary/20 text-tertiary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">done_all</span>
+</span>
+<div class="flex flex-col min-w-0 flex-1">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="font-body-md text-body-md font-medium text-secondary line-through">1x Pinot Noir Oregon (Bottle)</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-secondary font-label-sm text-label-sm uppercase">Bar</span>
+<span class="text-tertiary font-label-sm text-label-sm font-semibold">Runner Dispatched</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Ticket Tactile Bottom Action Bar -->
+<div class="p-space-md bg-surface-container-low flex flex-col gap-space-xs">
+<div class="grid grid-cols-2 gap-space-xs">
+<button class="h-12 rounded-lg bg-error-container text-on-error-container font-label-md text-label-md font-bold flex items-center justify-center gap-1 active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[18px]">notifications_active</span>
+<span>Alert Expo</span>
+</button>
+<button class="h-12 rounded-lg bg-surface-container-highest text-on-surface font-label-md text-label-md font-bold flex items-center justify-center gap-1 active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[18px]">print</span>
+<span>Reprint Chit</span>
+</button>
+</div>
+<!-- High-Touch Bump CTA -->
+<button class="h-14 w-full rounded-xl bg-error text-on-error font-title-md text-title-md font-black flex items-center justify-center gap-2 shadow-md hover:brightness-110 active:scale-98 transition-all" onclick="bumpTicket('ticket-dp8919', 'Table 02', '#DP-8919')" type="button">
+<span class="material-symbols-outlined text-[24px]">task_alt</span>
+<span>BUMP TICKET / READY</span>
+</button>
+</div>
+</article>
+<!-- TICKET 2: ACTIVE PREPARING WITH CRITICAL ALLERGY BANNER (Table 04 / Order #DP-8924) -->
+<article class="w-full flex flex-col bg-surface-container-lowest rounded-xl shadow-md overflow-hidden transition-all duration-200" id="ticket-dp8924">
+<!-- Amber Header -->
+<div class="bg-primary-container px-space-md py-space-sm text-on-primary flex items-center justify-between">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-headline-sm font-black tracking-tight">TABLE 04</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest/30 text-white font-label-sm text-label-sm font-bold">Booth A • 2 Guests</span>
+</div>
+<span class="font-label-sm text-label-sm text-white/90">Order #DP-8924 • Server: Marco V.</span>
+</div>
+<div class="flex flex-col items-end">
+<div class="bg-surface-container-lowest text-primary font-numeral-timer text-headline-sm font-black px-space-sm py-1 rounded flex items-center gap-1 shadow-sm">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container animate-ping"></span>
+<span>11:15</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-primary font-bold mt-0.5">3:45 remaining (SLA 15m)</span>
+</div>
+</div>
+<!-- CRITICAL ALLERGY ALERT ACCENT BANNER -->
+<div class="bg-error px-space-md py-2.5 text-on-error flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-white text-[24px] animate-bounce shrink-0">warning</span>
+<div class="flex flex-col leading-tight">
+<span class="font-label-sm text-label-sm uppercase font-black tracking-wider text-white">Strict Allergy Notice:</span>
+<span class="font-label-md text-label-md font-bold text-white">TREE-NUT ALLERGY (GUEST 2) • SANITIZE COOKWARE</span>
+</div>
+</div>
+<!-- Items List -->
+<div class="p-space-md flex flex-col gap-space-sm">
+<!-- Item 1: Smoked Prime Ribeye -->
+<div class="ticket-row group cursor-pointer p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors flex items-start justify-between gap-space-sm" onclick="toggleTicketItem(this)">
+<div class="flex items-start gap-space-sm flex-1 min-w-0">
+<span class="item-checkbox w-7 h-7 rounded-md bg-surface-container-lowest flex items-center justify-center text-secondary shrink-0 shadow-sm transition-transform active:scale-90">
+<span class="material-symbols-outlined text-[18px]">check_box_outline_blank</span>
+</span>
+<div class="flex flex-col min-w-0 flex-1">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="font-title-md text-title-md font-bold text-on-surface">1x Smoked Prime Ribeye (12oz)</span>
+<span class="px-2 py-0.5 rounded bg-primary-container text-on-primary font-label-sm text-label-sm font-extrabold uppercase">Grill 01</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-on-surface font-label-sm text-label-sm font-bold">Med-Rare</span>
+</div>
+<div class="flex flex-wrap items-center gap-1.5 mt-1.5">
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm font-semibold">Herb Garlic Butter</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm font-semibold">Charred Broccolini</span>
+<span class="px-2 py-0.5 rounded bg-tertiary-container text-on-tertiary-container font-label-sm text-label-sm font-bold">GF Certified</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Item 2: Burrata Caprese Royale -->
+<div class="ticket-row group cursor-pointer p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors flex items-start justify-between gap-space-sm" onclick="toggleTicketItem(this)">
+<div class="flex items-start gap-space-sm flex-1 min-w-0">
+<span class="item-checkbox w-7 h-7 rounded-md bg-surface-container-lowest flex items-center justify-center text-secondary shrink-0 shadow-sm transition-transform active:scale-90">
+<span class="material-symbols-outlined text-[18px]">check_box_outline_blank</span>
+</span>
+<div class="flex flex-col min-w-0 flex-1">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="font-title-md text-title-md font-bold text-on-surface">1x Burrata Caprese Royale</span>
+<span class="px-2 py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-extrabold uppercase">Cold Larder</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant font-medium mt-1">
+                Extra 12yr Modena balsamic glaze • Heirloom baby cherry tomatoes • NO PESTO (Nut Safe)
+              </p>
+</div>
+</div>
+</div>
+<!-- Item 3: Artisan Mint Lime Soda -->
+<div class="p-space-sm rounded-lg bg-surface-container-highest/30 flex items-start justify-between gap-space-sm">
+<div class="flex items-start gap-space-sm flex-1 min-w-0">
+<span class="w-7 h-7 rounded-md bg-tertiary text-on-tertiary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">check</span>
+</span>
+<div class="flex flex-col min-w-0 flex-1">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="font-body-md text-body-md font-bold text-on-surface line-through">2x Artisan Mint Lime Soda</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-secondary font-label-sm text-label-sm uppercase">Bar Station</span>
+<span class="px-2 py-0.5 rounded bg-tertiary text-on-tertiary font-label-sm text-label-sm font-bold">READY AT EXPO</span>
+</div>
+<span class="font-body-sm text-body-sm text-secondary">Fresh spearmint, crushed ice, agave</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Footer -->
+<div class="p-space-md bg-surface-container-low flex flex-col gap-space-xs mt-auto">
+<div class="grid grid-cols-2 gap-space-xs">
+<button class="h-12 rounded-lg bg-surface-container-highest text-on-surface font-label-md text-label-md font-bold flex items-center justify-center gap-1 active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[18px]">pause_circle</span>
+<span>Hold Course 2</span>
+</button>
+<button class="h-12 rounded-lg bg-surface-container-highest text-on-surface font-label-md text-label-md font-bold flex items-center justify-center gap-1 active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[18px]">print</span>
+<span>Print Chit</span>
+</button>
+</div>
+<button class="h-14 w-full rounded-xl bg-primary-container text-on-primary font-title-md text-title-md font-black flex items-center justify-center gap-2 shadow-md hover:brightness-110 active:scale-98 transition-all" onclick="bumpTicket('ticket-dp8924', 'Table 04', '#DP-8924')" type="button">
+<span class="material-symbols-outlined text-[24px]">soup_kitchen</span>
+<span>BUMP / PASS TO EXPO</span>
+</button>
+</div>
+</article>
+<!-- TICKET 3: NEW INCOMING (Table 07 / Order #DP-8921 - Normal / Blue Header) -->
+<article class="w-full flex flex-col bg-surface-container-lowest rounded-xl shadow-md overflow-hidden transition-all duration-200" id="ticket-dp8921">
+<div class="bg-surface-container-highest px-space-md py-space-sm text-on-surface flex items-center justify-between">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-headline-sm font-black tracking-tight">TABLE 07</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm font-bold">3 Guests</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary">Order #DP-8921 • Dave R. • QR Pay &amp; Order</span>
+</div>
+<div class="flex flex-col items-end">
+<div class="bg-surface-container-low text-on-surface font-numeral-timer text-headline-sm font-black px-space-sm py-1 rounded flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-tertiary text-[20px]">schedule</span>
+<span>02:40</span>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary font-bold mt-0.5">Target: 12m SLA</span>
+</div>
+</div>
+<!-- Ticket Items -->
+<div class="p-space-md flex flex-col gap-space-sm">
+<!-- Item 1: Truffle Risotto -->
+<div class="ticket-row group cursor-pointer p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors flex items-start justify-between gap-space-sm" onclick="toggleTicketItem(this)">
+<div class="flex items-start gap-space-sm flex-1 min-w-0">
+<span class="item-checkbox w-7 h-7 rounded-md bg-surface-container-lowest flex items-center justify-center text-secondary shrink-0 shadow-sm transition-transform active:scale-90">
+<span class="material-symbols-outlined text-[18px]">check_box_outline_blank</span>
+</span>
+<div class="flex flex-col min-w-0 flex-1">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="font-title-md text-title-md font-bold text-on-surface">2x Handcrafted Truffle Risotto</span>
+<span class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-fixed font-label-sm text-label-sm font-extrabold uppercase">Pasta / Saute</span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary mt-1">
+                Shaved winter black truffle, wild foraged mushrooms, aged parmesan
+              </p>
+</div>
+</div>
+</div>
+<!-- Item 2: Calamari Fritti -->
+<div class="ticket-row group cursor-pointer p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors flex items-start justify-between gap-space-sm" onclick="toggleTicketItem(this)">
+<div class="flex items-start gap-space-sm flex-1 min-w-0">
+<span class="item-checkbox w-7 h-7 rounded-md bg-surface-container-lowest flex items-center justify-center text-secondary shrink-0 shadow-sm transition-transform active:scale-90">
+<span class="material-symbols-outlined text-[18px]">check_box_outline_blank</span>
+</span>
+<div class="flex flex-col min-w-0 flex-1">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="font-title-md text-title-md font-bold text-on-surface">1x Crispy Calamari Fritti</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-secondary font-label-sm text-label-sm font-bold uppercase">Fryer</span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary mt-1">
+                Charred lemon wedge, caper-garlic aioli dip
+              </p>
+</div>
+</div>
+</div>
+<!-- Item 3: Beverage -->
+<div class="ticket-row group cursor-pointer p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors flex items-start justify-between gap-space-sm" onclick="toggleTicketItem(this)">
+<div class="flex items-start gap-space-sm flex-1 min-w-0">
+<span class="item-checkbox w-7 h-7 rounded-md bg-surface-container-lowest flex items-center justify-center text-secondary shrink-0 shadow-sm transition-transform active:scale-90">
+<span class="material-symbols-outlined text-[18px]">check_box_outline_blank</span>
+</span>
+<div class="flex flex-col min-w-0 flex-1">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="font-title-md text-title-md font-bold text-on-surface">1x San Pellegrino 750ml</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-secondary font-label-sm text-label-sm uppercase">Bar</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Footer -->
+<div class="p-space-md bg-surface-container-low flex flex-col gap-space-xs mt-auto">
+<div class="grid grid-cols-2 gap-space-xs">
+<button class="h-12 rounded-lg bg-surface-container-highest text-on-surface font-label-md text-label-md font-bold flex items-center justify-center gap-1 active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[18px]">note_add</span>
+<span>Chit Note</span>
+</button>
+<button class="h-12 rounded-lg bg-surface-container-highest text-on-surface font-label-md text-label-md font-bold flex items-center justify-center gap-1 active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[18px]">print</span>
+<span>Print</span>
+</button>
+</div>
+<button class="h-14 w-full rounded-xl bg-tertiary text-on-tertiary font-title-md text-title-md font-black flex items-center justify-center gap-2 shadow-md hover:brightness-110 active:scale-98 transition-all" onclick="startPrepTicket(this)" type="button">
+<span class="material-symbols-outlined text-[24px]">play_arrow</span>
+<span>START PREPARATION</span>
+</button>
+</div>
+</article>
+<!-- TICKET 4: COURSE TIMING & HOLD (Table 15 / Order #DP-8922) -->
+<article class="w-full flex flex-col bg-surface-container-lowest rounded-xl shadow-md overflow-hidden transition-all duration-200" id="ticket-dp8922">
+<div class="bg-secondary-container px-space-md py-space-sm text-on-secondary-fixed flex items-center justify-between">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-headline-sm font-black tracking-tight">TABLE 15</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest text-on-surface font-label-sm text-label-sm font-bold">4 Guests</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-secondary-fixed-variant">Order #DP-8922 • Server: Alex C.</span>
+</div>
+<div class="flex flex-col items-end">
+<div class="bg-surface-container-lowest text-on-surface font-numeral-timer text-headline-sm font-black px-space-sm py-1 rounded flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-secondary text-[20px]">hourglass_top</span>
+<span>06:20</span>
+</div>
+<span class="font-label-sm text-label-sm font-bold text-primary mt-0.5">Course 2 HOLD</span>
+</div>
+</div>
+<!-- Course Cleared Alert Banner -->
+<div class="bg-tertiary-container px-space-md py-2 text-on-tertiary-container flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[20px]">local_fire_department</span>
+<span class="font-label-md text-label-md font-black">COURSE 1 CLEARED: FIRE MAINS NOW</span>
+</div>
+<!-- Ticket Items by Course -->
+<div class="p-space-md flex flex-col gap-space-sm">
+<!-- Course 1 Cleared -->
+<div class="p-space-xs bg-surface-container-low rounded-lg opacity-50 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-[18px]">check_circle</span>
+<span class="font-body-sm text-body-sm text-secondary line-through">Course 1: 2x Caesar Salad (Served)</span>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary font-bold">Done</span>
+</div>
+<!-- Course 2 - ACTIVE FIRING -->
+<div class="flex items-center gap-2 pt-1">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span class="font-label-sm text-label-sm font-black uppercase text-primary tracking-wide">Course 2: Wood-Fired Oven Firing</span>
+</div>
+<!-- Item 1: Prosciutto Pizza -->
+<div class="ticket-row group cursor-pointer p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors flex items-start justify-between gap-space-sm" onclick="toggleTicketItem(this)">
+<div class="flex items-start gap-space-sm flex-1 min-w-0">
+<span class="item-checkbox w-7 h-7 rounded-md bg-surface-container-lowest flex items-center justify-center text-secondary shrink-0 shadow-sm transition-transform active:scale-90">
+<span class="material-symbols-outlined text-[18px]">check_box_outline_blank</span>
+</span>
+<div class="flex flex-col min-w-0 flex-1">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="font-title-md text-title-md font-bold text-on-surface">1x Prosciutto &amp; Fig Pizza</span>
+<span class="px-2 py-0.5 rounded bg-primary-container text-on-primary font-label-sm text-label-sm font-extrabold uppercase">Pizza Oven</span>
+</div>
+<p class="font-body-sm text-body-sm text-primary font-semibold mt-1">
+                Extra Hot Honey Drizzle, Fior Di Latte Mozzarella
+              </p>
+</div>
+</div>
+</div>
+<!-- Item 2: Margherita DOP -->
+<div class="ticket-row group cursor-pointer p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors flex items-start justify-between gap-space-sm" onclick="toggleTicketItem(this)">
+<div class="flex items-start gap-space-sm flex-1 min-w-0">
+<span class="item-checkbox w-7 h-7 rounded-md bg-surface-container-lowest flex items-center justify-center text-secondary shrink-0 shadow-sm transition-transform active:scale-90">
+<span class="material-symbols-outlined text-[18px]">check_box_outline_blank</span>
+</span>
+<div class="flex flex-col min-w-0 flex-1">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="font-title-md text-title-md font-bold text-on-surface">1x Margherita DOP</span>
+<span class="px-2 py-0.5 rounded bg-primary-container text-on-primary font-label-sm text-label-sm font-extrabold uppercase">Pizza Oven</span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary mt-1">
+                San Marzano DOP, Buffalo Mozzarella, Fresh Basil
+              </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Footer -->
+<div class="p-space-md bg-surface-container-low flex flex-col gap-space-xs mt-auto">
+<button class="h-14 w-full rounded-xl bg-primary-container text-on-primary font-title-md text-title-md font-black flex items-center justify-center gap-2 shadow-md hover:brightness-110 active:scale-98 transition-all" onclick="bumpTicket('ticket-dp8922', 'Table 15', '#DP-8922')" type="button">
+<span class="material-symbols-outlined text-[24px]">local_fire_department</span>
+<span>BUMP MAINS TO OVEN</span>
+</button>
+</div>
+</article>
+<!-- TICKET 5: VIP SPECIAL REQUEST (Table 09 - Outdoor Terrace / Order #DP-8927) -->
+<article class="w-full flex flex-col bg-surface-container-lowest rounded-xl shadow-md overflow-hidden transition-all duration-200" id="ticket-dp8927">
+<div class="bg-surface-container-highest px-space-md py-space-sm text-on-surface flex items-center justify-between">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-headline-sm font-black tracking-tight">TABLE 09</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm font-bold">Outdoor Terrace</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary">Order #DP-8927 • Server: Tyler M.</span>
+</div>
+<div class="flex flex-col items-end">
+<div class="bg-surface-container-low text-on-surface font-numeral-timer text-headline-sm font-black px-space-sm py-1 rounded flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-secondary text-[20px]">schedule</span>
+<span>08:50</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-semibold mt-0.5">SLA: 15m</span>
+</div>
+</div>
+<!-- VIP Banner -->
+<div class="bg-primary-fixed text-on-primary-fixed px-space-md py-1.5 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">star</span>
+<span class="font-label-md text-label-md font-bold">VIP GUEST • OWNER TABLE FRIEND • EXPEDITE PLATING</span>
+</div>
+<!-- Items List -->
+<div class="p-space-md flex flex-col gap-space-sm">
+<!-- Item 1: Sea Bass -->
+<div class="ticket-row group cursor-pointer p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors flex items-start justify-between gap-space-sm" onclick="toggleTicketItem(this)">
+<div class="flex items-start gap-space-sm flex-1 min-w-0">
+<span class="item-checkbox w-7 h-7 rounded-md bg-surface-container-lowest flex items-center justify-center text-secondary shrink-0 shadow-sm transition-transform active:scale-90">
+<span class="material-symbols-outlined text-[18px]">check_box_outline_blank</span>
+</span>
+<div class="flex flex-col min-w-0 flex-1">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="font-title-md text-title-md font-bold text-on-surface">2x Chilean Sea Bass</span>
+<span class="px-2 py-0.5 rounded bg-primary-container text-on-primary font-label-sm text-label-sm font-extrabold uppercase">Grill 01</span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary mt-1">
+                Asparagus spear bundle, lemon beurre blanc sauce, crispy skin
+              </p>
+</div>
+</div>
+</div>
+<!-- Item 2: Beetroot Salad -->
+<div class="ticket-row group cursor-pointer p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors flex items-start justify-between gap-space-sm" onclick="toggleTicketItem(this)">
+<div class="flex items-start gap-space-sm flex-1 min-w-0">
+<span class="item-checkbox w-7 h-7 rounded-md bg-surface-container-lowest flex items-center justify-center text-secondary shrink-0 shadow-sm transition-transform active:scale-90">
+<span class="material-symbols-outlined text-[18px]">check_box_outline_blank</span>
+</span>
+<div class="flex flex-col min-w-0 flex-1">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="font-title-md text-title-md font-bold text-on-surface">1x Heirloom Beetroot Salad</span>
+<span class="px-2 py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-extrabold uppercase">Cold Larder</span>
+</div>
+<p class="font-body-sm text-body-sm text-primary font-semibold mt-1">
+                Goat cheese mousse, candied walnuts in SEPARATE BOWL
+              </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Footer -->
+<div class="p-space-md bg-surface-container-low flex flex-col gap-space-xs mt-auto">
+<button class="h-14 w-full rounded-xl bg-on-surface text-surface-lowest font-title-md text-title-md font-black flex items-center justify-center gap-2 shadow-md hover:opacity-90 active:scale-98 transition-all" onclick="bumpTicket('ticket-dp8927', 'Table 09', '#DP-8927')" type="button">
+<span class="material-symbols-outlined text-[24px]">verified</span>
+<span>BUMP / PLATED</span>
+</button>
+</div>
+</article>
+<!-- TICKET 6: TAKEAWAY / ONLINE DISPATCH (UberEats #DP-8930) -->
+<article class="w-full flex flex-col bg-surface-container-lowest rounded-xl shadow-md overflow-hidden transition-all duration-200" id="ticket-dp8930">
+<!-- Takeout Header with Warning Timer -->
+<div class="bg-primary-container px-space-md py-space-sm text-on-primary flex items-center justify-between">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-headline-sm font-black tracking-tight">UBEREATS #8930</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest text-on-surface font-label-sm text-label-sm font-bold uppercase">Takeaway</span>
+</div>
+<span class="font-label-sm text-label-sm text-white/90">Courier: Carlos M. (Arriving in 4m)</span>
+</div>
+<div class="flex flex-col items-end">
+<div class="bg-surface-container-lowest text-primary font-numeral-timer text-headline-sm font-black px-space-sm py-1 rounded flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">two_wheeler</span>
+<span>13:10</span>
+</div>
+<span class="font-label-sm text-label-sm text-white uppercase font-bold mt-0.5">SLA Warning</span>
+</div>
+</div>
+<!-- Takeout Packaging Verification Checklist -->
+<div class="bg-surface-container px-space-md py-2 flex items-center justify-between text-on-surface">
+<span class="font-label-sm text-label-sm uppercase font-bold text-secondary">Packaging Checks:</span>
+<div class="flex items-center gap-2">
+<label class="flex items-center gap-1 cursor-pointer">
+<input checked="" class="w-4 h-4 accent-tertiary rounded" type="checkbox"/>
+<span class="font-label-sm text-label-sm font-semibold">Bags Sealed</span>
+</label>
+<label class="flex items-center gap-1 cursor-pointer">
+<input class="w-4 h-4 accent-primary-container rounded" type="checkbox"/>
+<span class="font-label-sm text-label-sm font-semibold">Drinks Packed</span>
+</label>
+</div>
+</div>
+<!-- Items List -->
+<div class="p-space-md flex flex-col gap-space-sm">
+<!-- Item 1: Wagyu Burgers -->
+<div class="ticket-row group cursor-pointer p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors flex items-start justify-between gap-space-sm" onclick="toggleTicketItem(this)">
+<div class="flex items-start gap-space-sm flex-1 min-w-0">
+<span class="item-checkbox w-7 h-7 rounded-md bg-surface-container-lowest flex items-center justify-center text-secondary shrink-0 shadow-sm transition-transform active:scale-90">
+<span class="material-symbols-outlined text-[18px]">check_box_outline_blank</span>
+</span>
+<div class="flex flex-col min-w-0 flex-1">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="font-title-md text-title-md font-bold text-on-surface">2x Smash Wagyu Burger</span>
+<span class="px-2 py-0.5 rounded bg-primary-container text-on-primary font-label-sm text-label-sm font-extrabold uppercase">Grill 01</span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary mt-1">
+                Brioche bun, double cheddar, caramelized onions, Truffle Fries combo
+              </p>
+</div>
+</div>
+</div>
+<!-- Item 2: Chicken Brioche -->
+<div class="ticket-row group cursor-pointer p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors flex items-start justify-between gap-space-sm" onclick="toggleTicketItem(this)">
+<div class="flex items-start gap-space-sm flex-1 min-w-0">
+<span class="item-checkbox w-7 h-7 rounded-md bg-surface-container-lowest flex items-center justify-center text-secondary shrink-0 shadow-sm transition-transform active:scale-90">
+<span class="material-symbols-outlined text-[18px]">check_box_outline_blank</span>
+</span>
+<div class="flex flex-col min-w-0 flex-1">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="font-title-md text-title-md font-bold text-on-surface">1x Crispy Buttermilk Chicken</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-secondary font-label-sm text-label-sm font-bold uppercase">Fryer</span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary mt-1">
+                House dill pickles, smoked honey mustard
+              </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Footer -->
+<div class="p-space-md bg-surface-container-low flex flex-col gap-space-xs mt-auto">
+<button class="h-14 w-full rounded-xl bg-tertiary text-on-tertiary font-title-md text-title-md font-black flex items-center justify-center gap-2 shadow-md hover:brightness-110 active:scale-98 transition-all" onclick="bumpTicket('ticket-dp8930', 'Takeaway #8930', '#DP-8930')" type="button">
+<span class="material-symbols-outlined text-[24px]">shopping_bag</span>
+<span>BAG &amp; READY FOR PICKUP</span>
+</button>
+</div>
+</article>
+</section>
+<!-- BOTTOM HARDWARE STATUS, AUDIO TELEMETRY & STATION SUMMARY DOCK -->
+<section class="w-full bg-surface-container-lowest px-gutter py-space-sm shadow-lg flex flex-col md:flex-row items-center justify-between gap-space-md">
+<!-- Active Station Queue Workload Badges -->
+<div class="flex items-center gap-space-xs overflow-x-auto w-full md:w-auto py-1">
+<span class="font-label-sm text-label-sm font-bold uppercase text-secondary tracking-wider mr-1">Station Loads:</span>
+<span class="px-space-sm py-1.5 rounded-lg bg-surface-container text-on-surface font-label-sm text-label-sm font-bold flex items-center gap-1.5 whitespace-nowrap">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span>Grill: <strong>4</strong></span>
+</span>
+<span class="px-space-sm py-1.5 rounded-lg bg-surface-container text-on-surface font-label-sm text-label-sm font-bold flex items-center gap-1.5 whitespace-nowrap">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span>Cold Larder: <strong>3</strong></span>
+</span>
+<span class="px-space-sm py-1.5 rounded-lg bg-surface-container text-on-surface font-label-sm text-label-sm font-bold flex items-center gap-1.5 whitespace-nowrap">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span>Pizza Oven: <strong>2</strong></span>
+</span>
+<span class="px-space-sm py-1.5 rounded-lg bg-surface-container text-on-surface font-label-sm text-label-sm font-bold flex items-center gap-1.5 whitespace-nowrap">
+<span class="w-2 h-2 rounded-full bg-secondary-fixed-dim"></span>
+<span>Fryer: <strong>3</strong></span>
+</span>
+<span class="px-space-sm py-1.5 rounded-lg bg-surface-container text-on-surface font-label-sm text-label-sm font-bold flex items-center gap-1.5 whitespace-nowrap">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span>Bar: <strong>3</strong></span>
+</span>
+</div>
+<!-- Hardware Peripherals & Kitchen Controls -->
+<div class="flex items-center gap-space-sm shrink-0">
+<!-- Printer Telemetry -->
+<div class="flex items-center gap-1.5 bg-surface-container px-space-md py-2 rounded-lg text-on-surface font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-tertiary text-[18px]">print</span>
+<span>Epson Chit Printer: <strong class="text-on-surface font-bold">Online (Roll 82%)</strong></span>
+</div>
+<!-- Auto Scroll Toggle -->
+<button class="h-10 px-space-md rounded-lg bg-surface-container text-on-surface font-label-sm text-label-sm font-bold flex items-center gap-1.5 hover:bg-surface-container-high transition-colors" onclick="toggleAutoScroll(this)" type="button">
+<span class="material-symbols-outlined text-tertiary text-[18px]" id="autoscroll-icon">check_circle</span>
+<span>Auto-Scroll Oldest</span>
+</button>
+<!-- Heatlamp High Contrast Dimmer Toggle -->
+<button class="h-10 px-space-md rounded-lg bg-surface-container text-on-surface font-label-sm text-label-sm font-bold flex items-center gap-1.5 hover:bg-surface-container-high transition-colors" onclick="toggleHeatlampContrast()" type="button">
+<span class="material-symbols-outlined text-primary-container text-[18px]">wb_iridescent</span>
+<span>Heatlamp Filter</span>
+</button>
+</div>
+</section>
+<!-- RECALL REVERT TOAST (Initially Hidden) -->
+<div class="fixed bottom-20 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface px-space-lg py-space-md rounded-xl shadow-xl flex items-center gap-space-md z-50 transition-all opacity-0 pointer-events-none translate-y-4" id="recall-toast">
+<span class="material-symbols-outlined text-tertiary-fixed text-[24px]">history</span>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md font-bold text-white">Ticket Recalled</span>
+<span class="font-body-sm text-body-sm text-surface-dim">Order #DP-8912 (Table 08) restored to Kitchen Display</span>
+</div>
+<button class="px-3 py-1 rounded bg-surface-container-highest/20 hover:bg-surface-container-highest/40 text-white font-label-md text-label-md font-bold ml-space-sm" onclick="closeRecallToast()" type="button">
+      Dismiss
+    </button>
+</div>
+</div>
+<script>
+  // Interactive Ticket Checkbox Toggle
+  function toggleTicketItem(rowElement) {
+    const checkbox = rowElement.querySelector('.item-checkbox');
+    const textElements = rowElement.querySelectorAll('.font-title-md, p');
+    const icon = checkbox.querySelector('.material-symbols-outlined');
+
+    const isChecked = icon.innerText === 'check';
+
+    if (isChecked) {
+      icon.innerText = 'check_box_outline_blank';
+      checkbox.classList.remove('bg-tertiary', 'text-on-tertiary');
+      checkbox.classList.add('bg-surface-container-lowest', 'text-secondary');
+      textElements.forEach(el => el.classList.remove('line-through', 'opacity-60'));
+    } else {
+      icon.innerText = 'check';
+      checkbox.classList.add('bg-tertiary', 'text-on-tertiary');
+      checkbox.classList.remove('bg-surface-container-lowest', 'text-secondary');
+      textElements.forEach(el => el.classList.add('line-through', 'opacity-60'));
+    }
+  }
+
+  // Bump Ticket with Instant Visual Feedback
+  function bumpTicket(ticketId, tableLabel, orderId) {
+    const card = document.getElementById(ticketId);
+    if (!card) return;
+
+    // Visual shrink and fade
+    card.style.transform = 'scale(0.96)';
+    card.style.opacity = '0.3';
+    card.style.filter = 'grayscale(100%)';
+
+    setTimeout(() => {
+      card.classList.add('hidden');
+      triggerRecallToast(tableLabel + ' (' + orderId + ') Bumped');
+    }, 280);
+  }
+
+  // Start Prep Button
+  function startPrepTicket(button) {
+    button.innerHTML = '<span class="material-symbols-outlined text-[24px] animate-spin">refresh</span><span>COOKING IN PROGRESS</span>';
+    button.classList.remove('bg-tertiary');
+    button.classList.add('bg-primary-container');
+  }
+
+  // Toast Handling
+  function triggerRecallToast(customMsg) {
+    const toast = document.getElementById('recall-toast');
+    if (!toast) return;
+
+    if (customMsg) {
+      const msgEl = toast.querySelector('.font-body-sm');
+      if (msgEl) msgEl.innerText = customMsg;
+    }
+
+    toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+    toast.classList.add('opacity-100', 'translate-y-0');
+
+    setTimeout(() => {
+      closeRecallToast();
+    }, 4500);
+  }
+
+  function closeRecallToast() {
+    const toast = document.getElementById('recall-toast');
+    if (!toast) return;
+    toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+    toast.classList.remove('opacity-100', 'translate-y-0');
+  }
+
+  // Auto-scroll toggle
+  let autoScrollActive = true;
+  function toggleAutoScroll(btn) {
+    autoScrollActive = !autoScrollActive;
+    const icon = document.getElementById('autoscroll-icon');
+    if (autoScrollActive) {
+      icon.innerText = 'check_circle';
+      icon.className = 'material-symbols-outlined text-tertiary text-[18px]';
+    } else {
+      icon.innerText = 'cancel';
+      icon.className = 'material-symbols-outlined text-secondary text-[18px]';
+    }
+  }
+
+  // Heatlamp High-Contrast Simulation
+  let heatlampActive = false;
+  function toggleHeatlampContrast() {
+    heatlampActive = !heatlampActive;
+    const mainGrid = document.querySelector('section.grid');
+    if (!mainGrid) return;
+
+    if (heatlampActive) {
+      mainGrid.style.filter = 'contrast(125%) saturate(120%)';
+    } else {
+      mainGrid.style.filter = 'none';
+    }
+  }
+</script></main><footer class="w-full bg-surface-container-low py-space-sm border-t border-surface-container-high/60"><div class="w-full px-gutter flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm"><span>DinePlus KDS Engine v4.2 • High Speed Kitchen Network Connected</span><span class="font-numeral-timer text-numeral-timer">Status: Online • Sync Latency: 18ms</span></div></footer></body></html>

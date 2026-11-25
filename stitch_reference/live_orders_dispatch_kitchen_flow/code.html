@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"on-error-container":"#93000a","primary":"#9d4300","on-secondary-fixed":"#131b2e","on-tertiary-container":"#003b26","surface":"#f8f9ff","on-primary":"#ffffff","surface-bright":"#f8f9ff","surface-dim":"#cbdbf5","on-primary-fixed-variant":"#783200","on-tertiary-fixed":"#002113","on-secondary-fixed-variant":"#3f465c","on-secondary-container":"#5c647a","on-surface-variant":"#584237","tertiary-fixed-dim":"#4edea3","surface-container-low":"#eff4ff","surface-container-highest":"#d3e4fe","surface-tint":"#9d4300","inverse-primary":"#ffb690","surface-container-lowest":"#ffffff","secondary-fixed-dim":"#bec6e0","secondary-fixed":"#dae2fd","on-tertiary":"#ffffff","error-container":"#ffdad6","primary-container":"#f97316","outline":"#8c7164","tertiary-fixed":"#6ffbbe","inverse-on-surface":"#eaf1ff","secondary-container":"#dae2fd","surface-container-high":"#dce9ff","surface-container":"#e5eeff","primary-fixed-dim":"#ffb690","inverse-surface":"#213145","on-primary-fixed":"#341100","on-primary-container":"#582200","outline-variant":"#e0c0b1","on-secondary":"#ffffff","secondary":"#565e74","on-background":"#0b1c30","on-tertiary-fixed-variant":"#005236","error":"#ba1a1a","on-surface":"#0b1c30","tertiary":"#006c49","primary-fixed":"#ffdbca","tertiary-container":"#00b07a","on-error":"#ffffff","background":"#f8f9ff","surface-variant":"#d3e4fe"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-xl":"2.5rem","margin-mobile":"1rem","gutter-mobile":"1rem","space-md":"1rem","gutter":"1.5rem","space-lg":"1.5rem","margin":"2rem","space-sm":"0.5rem","space-xs":"0.25rem"},"fontFamily":{"title-md":["Plus Jakarta Sans"],"headline-xl-mobile":["Plus Jakarta Sans"],"display-lg":["Plus Jakarta Sans"],"label-sm":["Inter"],"body-sm":["Plus Jakarta Sans"],"label-lg":["Inter"],"body-lg":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"],"numeral-timer":["Inter"],"display-lg-mobile":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"headline-xl":["Plus Jakarta Sans"],"numeral-price":["Inter"],"label-md":["Inter"]},"fontSize":{"title-md":["16px",{"lineHeight":"24px","fontWeight":"600"}],"headline-xl-mobile":["26px",{"lineHeight":"34px","letterSpacing":"-0.015em","fontWeight":"700"}],"display-lg":["48px",{"lineHeight":"56px","letterSpacing":"-0.02em","fontWeight":"800"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.04em","fontWeight":"700"}],"body-sm":["12px",{"lineHeight":"18px","fontWeight":"400"}],"label-lg":["14px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"26px","fontWeight":"400"}],"headline-lg":["24px",{"lineHeight":"32px","letterSpacing":"-0.01em","fontWeight":"700"}],"body-md":["14px",{"lineHeight":"22px","fontWeight":"400"}],"numeral-timer":["13px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"display-lg-mobile":["36px",{"lineHeight":"44px","letterSpacing":"-0.02em","fontWeight":"800"}],"headline-sm":["20px",{"lineHeight":"28px","fontWeight":"600"}],"headline-xl":["32px",{"lineHeight":"40px","letterSpacing":"-0.015em","fontWeight":"700"}],"numeral-price":["16px",{"lineHeight":"24px","letterSpacing":"-0.01em","fontWeight":"700"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}]}}}};</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-low shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between select-none"><div class="flex flex-col"><div class="px-space-md pt-space-md pb-space-sm"><div class="flex items-center gap-space-sm px-space-xs mb-space-md"><div class="w-9 h-9 rounded-xl bg-primary flex items-center justify-center text-on-primary shadow-sm"><span class="material-symbols-outlined text-[20px]">restaurant_menu</span></div><div class="flex flex-col"><span class="font-title-md text-title-md text-on-surface tracking-tight leading-none">DinePlus</span><span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mt-space-xs">Operations Suite</span></div></div><div class="bg-surface-container-lowest p-space-sm rounded-xl shadow-[0_1px_3px_0_rgba(15,23,42,0.04)] flex items-center justify-between cursor-pointer hover:bg-surface-container-high transition-colors"><div class="flex flex-col min-w-0 pr-space-xs"><span class="font-label-lg text-label-lg text-on-surface truncate">The Copper Pan Bistro</span><div class="flex items-center gap-space-xs mt-space-xs"><span class="w-2 h-2 rounded-full bg-tertiary-container animate-pulse"></span><span class="font-label-sm text-label-sm text-tertiary truncate">Active • Open</span></div></div><span class="material-symbols-outlined text-on-surface-variant text-[20px]">unfold_more</span></div></div><nav class="flex flex-col gap-space-xs px-space-sm pt-space-xs" data-active-classes="bg-primary-container text-on-primary-container font-label-lg"><a aria-current="page" class="flex items-center justify-between px-space-sm py-space-sm rounded-lg transition-all bg-primary-container text-on-primary-container font-label-lg" data-path="live-orders" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[20px]">table_restaurant</span><span class="font-label-lg text-label-lg">Live Orders</span></div><span class="font-numeral-timer text-numeral-timer bg-primary-container text-on-primary-container px-space-xs py-0.5 rounded-full min-w-[20px] text-center font-bold">8</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="table-floor-plan" href="#"><span class="material-symbols-outlined text-[20px]">grid_view</span><span class="font-label-lg text-label-lg">Table Floor Plan</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="menu-management" href="#"><span class="material-symbols-outlined text-[20px]">restaurant</span><span class="font-label-lg text-label-lg">Menu Management</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="kitchen-display" href="#"><span class="material-symbols-outlined text-[20px]">countertops</span><span class="font-label-lg text-label-lg">Kitchen Display (KDS)</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="analytics-reports" href="#"><span class="material-symbols-outlined text-[20px]">bar_chart</span><span class="font-label-lg text-label-lg">Analytics &amp; Reports</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="staff-shifts" href="#"><span class="material-symbols-outlined text-[20px]">badge</span><span class="font-label-lg text-label-lg">Staff &amp; Shifts</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="restaurant-settings" href="#"><span class="material-symbols-outlined text-[20px]">tune</span><span class="font-label-lg text-label-lg">Restaurant Settings</span></a></nav></div><div class="p-space-sm flex flex-col gap-space-xs"><div class="bg-surface-container-lowest p-space-sm rounded-xl shadow-[0_1px_3px_0_rgba(15,23,42,0.04)] flex flex-col gap-space-sm"><div class="flex items-center justify-between"><div class="flex items-center gap-space-xs"><span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span><span class="font-label-sm text-label-sm text-on-surface-variant truncate">Live Sync • 12ms</span></div><div class="flex items-center gap-space-xs text-on-surface-variant hover:text-on-surface cursor-pointer"><span class="material-symbols-outlined text-[16px]">volume_up</span><span class="font-label-sm text-label-sm font-semibold">Chime ON</span></div></div><div class="flex items-center justify-between pt-space-xs"><div class="flex items-center gap-space-sm min-w-0"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="flex flex-col min-w-0"><span class="font-label-lg text-label-lg text-on-surface truncate">Chef Alexandre</span><span class="font-body-sm text-body-sm text-on-surface-variant truncate">Floor Mgr • Shift Active</span></div></div><span class="material-symbols-outlined text-on-surface-variant text-[18px] cursor-pointer hover:text-on-surface">more_vert</span></div></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-lg"><div class="flex items-center gap-space-md w-full max-w-md"><div class="flex items-center gap-space-sm bg-surface-container-lowest px-space-md py-1.5 rounded-xl shadow-[0_1px_3px_0_rgba(15,23,42,0.04)] w-full text-on-surface-variant focus-within:ring-2 focus-within:ring-primary focus-within:text-on-surface transition-all"><span class="material-symbols-outlined text-[18px]">search</span><input class="bg-transparent border-0 outline-none w-full font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant/70" placeholder="Search order #, table, customer, dish... (⌘K)" type="text"/></div></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs"><button class="bg-primary text-on-primary px-space-md py-1.5 rounded-full font-label-md text-label-md flex items-center gap-space-xs hover:bg-primary-container transition-all active:scale-95" type="button"><span class="material-symbols-outlined text-[16px]">add</span><span>New Walk-in Order</span></button><button class="bg-surface-container-lowest text-on-surface hover:bg-surface-container hover:text-on-surface px-space-sm py-1.5 rounded-full font-label-md text-label-md flex items-center gap-space-xs transition-all active:scale-95 shadow-[0_1px_3px_0_rgba(15,23,42,0.04)]" type="button"><span class="material-symbols-outlined text-[16px]">qr_code_2</span><span>Quick QR Print</span></button><button class="bg-surface-container-lowest text-on-surface hover:bg-surface-container hover:text-on-surface px-space-sm py-1.5 rounded-full font-label-md text-label-md flex items-center gap-space-xs transition-all active:scale-95 shadow-[0_1px_3px_0_rgba(15,23,42,0.04)]" type="button"><span class="material-symbols-outlined text-[16px]">notifications_active</span><span>Call Floor Staff</span></button></div><div class="h-6 w-[1px] bg-outline-variant/40"></div><div class="flex items-center gap-space-sm"><div class="flex items-center gap-space-xs bg-surface-container-lowest px-space-sm py-1 rounded-full shadow-[0_1px_3px_0_rgba(15,23,42,0.04)]"><span class="w-2 h-2 rounded-full bg-tertiary-container animate-pulse"></span><span class="font-label-sm text-label-sm text-tertiary font-semibold">Accepting Orders</span></div><div class="flex items-center gap-space-xs px-space-xs text-on-surface-variant"><span class="material-symbols-outlined text-[18px]">schedule</span><span class="font-numeral-timer text-numeral-timer font-semibold text-on-surface">1:42 PM</span><span class="font-label-sm text-label-sm text-on-surface-variant">• Lunch Rush</span></div><div class="relative flex items-center justify-center p-1.5 rounded-full bg-surface-container-lowest hover:bg-surface-container text-on-surface cursor-pointer shadow-[0_1px_3px_0_rgba(15,23,42,0.04)]"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-0.5 right-0.5 w-4 h-4 bg-primary text-on-primary rounded-full text-[10px] font-bold flex items-center justify-center leading-none">3</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0 cursor-pointer"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<!-- Subtle decorative ambient background elements -->
+<div class="relative w-full overflow-hidden">
+<div class="absolute -top-24 right-1/4 w-96 h-96 rounded-full bg-primary/5 blur-3xl pointer-events-none -z-10"></div>
+<div class="absolute top-1/2 left-10 w-72 h-72 rounded-full bg-tertiary/5 blur-3xl pointer-events-none -z-10"></div>
+<!-- KPI Metrics Ribbon -->
+<div class="px-space-lg pt-space-lg pb-space-md">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- Metric 1: Active Orders -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm relative overflow-hidden flex flex-col justify-between group hover:shadow-md transition-all">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-ping"></span>
+              Live Pipeline
+            </span>
+<div class="w-8 h-8 rounded-lg bg-surface-container-high text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">table_bar</span>
+</div>
+</div>
+<div class="mt-space-sm">
+<div class="flex items-baseline gap-space-xs">
+<span class="font-display-lg text-display-lg text-on-surface tracking-tight leading-none">8</span>
+<span class="font-headline-sm text-headline-sm text-on-surface-variant font-semibold">Active</span>
+</div>
+<div class="flex items-center gap-1.5 mt-space-xs text-on-surface-variant font-label-sm text-label-sm">
+<span class="bg-primary/10 text-primary px-1.5 py-0.5 rounded font-bold">3 New</span>
+<span class="text-outline-variant">•</span>
+<span class="bg-surface-container-high px-1.5 py-0.5 rounded text-on-surface font-semibold">4 Kitchen</span>
+<span class="text-outline-variant">•</span>
+<span class="bg-tertiary-container/20 text-tertiary px-1.5 py-0.5 rounded font-bold">1 Ready</span>
+</div>
+</div>
+<!-- Micro sparkline indicator -->
+<div class="absolute bottom-0 left-0 right-0 h-1 bg-surface-container">
+<div class="h-full bg-primary-container w-[65%] rounded-r-full transition-all"></div>
+</div>
+</div>
+<!-- Metric 2: Average Ticket Prep Time -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm relative overflow-hidden flex flex-col justify-between group hover:shadow-md transition-all">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[15px] text-tertiary">timer</span>
+              KDS Speed Index
+            </span>
+<div class="flex items-center gap-0.5 text-tertiary bg-tertiary-container/15 px-2 py-0.5 rounded-full font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">trending_down</span>
+<span>-3% vs ystd</span>
+</div>
+</div>
+<div class="mt-space-sm">
+<div class="flex items-baseline gap-space-xs">
+<span class="font-display-lg text-display-lg text-on-surface tracking-tight leading-none">14.2</span>
+<span class="font-headline-sm text-headline-sm text-on-surface-variant font-medium">mins</span>
+</div>
+<div class="flex items-center justify-between mt-space-xs">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Target bench: 16.0m</span>
+<span class="font-numeral-timer text-numeral-timer text-tertiary font-bold">92% within SLA</span>
+</div>
+</div>
+<div class="absolute bottom-0 left-0 right-0 h-1 bg-surface-container">
+<div class="h-full bg-tertiary w-[82%] rounded-r-full"></div>
+</div>
+</div>
+<!-- Metric 3: Today's Live Sales -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm relative overflow-hidden flex flex-col justify-between group hover:shadow-md transition-all">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[15px] text-primary">qr_code_scanner</span>
+              Table QR GMV
+            </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-2 py-0.5 rounded-full">94 Orders</span>
+</div>
+<div class="mt-space-sm">
+<div class="flex items-baseline gap-space-xs">
+<span class="font-display-lg text-display-lg text-on-surface tracking-tight leading-none">$3,480</span>
+<span class="font-headline-sm text-headline-sm text-on-surface-variant font-bold">.50</span>
+</div>
+<div class="flex items-center gap-space-xs mt-space-xs">
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Avg check $37.02</span>
+<span class="text-outline-variant">•</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold truncate">+18% vs lunch target</span>
+</div>
+</div>
+<div class="absolute bottom-0 left-0 right-0 h-1 bg-surface-container">
+<div class="h-full bg-primary w-[74%] rounded-r-full"></div>
+</div>
+</div>
+<!-- Metric 4: Critical Floor Alerts -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm relative overflow-hidden flex flex-col justify-between group hover:shadow-md transition-all">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-error flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-error animate-pulse"></span>
+              Live Service Pings
+            </span>
+<span class="bg-error-container text-on-error-container font-label-sm text-label-sm px-2 py-0.5 rounded-full font-bold">2 Unread</span>
+</div>
+<div class="mt-space-sm flex flex-col gap-1.5">
+<div class="flex items-center justify-between bg-surface-container-low px-space-sm py-1 rounded-lg">
+<span class="font-body-sm text-body-sm text-on-surface font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-primary">water_drop</span> Table 06: Water Refill
+              </span>
+<span class="font-numeral-timer text-numeral-timer text-on-surface-variant text-[11px]">1m ago</span>
+</div>
+<div class="flex items-center justify-between bg-surface-container-low px-space-sm py-1 rounded-lg">
+<span class="font-body-sm text-body-sm text-on-surface font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-secondary">payments</span> Table 14: Split Check
+              </span>
+<span class="font-numeral-timer text-numeral-timer text-on-surface-variant text-[11px]">3m ago</span>
+</div>
+</div>
+<div class="absolute bottom-0 left-0 right-0 h-1 bg-surface-container">
+<div class="h-full bg-error w-[40%] rounded-r-full"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Toolbar & Filter Controls -->
+<div class="px-space-lg mb-space-md">
+<div class="bg-surface-container-lowest rounded-2xl p-space-sm shadow-sm flex flex-col xl:flex-row xl:items-center justify-between gap-space-sm">
+<!-- Segmented Stage Tabs -->
+<div class="flex items-center gap-1 overflow-x-auto pb-1 xl:pb-0">
+<button class="bg-on-surface text-surface px-space-md py-1.5 rounded-xl font-label-md text-label-md flex items-center gap-space-xs shadow-sm whitespace-nowrap" type="button">
+<span>All Active</span>
+<span class="bg-surface/20 text-surface px-1.5 py-0.2 rounded-full font-numeral-timer text-[11px]">8</span>
+</button>
+<button class="hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface px-space-md py-1.5 rounded-xl font-label-md text-label-md flex items-center gap-space-xs transition-colors whitespace-nowrap relative" type="button">
+<span>New Incoming</span>
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-container opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary-container"></span>
+</span>
+<span class="bg-primary-container/20 text-primary px-1.5 py-0.2 rounded-full font-numeral-timer text-[11px] font-bold">3</span>
+</button>
+<button class="hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface px-space-md py-1.5 rounded-xl font-label-md text-label-md flex items-center gap-space-xs transition-colors whitespace-nowrap" type="button">
+<span>In Kitchen</span>
+<span class="bg-surface-container-high text-on-surface px-1.5 py-0.2 rounded-full font-numeral-timer text-[11px]">4</span>
+</button>
+<button class="hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface px-space-md py-1.5 rounded-xl font-label-md text-label-md flex items-center gap-space-xs transition-colors whitespace-nowrap" type="button">
+<span>Ready to Serve</span>
+<span class="bg-tertiary-container/20 text-tertiary px-1.5 py-0.2 rounded-full font-numeral-timer text-[11px] font-bold">1</span>
+</button>
+<button class="hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface px-space-md py-1.5 rounded-xl font-label-md text-label-md flex items-center gap-space-xs transition-colors whitespace-nowrap" type="button">
+<span>Settled Today</span>
+<span class="bg-surface-container text-on-surface-variant px-1.5 py-0.2 rounded-full font-numeral-timer text-[11px]">86</span>
+</button>
+</div>
+<!-- Filter & Search Controls -->
+<div class="flex items-center flex-wrap gap-space-xs">
+<!-- Section filter dropdown -->
+<div class="flex items-center gap-1.5 bg-surface-container-low px-space-sm py-1.5 rounded-xl text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">deck</span>
+<select class="bg-transparent text-label-sm font-label-sm font-semibold outline-none cursor-pointer pr-1">
+<option>All Sections (Terrace, Main, Bar)</option>
+<option>Indoor Terrace</option>
+<option>Main Dining Hall</option>
+<option>Bar &amp; Lounge</option>
+<option>Private Dining Room</option>
+</select>
+</div>
+<!-- Sort filter -->
+<div class="flex items-center gap-1.5 bg-surface-container-low px-space-sm py-1.5 rounded-xl text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">swap_vert</span>
+<select class="bg-transparent text-label-sm font-label-sm font-semibold outline-none cursor-pointer pr-1">
+<option>Wait Time (Longest first)</option>
+<option>Order Value ($ High to Low)</option>
+<option>Urgent / Allergy flagged</option>
+<option>Table Number (Ascending)</option>
+</select>
+</div>
+<!-- View Switcher -->
+<div class="flex items-center bg-surface-container-high p-0.5 rounded-xl">
+<button class="bg-surface-container-lowest text-on-surface p-1 rounded-lg shadow-xs" title="Kanban Board View" type="button">
+<span class="material-symbols-outlined text-[18px] block">view_kanban</span>
+</button>
+<button class="text-on-surface-variant hover:text-on-surface p-1 rounded-lg transition-colors" title="Table Spreadsheet View" type="button">
+<span class="material-symbols-outlined text-[18px] block">table_rows</span>
+</button>
+</div>
+<!-- Quick Refresh & Sound Toggle -->
+<button class="p-1.5 bg-surface-container-low hover:bg-surface-container text-on-surface-variant hover:text-on-surface rounded-xl transition-all" title="Kitchen Printer Connection: Online" type="button">
+<span class="material-symbols-outlined text-[18px] text-tertiary">print</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Main Workspace: Kanban & Slide-over Details Container -->
+<div class="px-space-lg pb-space-xl flex gap-space-lg items-start">
+<!-- KANBAN BOARD WRAPPER (Flexible Canvas) -->
+<div class="flex-1 min-w-0 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-md">
+<!-- ============================================== -->
+<!-- COLUMN 1: NEW INCOMING (3)                     -->
+<!-- ============================================== -->
+<div class="flex flex-col gap-space-md bg-surface-container-low/60 rounded-2xl p-space-sm">
+<!-- Column Header -->
+<div class="flex items-center justify-between px-space-xs py-1">
+<div class="flex items-center gap-space-xs">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container animate-pulse"></span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">New Incoming</h2>
+<span class="bg-primary-container text-on-primary-container font-label-sm text-label-sm px-2 py-0.5 rounded-full font-bold">3</span>
+</div>
+<button class="font-label-sm text-label-sm text-primary hover:underline font-semibold flex items-center gap-0.5" type="button">
+<span>Accept All</span>
+<span class="material-symbols-outlined text-[14px]">done_all</span>
+</button>
+</div>
+<!-- Order Card 1 (Active Selected: Order #DP-8924) -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-md shadow-md ring-2 ring-primary relative group cursor-pointer transition-all">
+<!-- Table & Time Metadata -->
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="bg-primary text-on-primary font-numeral-timer text-numeral-timer px-2 py-0.5 rounded-lg font-bold">Table 04</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Indoor Terrace</span>
+</div>
+<div class="flex items-center gap-1.5 mt-1">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">#DP-8924</span>
+<span class="text-outline-variant">•</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-semibold">Guest: Miller, J.</span>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-numeral-price text-numeral-price text-on-surface">$73.98</span>
+<span class="font-numeral-timer text-[11px] text-error font-bold flex items-center gap-0.5 bg-error-container/40 px-1.5 py-0.5 rounded-md mt-0.5">
+<span class="material-symbols-outlined text-[13px]">alarm</span> 4m ago
+                </span>
+</div>
+</div>
+<!-- Allergy Banner -->
+<div class="mt-space-sm bg-error-container/30 text-error rounded-xl p-space-xs px-space-sm flex items-center gap-space-xs font-label-sm text-label-sm font-bold">
+<span class="material-symbols-outlined text-[16px] text-error">warning</span>
+<span>Allergy Note: STRICT NUT-FREE PLEASE</span>
+</div>
+<!-- Items Ordered Breakdown -->
+<div class="mt-space-sm flex flex-col gap-2 font-body-sm text-body-sm text-on-surface">
+<div class="flex items-start justify-between">
+<div class="flex items-start gap-2">
+<span class="w-5 h-5 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm flex items-center justify-center font-bold shrink-0">1</span>
+<div>
+<span class="font-semibold text-on-surface">Smoked Prime Ribeye</span>
+<p class="text-[11px] text-on-surface-variant leading-tight">Med-rare, Garlic herb butter, Charred broccolini</p>
+</div>
+</div>
+<span class="font-numeral-price text-body-sm text-on-surface-variant">$48.00</span>
+</div>
+<div class="flex items-start justify-between">
+<div class="flex items-start gap-2">
+<span class="w-5 h-5 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm flex items-center justify-center font-bold shrink-0">1</span>
+<div>
+<span class="font-semibold text-on-surface">Burrata Caprese Royale</span>
+<p class="text-[11px] text-tertiary leading-tight">Dietary: Vegetarian</p>
+</div>
+</div>
+<span class="font-numeral-price text-body-sm text-on-surface-variant">$16.50</span>
+</div>
+<div class="flex items-start justify-between">
+<div class="flex items-start gap-2">
+<span class="w-5 h-5 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm flex items-center justify-center font-bold shrink-0">2</span>
+<span class="text-on-surface">Artisan Mint Lime Soda</span>
+</div>
+<span class="font-numeral-price text-body-sm text-on-surface-variant">$9.48</span>
+</div>
+</div>
+<!-- Actions Footer -->
+<div class="mt-space-md pt-space-xs flex items-center gap-space-xs">
+<button class="flex-1 bg-primary text-on-primary hover:bg-primary-container py-2 px-space-sm rounded-xl font-label-md text-label-md flex items-center justify-center gap-1 transition-all shadow-sm active:scale-95" type="button">
+<span class="material-symbols-outlined text-[17px]">soup_kitchen</span>
+<span>Send to Kitchen</span>
+</button>
+<button class="p-2 rounded-xl bg-surface-container-high hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors" title="Print Kitchen Chit" type="button">
+<span class="material-symbols-outlined text-[18px]">receipt_long</span>
+</button>
+<button class="p-2 rounded-xl bg-surface-container-high hover:bg-error-container text-on-surface-variant hover:text-error transition-colors" title="Reject / Modify Ticket" type="button">
+<span class="material-symbols-outlined text-[18px]">more_horiz</span>
+</button>
+</div>
+</div>
+<!-- Order Card 2: DP-8927 -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-md shadow-sm hover:shadow-md transition-all cursor-pointer">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="bg-surface-container-highest text-on-surface font-numeral-timer text-numeral-timer px-2 py-0.5 rounded-lg font-bold">Table 12</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Main Hall</span>
+</div>
+<div class="flex items-center gap-1.5 mt-1">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">#DP-8927</span>
+<span class="text-outline-variant">•</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Diners (2)</span>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-numeral-price text-numeral-price text-on-surface">$42.00</span>
+<span class="font-numeral-timer text-[11px] text-on-surface-variant font-semibold bg-surface-container px-1.5 py-0.5 rounded-md mt-0.5">
+                  2m ago
+                </span>
+</div>
+</div>
+<!-- Items -->
+<div class="mt-space-sm flex flex-col gap-1.5 font-body-sm text-body-sm text-on-surface">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-5 h-5 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm flex items-center justify-center font-bold">2</span>
+<span class="truncate">Truffle &amp; Wild Mushroom Risotto</span>
+</div>
+<span class="font-numeral-price text-body-sm text-on-surface-variant">$36.00</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-5 h-5 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm flex items-center justify-center font-bold">1</span>
+<span class="truncate">San Pellegrino Sparkling (750ml)</span>
+</div>
+<span class="font-numeral-price text-body-sm text-on-surface-variant">$6.00</span>
+</div>
+</div>
+<!-- Actions Footer -->
+<div class="mt-space-md flex items-center gap-space-xs">
+<button class="flex-1 bg-primary text-on-primary hover:bg-primary-container py-2 px-space-sm rounded-xl font-label-md text-label-md flex items-center justify-center gap-1 transition-all shadow-sm active:scale-95" type="button">
+<span class="material-symbols-outlined text-[17px]">soup_kitchen</span>
+<span>Accept to Kitchen</span>
+</button>
+<button class="p-2 rounded-xl bg-surface-container-high hover:bg-surface-container text-on-surface-variant hover:text-on-surface" title="Quick Options" type="button">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Order Card 3: DP-8929 -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-md shadow-sm hover:shadow-md transition-all cursor-pointer">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="bg-surface-container-highest text-on-surface font-numeral-timer text-numeral-timer px-2 py-0.5 rounded-lg font-bold">Table 08</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Window Booth</span>
+</div>
+<div class="flex items-center gap-1.5 mt-1">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">#DP-8929</span>
+<span class="text-outline-variant">•</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Bar Seating</span>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-numeral-price text-numeral-price text-on-surface">$28.50</span>
+<span class="font-numeral-timer text-[11px] text-tertiary font-bold bg-tertiary-container/15 px-1.5 py-0.5 rounded-md mt-0.5 flex items-center gap-0.5">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-ping"></span> Just now
+                </span>
+</div>
+</div>
+<div class="mt-space-sm flex flex-col gap-1.5 font-body-sm text-body-sm text-on-surface">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-5 h-5 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm flex items-center justify-center font-bold">1</span>
+<span>Crispy Calamari Fritti</span>
+</div>
+<span class="font-numeral-price text-body-sm text-on-surface-variant">$14.50</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-5 h-5 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm flex items-center justify-center font-bold">1</span>
+<span>Wood-fired Margherita</span>
+</div>
+<span class="font-numeral-price text-body-sm text-on-surface-variant">$14.00</span>
+</div>
+</div>
+<div class="mt-space-md flex items-center gap-space-xs">
+<button class="flex-1 bg-primary text-on-primary hover:bg-primary-container py-2 px-space-sm rounded-xl font-label-md text-label-md flex items-center justify-center gap-1 transition-all shadow-sm active:scale-95" type="button">
+<span class="material-symbols-outlined text-[17px]">soup_kitchen</span>
+<span>Accept to Kitchen</span>
+</button>
+</div>
+</div>
+</div>
+<!-- ============================================== -->
+<!-- COLUMN 2: PREPARING IN KITCHEN (4)             -->
+<!-- ============================================== -->
+<div class="flex flex-col gap-space-md bg-surface-container-low/60 rounded-2xl p-space-sm">
+<!-- Column Header -->
+<div class="flex items-center justify-between px-space-xs py-1">
+<div class="flex items-center gap-space-xs">
+<span class="w-2.5 h-2.5 rounded-full bg-surface-container-highest"></span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">Kitchen Prep</h2>
+<span class="bg-surface-container-highest text-on-surface font-label-sm text-label-sm px-2 py-0.5 rounded-full font-bold">4</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-semibold">Stations: 3 Active</span>
+</div>
+<!-- Order Card 1: DP-8919 (Overdue Amber Alert) -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-md shadow-sm relative group cursor-pointer hover:shadow-md transition-all">
+<div class="flex items-start justify-between">
+<div>
+<div class="flex items-center gap-2">
+<span class="bg-surface-container-highest text-on-surface font-numeral-timer text-numeral-timer px-2 py-0.5 rounded-lg font-bold">Table 02</span>
+<span class="font-label-sm text-label-sm bg-primary-container/20 text-primary px-1.5 py-0.5 rounded font-bold">Grill Station #1</span>
+</div>
+<div class="flex items-center gap-1.5 mt-1">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">#DP-8919</span>
+<span class="text-outline-variant">•</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Cook: Mateo</span>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-numeral-price text-numeral-price text-on-surface">$112.00</span>
+<!-- Overdue tag -->
+<div class="flex items-center gap-1 bg-error-container text-on-error-container font-numeral-timer text-[11px] font-bold px-2 py-0.5 rounded-md mt-0.5 animate-pulse">
+<span class="material-symbols-outlined text-[13px]">timer_off</span>
+<span>18m / 15m</span>
+</div>
+</div>
+</div>
+<!-- Prep Progress bar -->
+<div class="mt-space-sm">
+<div class="flex items-center justify-between text-label-sm font-label-sm mb-1">
+<span class="text-error font-bold">Over Target (+3 mins)</span>
+<span class="text-on-surface font-numeral-timer">85% Ready</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-primary-container rounded-full w-[85%] transition-all"></div>
+</div>
+</div>
+<!-- Items -->
+<div class="mt-space-sm flex flex-col gap-1 font-body-sm text-body-sm text-on-surface">
+<div class="flex items-center justify-between">
+<span>1x Dry-aged Ribeye 14oz (Medium)</span>
+<span class="text-tertiary font-label-sm font-bold">Plated</span>
+</div>
+<div class="flex items-center justify-between">
+<span>1x Slow-Roasted Duck Confit</span>
+<span class="text-primary font-label-sm font-bold">Finishing Sauces</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant">
+<span>1x Pinot Noir Oregon Bottle</span>
+<span class="text-on-surface-variant font-label-sm">Decanted</span>
+</div>
+</div>
+<!-- Action buttons -->
+<div class="mt-space-md pt-space-xs flex items-center gap-space-xs">
+<button class="flex-1 bg-tertiary text-on-tertiary hover:bg-tertiary-container py-2 px-space-sm rounded-xl font-label-md text-label-md flex items-center justify-center gap-1 transition-all shadow-sm active:scale-95" type="button">
+<span class="material-symbols-outlined text-[17px]">check_circle</span>
+<span>Mark Plated &amp; Ready</span>
+</button>
+<button class="px-space-sm py-2 rounded-xl bg-surface-container-high hover:bg-surface-container text-error font-label-sm text-label-sm flex items-center gap-1 font-bold" title="Expedite Ticket" type="button">
+<span class="material-symbols-outlined text-[16px]">bolt</span>
+<span>Expedite</span>
+</button>
+</div>
+</div>
+<!-- Order Card 2: DP-8921 -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-md shadow-sm relative group cursor-pointer hover:shadow-md transition-all">
+<div class="flex items-start justify-between">
+<div>
+<div class="flex items-center gap-2">
+<span class="bg-surface-container-highest text-on-surface font-numeral-timer text-numeral-timer px-2 py-0.5 rounded-lg font-bold">Table 07</span>
+<span class="font-label-sm text-label-sm bg-surface-container text-on-surface-variant px-1.5 py-0.5 rounded font-bold">Pasta &amp; Sauté</span>
+</div>
+<div class="flex items-center gap-1.5 mt-1">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">#DP-8921</span>
+<span class="text-outline-variant">•</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Diners (3)</span>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-numeral-price text-numeral-price text-on-surface">$64.00</span>
+<div class="flex items-center gap-1 bg-surface-container text-on-surface-variant font-numeral-timer text-[11px] font-semibold px-2 py-0.5 rounded-md mt-0.5">
+<span class="material-symbols-outlined text-[13px] text-tertiary">schedule</span>
+<span>9m / 14m</span>
+</div>
+</div>
+</div>
+<!-- Prep Progress bar -->
+<div class="mt-space-sm">
+<div class="flex items-center justify-between text-label-sm font-label-sm mb-1">
+<span class="text-on-surface-variant">Est. 5 mins remaining</span>
+<span class="text-on-surface font-numeral-timer">60%</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-tertiary-container rounded-full w-[60%] transition-all"></div>
+</div>
+</div>
+<div class="mt-space-sm flex flex-col gap-1 font-body-sm text-body-sm text-on-surface">
+<div class="truncate">2x Handcrafted Tagliatelle Bolognese</div>
+<div class="truncate">1x Wild Mushroom Agnolotti</div>
+</div>
+<div class="mt-space-md pt-space-xs flex items-center gap-space-xs">
+<button class="w-full bg-surface-container-high hover:bg-surface-container text-on-surface py-2 px-space-sm rounded-xl font-label-md text-label-md flex items-center justify-center gap-1 transition-all" type="button">
+<span class="material-symbols-outlined text-[17px]">soup_kitchen</span>
+<span>Move to Pass</span>
+</button>
+</div>
+</div>
+<!-- Order Card 3: DP-8922 -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-md shadow-sm relative group cursor-pointer hover:shadow-md transition-all">
+<div class="flex items-start justify-between">
+<div>
+<div class="flex items-center gap-2">
+<span class="bg-surface-container-highest text-on-surface font-numeral-timer text-numeral-timer px-2 py-0.5 rounded-lg font-bold">Table 15</span>
+<span class="font-label-sm text-label-sm bg-surface-container text-on-surface-variant px-1.5 py-0.5 rounded font-bold">Pizza Stone Oven</span>
+</div>
+<div class="flex items-center gap-1.5 mt-1">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">#DP-8922</span>
+<span class="text-outline-variant">•</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Diners (2)</span>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-numeral-price text-numeral-price text-on-surface">$39.50</span>
+<div class="flex items-center gap-1 bg-surface-container text-on-surface-variant font-numeral-timer text-[11px] font-semibold px-2 py-0.5 rounded-md mt-0.5">
+<span class="material-symbols-outlined text-[13px] text-tertiary">schedule</span>
+<span>5m / 12m</span>
+</div>
+</div>
+</div>
+<div class="mt-space-sm">
+<div class="flex items-center justify-between text-label-sm font-label-sm mb-1">
+<span class="text-on-surface-variant">Fired in oven</span>
+<span class="text-on-surface font-numeral-timer">35%</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-tertiary-container rounded-full w-[35%] transition-all"></div>
+</div>
+</div>
+<div class="mt-space-sm flex flex-col gap-1 font-body-sm text-body-sm text-on-surface truncate">
+<div>1x Prosciutto &amp; Fig Tartufata</div>
+<div>1x Caesar Salad (Anchovy extra)</div>
+</div>
+<div class="mt-space-md pt-space-xs flex items-center gap-space-xs">
+<button class="w-full bg-surface-container-high hover:bg-surface-container text-on-surface py-2 px-space-sm rounded-xl font-label-md text-label-md flex items-center justify-center gap-1 transition-all" type="button">
+<span class="material-symbols-outlined text-[17px]">soup_kitchen</span>
+<span>Move to Pass</span>
+</button>
+</div>
+</div>
+</div>
+<!-- ============================================== -->
+<!-- COLUMN 3: READY TO SERVE (1)                   -->
+<!-- ============================================== -->
+<div class="flex flex-col gap-space-md bg-surface-container-low/60 rounded-2xl p-space-sm">
+<!-- Column Header -->
+<div class="flex items-center justify-between px-space-xs py-1">
+<div class="flex items-center gap-space-xs">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary"></span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">Ready to Serve</h2>
+<span class="bg-tertiary-container text-on-tertiary-container font-label-sm text-label-sm px-2 py-0.5 rounded-full font-bold">1</span>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary font-bold">Heat Lamp Active</span>
+</div>
+<!-- Order Card 1: DP-8915 -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-md shadow-md border-2 border-tertiary-container/30 relative group cursor-pointer hover:shadow-lg transition-all">
+<!-- Glow effect -->
+<div class="absolute top-0 right-0 w-24 h-24 bg-tertiary-container/10 rounded-full blur-xl pointer-events-none"></div>
+<div class="flex items-start justify-between">
+<div>
+<div class="flex items-center gap-2">
+<span class="bg-tertiary text-on-tertiary font-numeral-timer text-numeral-timer px-2.5 py-0.5 rounded-lg font-bold">Table 09</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Terrace Pergola</span>
+</div>
+<div class="flex items-center gap-1.5 mt-1">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">#DP-8915</span>
+<span class="text-outline-variant">•</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-semibold">VIP Diner (Gold)</span>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-numeral-price text-numeral-price text-on-surface font-bold">$88.50</span>
+<span class="font-numeral-timer text-[11px] text-tertiary font-bold bg-tertiary-container/20 px-2 py-0.5 rounded-md mt-0.5 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">dinner_dining</span> Plated 2m ago
+                </span>
+</div>
+</div>
+<!-- Runner Assignment Tag -->
+<div class="mt-space-sm bg-tertiary-container/15 text-on-tertiary-container rounded-xl p-space-xs px-space-sm flex items-center justify-between">
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[16px] text-tertiary">directions_walk</span>
+<span>Runner: Marco V.</span>
+</div>
+<span class="font-label-sm text-[10px] uppercase font-bold text-tertiary bg-tertiary-container/30 px-1.5 py-0.5 rounded">Chit #44</span>
+</div>
+<!-- Items -->
+<div class="mt-space-sm flex flex-col gap-1.5 font-body-sm text-body-sm text-on-surface">
+<div class="flex items-center justify-between">
+<span>2x Pan-Seared Chilean Sea Bass</span>
+<span class="material-symbols-outlined text-tertiary text-[18px]">done</span>
+</div>
+<div class="flex items-center justify-between">
+<span>1x Truffle Fries with Pecorino</span>
+<span class="material-symbols-outlined text-tertiary text-[18px]">done</span>
+</div>
+<div class="flex items-center justify-between">
+<span>2x Hibiscus Basil Mocktails</span>
+<span class="material-symbols-outlined text-tertiary text-[18px]">done</span>
+</div>
+</div>
+<!-- Complete Hand-off Button -->
+<div class="mt-space-md pt-space-xs flex flex-col gap-2">
+<button class="w-full bg-tertiary-container text-on-tertiary-container hover:bg-tertiary hover:text-on-tertiary py-2.5 px-space-sm rounded-xl font-label-lg text-label-lg font-bold flex items-center justify-center gap-2 transition-all shadow-sm active:scale-95" type="button">
+<span class="material-symbols-outlined text-[20px]">room_service</span>
+<span>Confirm Served to Table</span>
+</button>
+<div class="flex items-center justify-center gap-space-sm text-on-surface-variant font-label-sm text-label-sm">
+<span class="hover:underline cursor-pointer">Notify Floor Captain</span>
+<span>•</span>
+<span class="hover:underline cursor-pointer">Recall to Pass</span>
+</div>
+</div>
+</div>
+<!-- Empty State or Completed preview card -->
+<div class="border-2 border-dashed border-outline-variant/50 rounded-2xl p-space-lg flex flex-col items-center justify-center text-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[32px] text-outline-variant mb-1">done_all</span>
+<span class="font-label-md text-label-md font-semibold text-on-surface">Queue Healthy</span>
+<span class="font-body-sm text-body-sm mt-0.5">Dispatched tickets automatically archive to table session.</span>
+</div>
+</div>
+</div>
+<!-- ============================================== -->
+<!-- SLIDE-OVER INSPECTION DRAWER / DETAILS PANE   -->
+<!-- Focused on Order #DP-8924                      -->
+<!-- ============================================== -->
+<aside class="w-full xl:w-[420px] shrink-0 bg-surface-container-lowest rounded-2xl shadow-xl flex flex-col overflow-hidden">
+<!-- Drawer Header -->
+<div class="bg-surface-container-low p-space-md flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="bg-primary text-on-primary font-numeral-timer text-numeral-timer px-2.5 py-1 rounded-lg font-bold">Table 04</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Indoor Terrace Zone A</span>
+</div>
+<div class="flex items-center gap-1">
+<button class="p-1 rounded-lg hover:bg-surface-container text-on-surface-variant" title="Print KOT Slip" type="button">
+<span class="material-symbols-outlined text-[18px]">print</span>
+</button>
+<button class="p-1 rounded-lg hover:bg-surface-container text-on-surface-variant" title="Close Panel" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+<div class="flex items-baseline justify-between mt-1">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight font-bold">Order #DP-8924</h1>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Placed via Table QR • Session #QR-4091</span>
+</div>
+<div class="text-right">
+<span class="font-numeral-price text-headline-sm text-on-surface font-extrabold">$73.98</span>
+<span class="block font-label-sm text-[11px] text-primary font-bold">Payment at Counter</span>
+</div>
+</div>
+</div>
+<!-- Drawer Body Content -->
+<div class="p-space-md flex flex-col gap-space-md overflow-y-auto max-h-[calc(100vh-280px)]">
+<!-- Dish Photo Thumbnail & Primary Allergy Callout -->
+<div class="flex items-center gap-space-md bg-surface-container-low rounded-xl p-space-sm">
+<img class="w-16 h-16 rounded-xl object-cover shrink-0 shadow-sm" data-alt="A beautifully plated medium-rare smoked prime ribeye steak with golden garlic herb butter melting over charred broccolini on an artisan ceramic plate, soft restaurant lighting, warm ambiance, food photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHhjWRltRvCVEWS03W3X07QrkKSapvnYtNOqskxo72kXh8gh_SBQkKmsCQ7KERLReuSLZUx4WuLv3Du1UD21lIwH2KqQsI6I0uRSQTaKsPi51iP_QHdGhd9-H3oy37RD7trnvf_HymPxtBYylyqp_7aV2ZZ28ssT1eaSe2E9AJyU5zQGTub3t7BSJUJ46tkHtrJa_vCyJP_NNMdRtggDkAasljHWxnLF7Uqc0P00g"/>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5 text-error font-label-sm text-label-sm font-bold">
+<span class="material-symbols-outlined text-[16px]">priority_high</span>
+<span>Critical Dietary Request</span>
+</div>
+<span class="font-body-md text-body-md font-semibold text-on-surface truncate">"Guest has tree-nut allergy"</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Server confirmed kitchen notified</span>
+</div>
+</div>
+<!-- Customer & Table Session Meta -->
+<div class="bg-surface-container-low/70 rounded-xl p-space-sm flex flex-col gap-2">
+<div class="flex items-center justify-between text-body-sm text-on-surface-variant">
+<span>Primary Guest:</span>
+<span class="font-semibold text-on-surface">Jennifer Miller (4 guests)</span>
+</div>
+<div class="flex items-center justify-between text-body-sm text-on-surface-variant">
+<span>Assigned Captain:</span>
+<span class="font-semibold text-on-surface">Alexandre R. (Floor Mgr)</span>
+</div>
+<div class="flex items-center justify-between text-body-sm text-on-surface-variant">
+<span>Table Seated Duration:</span>
+<span class="font-numeral-timer text-on-surface font-bold">28 minutes</span>
+</div>
+<div class="flex items-center justify-between text-body-sm text-on-surface-variant">
+<span>Payment Protocol:</span>
+<span class="bg-primary/10 text-primary font-label-sm text-label-sm font-bold px-2 py-0.5 rounded">Unsettled • Pay after dining</span>
+</div>
+</div>
+<!-- Complete Order Bill Breakdown -->
+<div>
+<div class="flex items-center justify-between mb-space-xs">
+<h3 class="font-label-lg text-label-lg font-bold text-on-surface uppercase tracking-wider">Ticket Line Items (3)</h3>
+<button class="text-primary font-label-sm text-label-sm font-bold hover:underline" type="button">+ Add Modifier</button>
+</div>
+<div class="flex flex-col gap-space-sm">
+<!-- Item 1 -->
+<div class="bg-surface-container-low rounded-xl p-space-sm flex flex-col gap-1">
+<div class="flex items-start justify-between">
+<div class="flex items-start gap-2">
+<span class="w-6 h-6 rounded-md bg-surface-container-highest text-on-surface font-label-md text-label-md flex items-center justify-center font-bold">1</span>
+<div>
+<span class="font-label-lg text-label-lg font-bold text-on-surface">Smoked Prime Ribeye (12oz)</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Temp: Medium-Rare • Herb Garlic Butter</p>
+<p class="font-body-sm text-body-sm text-tertiary">Side: Charred Broccolini (Gluten-free)</p>
+</div>
+</div>
+<span class="font-numeral-price text-numeral-price font-bold text-on-surface">$48.00</span>
+</div>
+<div class="flex items-center gap-space-xs mt-1 pt-1 border-t border-outline-variant/30 text-[11px] font-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px] text-tertiary">check</span> Kitchen Station: Grill 01
+                  <span class="text-outline-variant">•</span>
+<button class="text-primary hover:underline" type="button">Comp / Discount</button>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="bg-surface-container-low rounded-xl p-space-sm flex flex-col gap-1">
+<div class="flex items-start justify-between">
+<div class="flex items-start gap-2">
+<span class="w-6 h-6 rounded-md bg-surface-container-highest text-on-surface font-label-md text-label-md flex items-center justify-center font-bold">1</span>
+<div>
+<span class="font-label-lg text-label-lg font-bold text-on-surface">Burrata Caprese Royale</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Extra aged balsamic glaze, Heirloom cherry tomatoes</p>
+</div>
+</div>
+<span class="font-numeral-price text-numeral-price font-bold text-on-surface">$16.50</span>
+</div>
+<div class="flex items-center gap-space-xs mt-1 pt-1 border-t border-outline-variant/30 text-[11px] font-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px] text-tertiary">check</span> Kitchen Station: Cold Larder
+                  <span class="text-outline-variant">•</span>
+<button class="text-primary hover:underline" type="button">Comp / Discount</button>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="bg-surface-container-low rounded-xl p-space-sm flex flex-col gap-1">
+<div class="flex items-start justify-between">
+<div class="flex items-start gap-2">
+<span class="w-6 h-6 rounded-md bg-surface-container-highest text-on-surface font-label-md text-label-md flex items-center justify-center font-bold">2</span>
+<div>
+<span class="font-label-lg text-label-lg font-bold text-on-surface">Artisan Mint Lime Soda</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Fresh crushed spearmint, crushed ice</p>
+</div>
+</div>
+<span class="font-numeral-price text-numeral-price font-bold text-on-surface">$9.48</span>
+</div>
+<div class="flex items-center gap-space-xs mt-1 pt-1 border-t border-outline-variant/30 text-[11px] font-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px] text-tertiary">check</span> Kitchen Station: Bar Station
+                </div>
+</div>
+</div>
+</div>
+<!-- Order Timeline Audit Log -->
+<div>
+<h3 class="font-label-lg text-label-lg font-bold text-on-surface uppercase tracking-wider mb-space-sm">Ticket Lifecycle Log</h3>
+<div class="relative pl-5 flex flex-col gap-space-sm before:content-[''] before:absolute before:left-2 before:top-2 before:bottom-2 before:w-[2px] before:bg-surface-container-high">
+<div class="relative">
+<div class="absolute -left-5 top-1 w-2.5 h-2.5 rounded-full bg-primary-container ring-4 ring-surface-container-lowest"></div>
+<span class="font-label-sm text-label-sm text-on-surface font-bold">QR Order Submitted by Customer</span>
+<p class="font-numeral-timer text-[11px] text-on-surface-variant">1:38 PM • Mobile Safari (Table 04 QR)</p>
+</div>
+<div class="relative">
+<div class="absolute -left-5 top-1 w-2.5 h-2.5 rounded-full bg-surface-container-highest ring-4 ring-surface-container-lowest"></div>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">POS Routing Automated Verification</span>
+<p class="font-numeral-timer text-[11px] text-on-surface-variant">1:38 PM • KDS Dispatch Engine</p>
+</div>
+<div class="relative">
+<div class="absolute -left-5 top-1 w-2.5 h-2.5 rounded-full bg-primary ring-4 ring-surface-container-lowest"></div>
+<span class="font-label-sm text-label-sm text-primary font-bold">Awaiting Manager / Kitchen Approval</span>
+<p class="font-numeral-timer text-[11px] text-primary">1:42 PM (Current Stage - 4m elapsed)</p>
+</div>
+</div>
+</div>
+<!-- Table Message Sender -->
+<div class="bg-surface-container-low rounded-xl p-space-sm flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm font-bold text-on-surface flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-primary">chat</span>
+              Send Push Notice to Guest's Table Screen
+            </span>
+<div class="flex items-center gap-2">
+<input class="flex-1 bg-surface-container-lowest rounded-lg px-space-sm py-1.5 font-body-sm text-body-sm text-on-surface outline-none border-0" placeholder="e.g. Ribeye is searing now, est. 12 mins!" type="text"/>
+<button class="bg-primary text-on-primary hover:bg-primary-container p-1.5 rounded-lg" type="button">
+<span class="material-symbols-outlined text-[16px]">send</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Sticky Drawer Action Bar -->
+<div class="p-space-md bg-surface-container-low border-t border-outline-variant/20 flex flex-col gap-space-xs">
+<button class="w-full bg-primary hover:bg-primary-container text-on-primary py-3 rounded-xl font-label-lg text-label-lg font-bold flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all active:scale-98" type="button">
+<span class="material-symbols-outlined text-[20px]">soup_kitchen</span>
+<span>Approve &amp; Fire to Stations ($73.98)</span>
+</button>
+<div class="flex items-center gap-space-xs">
+<button class="flex-1 bg-surface-container-lowest hover:bg-surface-container text-on-surface py-2 rounded-xl font-label-md text-label-md font-semibold flex items-center justify-center gap-1 transition-all" type="button">
+<span class="material-symbols-outlined text-[16px]">print</span>
+<span>Reprint KOT</span>
+</button>
+<button class="flex-1 bg-surface-container-lowest hover:bg-error-container text-error py-2 rounded-xl font-label-md text-label-md font-semibold flex items-center justify-center gap-1 transition-all" type="button">
+<span class="material-symbols-outlined text-[16px]">cancel</span>
+<span>Reject / Void</span>
+</button>
+</div>
+</div>
+</aside>
+</div>
+</div>
+</div></main></div></body></html>

@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"on-error-container":"#93000a","primary":"#9d4300","on-secondary-fixed":"#131b2e","on-tertiary-container":"#003b26","surface":"#f8f9ff","on-primary":"#ffffff","surface-bright":"#f8f9ff","surface-dim":"#cbdbf5","on-primary-fixed-variant":"#783200","on-tertiary-fixed":"#002113","on-secondary-fixed-variant":"#3f465c","on-secondary-container":"#5c647a","on-surface-variant":"#584237","tertiary-fixed-dim":"#4edea3","surface-container-low":"#eff4ff","surface-container-highest":"#d3e4fe","surface-tint":"#9d4300","inverse-primary":"#ffb690","surface-container-lowest":"#ffffff","secondary-fixed-dim":"#bec6e0","secondary-fixed":"#dae2fd","on-tertiary":"#ffffff","error-container":"#ffdad6","primary-container":"#f97316","outline":"#8c7164","tertiary-fixed":"#6ffbbe","inverse-on-surface":"#eaf1ff","secondary-container":"#dae2fd","surface-container-high":"#dce9ff","surface-container":"#e5eeff","primary-fixed-dim":"#ffb690","inverse-surface":"#213145","on-primary-fixed":"#341100","on-primary-container":"#582200","outline-variant":"#e0c0b1","on-secondary":"#ffffff","secondary":"#565e74","on-background":"#0b1c30","on-tertiary-fixed-variant":"#005236","error":"#ba1a1a","on-surface":"#0b1c30","tertiary":"#006c49","primary-fixed":"#ffdbca","tertiary-container":"#00b07a","on-error":"#ffffff","background":"#f8f9ff","surface-variant":"#d3e4fe"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-xl":"2.5rem","margin-mobile":"1rem","gutter-mobile":"1rem","space-md":"1rem","gutter":"1.5rem","space-lg":"1.5rem","margin":"2rem","space-sm":"0.5rem","space-xs":"0.25rem"},"fontFamily":{"title-md":["Plus Jakarta Sans"],"headline-xl-mobile":["Plus Jakarta Sans"],"display-lg":["Plus Jakarta Sans"],"label-sm":["Inter"],"body-sm":["Plus Jakarta Sans"],"label-lg":["Inter"],"body-lg":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"],"numeral-timer":["Inter"],"display-lg-mobile":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"headline-xl":["Plus Jakarta Sans"],"numeral-price":["Inter"],"label-md":["Inter"]},"fontSize":{"title-md":["16px",{"lineHeight":"24px","fontWeight":"600"}],"headline-xl-mobile":["26px",{"lineHeight":"34px","letterSpacing":"-0.015em","fontWeight":"700"}],"display-lg":["48px",{"lineHeight":"56px","letterSpacing":"-0.02em","fontWeight":"800"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.04em","fontWeight":"700"}],"body-sm":["12px",{"lineHeight":"18px","fontWeight":"400"}],"label-lg":["14px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"26px","fontWeight":"400"}],"headline-lg":["24px",{"lineHeight":"32px","letterSpacing":"-0.01em","fontWeight":"700"}],"body-md":["14px",{"lineHeight":"22px","fontWeight":"400"}],"numeral-timer":["13px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"display-lg-mobile":["36px",{"lineHeight":"44px","letterSpacing":"-0.02em","fontWeight":"800"}],"headline-sm":["20px",{"lineHeight":"28px","fontWeight":"600"}],"headline-xl":["32px",{"lineHeight":"40px","letterSpacing":"-0.015em","fontWeight":"700"}],"numeral-price":["16px",{"lineHeight":"24px","letterSpacing":"-0.01em","fontWeight":"700"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}]}}}};</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-low shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between select-none"><div class="flex flex-col"><div class="px-space-md pt-space-md pb-space-sm"><div class="flex items-center gap-space-sm px-space-xs mb-space-md"><div class="w-9 h-9 rounded-xl bg-primary flex items-center justify-center text-on-primary shadow-sm"><span class="material-symbols-outlined text-[20px]">restaurant_menu</span></div><div class="flex flex-col"><span class="font-title-md text-title-md text-on-surface tracking-tight leading-none">DinePlus</span><span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mt-space-xs">Operations Suite</span></div></div><div class="bg-surface-container-lowest p-space-sm rounded-xl shadow-[0_1px_3px_0_rgba(15,23,42,0.04)] flex items-center justify-between cursor-pointer hover:bg-surface-container-high transition-colors"><div class="flex flex-col min-w-0 pr-space-xs"><span class="font-label-lg text-label-lg text-on-surface truncate">The Copper Pan Bistro</span><div class="flex items-center gap-space-xs mt-space-xs"><span class="w-2 h-2 rounded-full bg-tertiary-container animate-pulse"></span><span class="font-label-sm text-label-sm text-tertiary truncate">Active • Open</span></div></div><span class="material-symbols-outlined text-on-surface-variant text-[20px]">unfold_more</span></div></div><nav class="flex flex-col gap-space-xs px-space-sm pt-space-xs" data-active-classes="bg-primary-container text-on-primary-container font-label-lg"><a class="flex items-center justify-between px-space-sm py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="live-orders" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[20px]">table_restaurant</span><span class="font-label-lg text-label-lg">Live Orders</span></div><span class="font-numeral-timer text-numeral-timer bg-primary-container text-on-primary-container px-space-xs py-0.5 rounded-full min-w-[20px] text-center font-bold">8</span></a><a class="flex items-center justify-between px-space-sm py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="table-floor-plan" href="#"><span class="material-symbols-outlined text-[20px]">grid_view</span><span class="font-label-lg text-label-lg">Table Floor Plan</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="menu-management" href="#"><span class="material-symbols-outlined text-[20px]">restaurant</span><span class="font-label-lg text-label-lg">Menu Management</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="kitchen-display" href="#"><span class="material-symbols-outlined text-[20px]">countertops</span><span class="font-label-lg text-label-lg">Kitchen Display (KDS)</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="analytics-reports" href="#"><span class="material-symbols-outlined text-[20px]">bar_chart</span><span class="font-label-lg text-label-lg">Analytics &amp; Reports</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="staff-shifts" href="#"><span class="material-symbols-outlined text-[20px]">badge</span><span class="font-label-lg text-label-lg">Staff &amp; Shifts</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="restaurant-settings" href="#"><span class="material-symbols-outlined text-[20px]">tune</span><span class="font-label-lg text-label-lg">Restaurant Settings</span></a></nav></div><div class="p-space-sm flex flex-col gap-space-xs"><div class="bg-surface-container-lowest p-space-sm rounded-xl shadow-[0_1px_3px_0_rgba(15,23,42,0.04)] flex flex-col gap-space-sm"><div class="flex items-center justify-between"><div class="flex items-center gap-space-xs"><span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span><span class="font-label-sm text-label-sm text-on-surface-variant truncate">Live Sync • 12ms</span></div><div class="flex items-center gap-space-xs text-on-surface-variant hover:text-on-surface cursor-pointer"><span class="material-symbols-outlined text-[16px]">volume_up</span><span class="font-label-sm text-label-sm font-semibold">Chime ON</span></div></div><div class="flex items-center justify-between pt-space-xs"><div class="flex items-center gap-space-sm min-w-0"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="flex flex-col min-w-0"><span class="font-label-lg text-label-lg text-on-surface truncate">Chef Alexandre</span><span class="font-body-sm text-body-sm text-on-surface-variant truncate">Floor Mgr • Shift Active</span></div></div><span class="material-symbols-outlined text-on-surface-variant text-[18px] cursor-pointer hover:text-on-surface">more_vert</span></div></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-lg"><div class="flex items-center gap-space-md w-full max-w-md"><div class="flex items-center gap-space-sm bg-surface-container-lowest px-space-md py-1.5 rounded-xl shadow-[0_1px_3px_0_rgba(15,23,42,0.04)] w-full text-on-surface-variant focus-within:ring-2 focus-within:ring-primary focus-within:text-on-surface transition-all"><span class="material-symbols-outlined text-[18px]">search</span><input class="bg-transparent border-0 outline-none w-full font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant/70" placeholder="Search order #, table, customer, dish... (⌘K)" type="text"/></div></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs"><button class="bg-primary text-on-primary px-space-md py-1.5 rounded-full font-label-md text-label-md flex items-center gap-space-xs hover:bg-primary-container transition-all active:scale-95" type="button"><span class="material-symbols-outlined text-[16px]">add</span><span>New Walk-in Order</span></button><button class="bg-surface-container-lowest text-on-surface hover:bg-surface-container hover:text-on-surface px-space-sm py-1.5 rounded-full font-label-md text-label-md flex items-center gap-space-xs transition-all active:scale-95 shadow-[0_1px_3px_0_rgba(15,23,42,0.04)]" type="button"><span class="material-symbols-outlined text-[16px]">qr_code_2</span><span>Quick QR Print</span></button><button class="bg-surface-container-lowest text-on-surface hover:bg-surface-container hover:text-on-surface px-space-sm py-1.5 rounded-full font-label-md text-label-md flex items-center gap-space-xs transition-all active:scale-95 shadow-[0_1px_3px_0_rgba(15,23,42,0.04)]" type="button"><span class="material-symbols-outlined text-[16px]">notifications_active</span><span>Call Floor Staff</span></button></div><div class="h-6 w-[1px] bg-outline-variant/40"></div><div class="flex items-center gap-space-sm"><div class="flex items-center gap-space-xs bg-surface-container-lowest px-space-sm py-1 rounded-full shadow-[0_1px_3px_0_rgba(15,23,42,0.04)]"><span class="w-2 h-2 rounded-full bg-tertiary-container animate-pulse"></span><span class="font-label-sm text-label-sm text-tertiary font-semibold">Accepting Orders</span></div><div class="flex items-center gap-space-xs px-space-xs text-on-surface-variant"><span class="material-symbols-outlined text-[18px]">schedule</span><span class="font-numeral-timer text-numeral-timer font-semibold text-on-surface">1:42 PM</span><span class="font-label-sm text-label-sm text-on-surface-variant">• Lunch Rush</span></div><div class="relative flex items-center justify-center p-1.5 rounded-full bg-surface-container-lowest hover:bg-surface-container text-on-surface cursor-pointer shadow-[0_1px_3px_0_rgba(15,23,42,0.04)]"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-0.5 right-0.5 w-4 h-4 bg-primary text-on-primary rounded-full text-[10px] font-bold flex items-center justify-center leading-none">3</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0 cursor-pointer"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full relative">
+<!-- ========================================================================= -->
+<!-- BACKGROUND LAYER: Active Menu & Modifier Dashboard (Dimmed & Blurred)    -->
+<!-- ========================================================================= -->
+<div aria-hidden="true" class="w-full px-space-lg py-space-md opacity-40 blur-[2px] pointer-events-none select-none">
+<!-- Top Breadcrumb & Page Meta -->
+<div class="flex items-center justify-between mb-space-lg">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">The Copper Pan Bistro</span>
+<span class="font-body-sm text-body-sm text-secondary">/</span>
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">Menu Engineering</span>
+<span class="font-body-sm text-body-sm text-secondary">/</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold uppercase tracking-wider">Modifier Library</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface">Modifier Groups &amp; Customization Rules</h1>
+</div>
+<div class="flex items-center gap-space-sm">
+<div class="bg-surface-container-lowest px-space-md py-space-sm rounded-xl shadow-sm flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[20px]">inventory_2</span>
+<span class="font-label-lg text-label-lg text-on-surface">34 Active Groups</span>
+</div>
+</div>
+</div>
+<!-- Background Mock Data Grid Cards -->
+<div class="grid grid-cols-12 gap-space-lg">
+<div class="col-span-8 bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between pb-space-sm">
+<span class="font-headline-sm text-headline-sm text-on-surface">Main Course Modifiers</span>
+<span class="font-label-md text-label-md text-secondary">Showing 14 groups</span>
+</div>
+<div class="grid grid-cols-2 gap-space-md">
+<div class="bg-surface-container-low p-space-md rounded-lg flex flex-col gap-space-xs">
+<span class="font-title-md text-title-md text-on-surface">Steak Doneness &amp; Temperature</span>
+<span class="font-body-sm text-body-sm text-secondary">Required • Min 1, Max 1 • 5 Options</span>
+</div>
+<div class="bg-surface-container-low p-space-md rounded-lg flex flex-col gap-space-xs">
+<span class="font-title-md text-title-md text-on-surface">Potato Side Selections</span>
+<span class="font-body-sm text-body-sm text-secondary">Required • Min 1, Max 1 • 6 Options</span>
+</div>
+<div class="bg-surface-container-low p-space-md rounded-lg flex flex-col gap-space-xs">
+<span class="font-title-md text-title-md text-on-surface">Artisan Salad Dressings</span>
+<span class="font-body-sm text-body-sm text-secondary">Optional • Min 0, Max 2 • 8 Options</span>
+</div>
+<div class="bg-surface-container-low p-space-md rounded-lg flex flex-col gap-space-xs">
+<span class="font-title-md text-title-md text-on-surface">Gourmet Burger Sauces</span>
+<span class="font-body-sm text-body-sm text-secondary">Optional • Min 0, Max 3 • 7 Options</span>
+</div>
+</div>
+</div>
+<div class="col-span-4 bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col gap-space-md">
+<span class="font-headline-sm text-headline-sm text-on-surface">Modifier Rule Audit</span>
+<div class="h-32 bg-surface-container-low rounded-lg"></div>
+</div>
+</div>
+</div>
+<!-- ========================================================================= -->
+<!-- MODAL BACKDROP OVERLAY                                                    -->
+<!-- ========================================================================= -->
+<div class="fixed inset-0 top-16 left-72 bg-inverse-surface/40 backdrop-blur-md z-40 flex items-center justify-center p-space-lg overflow-y-auto" id="modifier-modal-backdrop">
+<!-- ===================================================================== -->
+<!-- MODAL CONTAINER (Level 3 Elevation, Restaurant-Grade SaaS Dialog)      -->
+<!-- ===================================================================== -->
+<div aria-labelledby="modal-title" aria-modal="true" class="w-full max-w-5xl bg-surface-container-lowest rounded-xl shadow-2xl flex flex-col my-auto overflow-hidden animate-in fade-in zoom-in-95 duration-200" role="dialog">
+<!-- MODAL HEADER -->
+<div class="px-space-xl py-space-lg bg-surface-container-lowest flex items-start justify-between">
+<div class="flex items-start gap-space-md">
+<div class="w-12 h-12 rounded-xl bg-primary-fixed flex items-center justify-center text-primary shrink-0 shadow-sm mt-0.5">
+<span class="material-symbols-outlined text-[26px]">tune</span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-sm flex-wrap">
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight" id="modal-title">Modifier Group Builder</h2>
+<span class="bg-tertiary/10 text-tertiary px-space-sm py-0.5 rounded-full font-label-sm text-label-sm font-bold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-container animate-pulse"></span>
+                Active in 8 Menu Items
+              </span>
+<span class="bg-surface-container-high text-secondary px-space-xs py-0.5 rounded font-numeral-timer text-numeral-timer">
+                GRP-STK-092
+              </span>
+</div>
+<p class="font-body-md text-body-md text-secondary">
+              Configure choice limits, nested modifier options, kitchen printing overrides, and POS routing rules.
+            </p>
+</div>
+</div>
+<!-- Header Actions: Shortcuts & Dismiss -->
+<div class="flex items-center gap-space-xs shrink-0">
+<div class="hidden sm:flex items-center gap-1 px-space-xs py-1 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm mr-space-xs">
+<span>Esc</span>
+</div>
+<button aria-label="Close builder" class="w-9 h-9 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-all active:scale-95" id="close-modal-btn" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+</div>
+<!-- MODAL SCROLLABLE BODY -->
+<div class="px-space-xl py-space-md flex flex-col gap-space-xl max-h-[calc(85vh-140px)] overflow-y-auto">
+<!-- =================================================================== -->
+<!-- SECTION 1: Group Meta & Selection Logic                             -->
+<!-- =================================================================== -->
+<div class="bg-surface-container-low p-space-lg rounded-xl flex flex-col gap-space-lg">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">settings_suggest</span>
+<span class="font-title-md text-title-md text-on-surface">1. Identification &amp; Guest Selection Logic</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">Step 1 of 4</span>
+</div>
+<!-- Dual Field Input: Internal vs Diners View -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-lg text-label-lg text-on-surface flex items-center gap-space-xs" for="internal-name">
+                Internal Group Name
+                <span class="text-error font-bold">*</span>
+</label>
+<div class="bg-surface-container-lowest px-space-md py-2.5 rounded-lg flex items-center gap-space-sm focus-within:ring-2 focus-within:ring-primary shadow-sm transition-all">
+<span class="material-symbols-outlined text-secondary text-[18px]">badge</span>
+<input class="w-full bg-transparent border-0 outline-none font-body-md text-body-md text-on-surface placeholder:text-secondary/50" id="internal-name" type="text" value="Steak Temperature &amp; Doneness"/>
+</div>
+<span class="font-body-sm text-body-sm text-secondary">Used in kitchen order slips, inventory reports, and manager logs.</span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-lg text-label-lg text-on-surface flex items-center gap-space-xs" for="customer-title">
+                Customer Display Prompt
+                <span class="text-error font-bold">*</span>
+</label>
+<div class="bg-surface-container-lowest px-space-md py-2.5 rounded-lg flex items-center gap-space-sm focus-within:ring-2 focus-within:ring-primary shadow-sm transition-all">
+<span class="material-symbols-outlined text-secondary text-[18px]">contactless</span>
+<input class="w-full bg-transparent border-0 outline-none font-body-md text-body-md text-on-surface placeholder:text-secondary/50" id="customer-title" type="text" value="How would you like your steak prepared?"/>
+</div>
+<span class="font-body-sm text-body-sm text-secondary">Rendered directly on table-side QR mobile menus &amp; guest tablets.</span>
+</div>
+</div>
+<!-- Choice Rules: Selection Constraints -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-space-md pt-space-xs">
+<!-- Type Selector: Single vs Multiple Choice -->
+<div class="md:col-span-6 flex flex-col gap-space-xs">
+<label class="font-label-lg text-label-lg text-on-surface">Selection Constraint Mode</label>
+<div class="grid grid-cols-2 gap-space-sm">
+<!-- Single Option Selected -->
+<button class="group relative text-left p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-xs cursor-pointer transition-all hover:bg-surface-container-high focus:outline-none" type="button">
+<div class="flex items-center justify-between">
+<span class="material-symbols-outlined text-primary text-[22px]" style="font-variation-settings: 'FILL' 1;">radio_button_checked</span>
+<span class="bg-primary/10 text-primary font-label-sm text-label-sm px-space-xs py-0.5 rounded font-bold">Default</span>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface group-hover:text-primary">Single Choice</span>
+<span class="font-body-sm text-body-sm text-secondary">Customer must choose exactly 1 option (Radio).</span>
+</button>
+<!-- Multiple Option Unselected -->
+<button class="group relative text-left p-space-md rounded-xl bg-surface-container-lowest/60 shadow-sm flex flex-col gap-space-xs cursor-pointer transition-all hover:bg-surface-container-high focus:outline-none" type="button">
+<div class="flex items-center justify-between">
+<span class="material-symbols-outlined text-secondary text-[22px]">check_box_outline_blank</span>
+<span class="text-secondary font-label-sm text-label-sm">Custom N</span>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface group-hover:text-primary">Multiple Choices</span>
+<span class="font-body-sm text-body-sm text-secondary">Customer picks up to N selections (Checkboxes).</span>
+</button>
+</div>
+</div>
+<!-- Quantitative Controls: Min/Max Steppers -->
+<div class="md:col-span-6 flex flex-col justify-between gap-space-sm bg-surface-container-lowest p-space-md rounded-xl shadow-sm">
+<div class="flex items-center justify-between">
+<div>
+<span class="font-label-lg text-label-lg text-on-surface">Quantity Bounds</span>
+<p class="font-body-sm text-body-sm text-secondary">Limits required prior to cart validation</p>
+</div>
+<div class="flex items-center gap-space-md">
+<!-- Min Counter -->
+<div class="flex flex-col items-center gap-1">
+<span class="font-label-sm text-label-sm text-secondary uppercase">Min</span>
+<div class="flex items-center bg-surface-container rounded-lg p-0.5">
+<button class="w-7 h-7 flex items-center justify-center rounded text-secondary hover:text-on-surface hover:bg-surface-container-lowest transition-all" type="button">-</button>
+<span class="font-numeral-timer text-numeral-timer text-on-surface font-bold px-2">1</span>
+<button class="w-7 h-7 flex items-center justify-center rounded text-secondary hover:text-on-surface hover:bg-surface-container-lowest transition-all" type="button">+</button>
+</div>
+</div>
+<!-- Max Counter -->
+<div class="flex flex-col items-center gap-1">
+<span class="font-label-sm text-label-sm text-secondary uppercase">Max</span>
+<div class="flex items-center bg-surface-container rounded-lg p-0.5">
+<button class="w-7 h-7 flex items-center justify-center rounded text-secondary hover:text-on-surface hover:bg-surface-container-lowest transition-all" type="button">-</button>
+<span class="font-numeral-timer text-numeral-timer text-on-surface font-bold px-2">1</span>
+<button class="w-7 h-7 flex items-center justify-center rounded text-secondary hover:text-on-surface hover:bg-surface-container-lowest transition-all" type="button">+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Inline Rule Switches -->
+<div class="flex items-center justify-between pt-space-xs">
+<div class="flex items-center gap-space-xs">
+<input checked="" class="w-4 h-4 accent-primary rounded cursor-pointer" id="req-guest" type="checkbox"/>
+<label class="font-body-sm text-body-sm text-on-surface cursor-pointer select-none" for="req-guest">
+                    Required for diner to place order
+                  </label>
+</div>
+<div class="flex items-center gap-space-xs">
+<input class="w-4 h-4 accent-primary rounded cursor-pointer" id="free-one" type="checkbox"/>
+<label class="font-body-sm text-body-sm text-on-surface cursor-pointer select-none" for="free-one">
+                    Include 1 free, charge extra items
+                  </label>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- =================================================================== -->
+<!-- SECTION 2: Modifier Options Matrix (Table / Matrix of Options)       -->
+<!-- =================================================================== -->
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between flex-wrap gap-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">format_list_bulleted</span>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">2. Modifier Options Matrix</h3>
+<span class="font-body-sm text-body-sm text-secondary">7 configured options (5 core doneness, 2 gourmet steak add-ons)</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm">
+<button class="bg-surface-container-low text-on-surface hover:bg-surface-container px-space-md py-1.5 rounded-full font-label-md text-label-md flex items-center gap-space-xs transition-all active:scale-95 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[16px]">drag_indicator</span>
+<span>Reorder Items</span>
+</button>
+<button class="bg-primary text-on-primary hover:bg-primary-container px-space-md py-1.5 rounded-full font-label-md text-label-md flex items-center gap-space-xs transition-all active:scale-95 shadow-sm" id="add-option-btn" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Add New Option</span>
+</button>
+</div>
+</div>
+<!-- Modifier Table Container -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-secondary font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-space-sm pl-space-md pr-space-xs w-8 text-center">#</th>
+<th class="py-space-sm px-space-md min-w-[200px]">Option Name</th>
+<th class="py-space-sm px-space-md min-w-[120px]">Price Delta</th>
+<th class="py-space-sm px-space-md min-w-[110px]">KDS Chit Code</th>
+<th class="py-space-sm px-space-md min-w-[100px]">Prep Time</th>
+<th class="py-space-sm px-space-md min-w-[140px]">Dietary / Flags</th>
+<th class="py-space-sm px-space-md text-center min-w-[110px]">Default</th>
+<th class="py-space-sm px-space-md text-center min-w-[90px]">Status</th>
+<th class="py-space-sm pr-space-md pl-space-xs text-right min-w-[80px]">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y-0 text-on-surface font-body-sm text-body-sm">
+<!-- ROW 1: RARE -->
+<tr class="hover:bg-surface-container-low/60 transition-colors group">
+<td class="py-space-sm pl-space-md pr-space-xs text-center text-secondary/60">
+<span class="material-symbols-outlined text-[18px] cursor-grab group-hover:text-primary">drag_indicator</span>
+</td>
+<td class="py-space-sm px-space-md">
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface">Rare</span>
+<span class="text-[11px] text-secondary">Cool red center, 125°F internal</span>
+</div>
+</td>
+<td class="py-space-sm px-space-md">
+<span class="font-numeral-price text-numeral-price text-tertiary">+$0.00</span>
+</td>
+<td class="py-space-sm px-space-md">
+<span class="bg-surface-container font-numeral-timer text-numeral-timer text-on-surface px-space-xs py-0.5 rounded font-bold">RARE</span>
+</td>
+<td class="py-space-sm px-space-md">
+<span class="font-numeral-timer text-numeral-timer text-secondary">0m</span>
+</td>
+<td class="py-space-sm px-space-md">
+<span class="text-secondary/70 italic text-[11px]">Standard</span>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<input class="w-4 h-4 accent-primary cursor-pointer" name="default-modifier" type="radio"/>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<span class="bg-tertiary/10 text-tertiary font-label-sm text-label-sm px-space-xs py-0.5 rounded-full font-bold">Active</span>
+</td>
+<td class="py-space-sm pr-space-md pl-space-xs text-right">
+<div class="flex items-center justify-end gap-space-xs text-secondary">
+<button class="p-1 hover:text-on-surface rounded hover:bg-surface-container" title="Duplicate option" type="button"><span class="material-symbols-outlined text-[18px]">content_copy</span></button>
+<button class="p-1 hover:text-error rounded hover:bg-error-container" title="Delete option" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- ROW 2: MEDIUM RARE (PRE-SELECTED DEFAULT) -->
+<tr class="bg-primary/5 hover:bg-primary/10 transition-colors group">
+<td class="py-space-sm pl-space-md pr-space-xs text-center text-secondary/60">
+<span class="material-symbols-outlined text-[18px] cursor-grab group-hover:text-primary">drag_indicator</span>
+</td>
+<td class="py-space-sm px-space-md">
+<div class="flex items-center gap-space-xs">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-lg text-label-lg text-primary font-bold">Medium Rare</span>
+<span class="bg-primary-container text-on-primary-container px-space-xs py-0.2 rounded-full text-[10px] font-bold">Default Choice</span>
+</div>
+<span class="text-[11px] text-secondary">Warm red center, 135°F internal (Chef Recommendation)</span>
+</div>
+</div>
+</td>
+<td class="py-space-sm px-space-md">
+<span class="font-numeral-price text-numeral-price text-tertiary">+$0.00</span>
+</td>
+<td class="py-space-sm px-space-md">
+<span class="bg-surface-container font-numeral-timer text-numeral-timer text-on-surface px-space-xs py-0.5 rounded font-bold">MED-RARE</span>
+</td>
+<td class="py-space-sm px-space-md">
+<span class="font-numeral-timer text-numeral-timer text-secondary">0m</span>
+</td>
+<td class="py-space-sm px-space-md">
+<span class="bg-primary-fixed text-on-primary-fixed-variant px-space-xs py-0.5 rounded text-[10px] font-bold">Chef Rec</span>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<input checked="" class="w-4 h-4 accent-primary cursor-pointer" name="default-modifier" type="radio"/>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<span class="bg-tertiary/10 text-tertiary font-label-sm text-label-sm px-space-xs py-0.5 rounded-full font-bold">Active</span>
+</td>
+<td class="py-space-sm pr-space-md pl-space-xs text-right">
+<div class="flex items-center justify-end gap-space-xs text-secondary">
+<button class="p-1 hover:text-on-surface rounded hover:bg-surface-container" title="Duplicate option" type="button"><span class="material-symbols-outlined text-[18px]">content_copy</span></button>
+<button class="p-1 hover:text-error rounded hover:bg-error-container" title="Delete option" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- ROW 3: MEDIUM -->
+<tr class="hover:bg-surface-container-low/60 transition-colors group">
+<td class="py-space-sm pl-space-md pr-space-xs text-center text-secondary/60">
+<span class="material-symbols-outlined text-[18px] cursor-grab group-hover:text-primary">drag_indicator</span>
+</td>
+<td class="py-space-sm px-space-md">
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface">Medium</span>
+<span class="text-[11px] text-secondary">Warm pink center, 145°F internal</span>
+</div>
+</td>
+<td class="py-space-sm px-space-md">
+<span class="font-numeral-price text-numeral-price text-tertiary">+$0.00</span>
+</td>
+<td class="py-space-sm px-space-md">
+<span class="bg-surface-container font-numeral-timer text-numeral-timer text-on-surface px-space-xs py-0.5 rounded font-bold">MED</span>
+</td>
+<td class="py-space-sm px-space-md">
+<span class="font-numeral-timer text-numeral-timer text-secondary">0m</span>
+</td>
+<td class="py-space-sm px-space-md">
+<span class="text-secondary/70 italic text-[11px]">Standard</span>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<input class="w-4 h-4 accent-primary cursor-pointer" name="default-modifier" type="radio"/>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<span class="bg-tertiary/10 text-tertiary font-label-sm text-label-sm px-space-xs py-0.5 rounded-full font-bold">Active</span>
+</td>
+<td class="py-space-sm pr-space-md pl-space-xs text-right">
+<div class="flex items-center justify-end gap-space-xs text-secondary">
+<button class="p-1 hover:text-on-surface rounded hover:bg-surface-container" title="Duplicate option" type="button"><span class="material-symbols-outlined text-[18px]">content_copy</span></button>
+<button class="p-1 hover:text-error rounded hover:bg-error-container" title="Delete option" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- ROW 4: MEDIUM WELL -->
+<tr class="hover:bg-surface-container-low/60 transition-colors group">
+<td class="py-space-sm pl-space-md pr-space-xs text-center text-secondary/60">
+<span class="material-symbols-outlined text-[18px] cursor-grab group-hover:text-primary">drag_indicator</span>
+</td>
+<td class="py-space-sm px-space-md">
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface">Medium Well</span>
+<span class="text-[11px] text-secondary">Slight hint of pink, 155°F internal</span>
+</div>
+</td>
+<td class="py-space-sm px-space-md">
+<span class="font-numeral-price text-numeral-price text-tertiary">+$0.00</span>
+</td>
+<td class="py-space-sm px-space-md">
+<span class="bg-surface-container font-numeral-timer text-numeral-timer text-on-surface px-space-xs py-0.5 rounded font-bold">MED-WELL</span>
+</td>
+<td class="py-space-sm px-space-md">
+<span class="font-numeral-timer text-numeral-timer text-on-primary-container font-bold">+2m</span>
+</td>
+<td class="py-space-sm px-space-md">
+<span class="text-secondary/70 italic text-[11px]">Extended Sear</span>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<input class="w-4 h-4 accent-primary cursor-pointer" name="default-modifier" type="radio"/>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<span class="bg-tertiary/10 text-tertiary font-label-sm text-label-sm px-space-xs py-0.5 rounded-full font-bold">Active</span>
+</td>
+<td class="py-space-sm pr-space-md pl-space-xs text-right">
+<div class="flex items-center justify-end gap-space-xs text-secondary">
+<button class="p-1 hover:text-on-surface rounded hover:bg-surface-container" title="Duplicate option" type="button"><span class="material-symbols-outlined text-[18px]">content_copy</span></button>
+<button class="p-1 hover:text-error rounded hover:bg-error-container" title="Delete option" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- ROW 5: WELL DONE -->
+<tr class="hover:bg-surface-container-low/60 transition-colors group">
+<td class="py-space-sm pl-space-md pr-space-xs text-center text-secondary/60">
+<span class="material-symbols-outlined text-[18px] cursor-grab group-hover:text-primary">drag_indicator</span>
+</td>
+<td class="py-space-sm px-space-md">
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface">Well Done</span>
+<span class="text-[11px] text-secondary">Thoroughly cooked, no pink, 165°F internal</span>
+</div>
+</td>
+<td class="py-space-sm px-space-md">
+<span class="font-numeral-price text-numeral-price text-tertiary">+$0.00</span>
+</td>
+<td class="py-space-sm px-space-md">
+<span class="bg-surface-container font-numeral-timer text-numeral-timer text-on-surface px-space-xs py-0.5 rounded font-bold">WELL</span>
+</td>
+<td class="py-space-sm px-space-md">
+<span class="font-numeral-timer text-numeral-timer text-on-primary-container font-bold">+4m</span>
+</td>
+<td class="py-space-sm px-space-md">
+<span class="text-secondary/70 italic text-[11px]">Extended Cook</span>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<input class="w-4 h-4 accent-primary cursor-pointer" name="default-modifier" type="radio"/>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<span class="bg-tertiary/10 text-tertiary font-label-sm text-label-sm px-space-xs py-0.5 rounded-full font-bold">Active</span>
+</td>
+<td class="py-space-sm pr-space-md pl-space-xs text-right">
+<div class="flex items-center justify-end gap-space-xs text-secondary">
+<button class="p-1 hover:text-on-surface rounded hover:bg-surface-container" title="Duplicate option" type="button"><span class="material-symbols-outlined text-[18px]">content_copy</span></button>
+<button class="p-1 hover:text-error rounded hover:bg-error-container" title="Delete option" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- PREMIUM ADD-ON ROW 1: OSCAR STYLE -->
+<tr class="bg-surface-container-low/40 hover:bg-surface-container-low transition-colors group">
+<td class="py-space-sm pl-space-md pr-space-xs text-center text-secondary/60">
+<span class="material-symbols-outlined text-[18px] cursor-grab group-hover:text-primary">drag_indicator</span>
+</td>
+<td class="py-space-sm px-space-md">
+<div class="flex items-center gap-space-xs">
+<div class="w-2 h-2 rounded-full bg-primary-container"></div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Oscar Style (Jumbo Lump Crab &amp; Béarnaise)</span>
+<span class="text-[11px] text-secondary">Grilled asparagus spears, tarragon reduction</span>
+</div>
+</div>
+</td>
+<td class="py-space-sm px-space-md">
+<span class="font-numeral-price text-numeral-price text-primary font-bold">+$14.00</span>
+</td>
+<td class="py-space-sm px-space-md">
+<span class="bg-primary/10 font-numeral-timer text-numeral-timer text-primary px-space-xs py-0.5 rounded font-bold">OSCAR</span>
+</td>
+<td class="py-space-sm px-space-md">
+<span class="font-numeral-timer text-numeral-timer text-secondary">+1m</span>
+</td>
+<td class="py-space-sm px-space-md">
+<div class="flex items-center gap-1">
+<span class="bg-error-container text-on-error-container px-space-xs py-0.5 rounded text-[10px] font-bold">Shellfish</span>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<input class="w-4 h-4 accent-primary cursor-pointer" name="default-modifier" type="radio"/>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<span class="bg-tertiary/10 text-tertiary font-label-sm text-label-sm px-space-xs py-0.5 rounded-full font-bold">In Stock</span>
+</td>
+<td class="py-space-sm pr-space-md pl-space-xs text-right">
+<div class="flex items-center justify-end gap-space-xs text-secondary">
+<button class="p-1 hover:text-on-surface rounded hover:bg-surface-container" title="Duplicate option" type="button"><span class="material-symbols-outlined text-[18px]">content_copy</span></button>
+<button class="p-1 hover:text-error rounded hover:bg-error-container" title="Delete option" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- PREMIUM ADD-ON ROW 2: TRUFFLE BUTTER -->
+<tr class="bg-surface-container-low/40 hover:bg-surface-container-low transition-colors group">
+<td class="py-space-sm pl-space-md pr-space-xs text-center text-secondary/60">
+<span class="material-symbols-outlined text-[18px] cursor-grab group-hover:text-primary">drag_indicator</span>
+</td>
+<td class="py-space-sm px-space-md">
+<div class="flex items-center gap-space-xs">
+<div class="w-2 h-2 rounded-full bg-primary-container"></div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Truffle Compound Butter Melt</span>
+<span class="text-[11px] text-secondary">Black winter truffle, cultured Brittany butter</span>
+</div>
+</div>
+</td>
+<td class="py-space-sm px-space-md">
+<span class="font-numeral-price text-numeral-price text-primary font-bold">+$4.50</span>
+</td>
+<td class="py-space-sm px-space-md">
+<span class="bg-surface-container font-numeral-timer text-numeral-timer text-on-surface px-space-xs py-0.5 rounded font-bold">TRUF-BTR</span>
+</td>
+<td class="py-space-sm px-space-md">
+<span class="font-numeral-timer text-numeral-timer text-secondary">0m</span>
+</td>
+<td class="py-space-sm px-space-md">
+<div class="flex items-center gap-1">
+<span class="bg-tertiary-fixed text-on-tertiary-fixed px-space-xs py-0.5 rounded text-[10px] font-bold">GF</span>
+<span class="bg-tertiary-fixed text-on-tertiary-fixed px-space-xs py-0.5 rounded text-[10px] font-bold">Veg</span>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<input class="w-4 h-4 accent-primary cursor-pointer" name="default-modifier" type="radio"/>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<span class="bg-tertiary/10 text-tertiary font-label-sm text-label-sm px-space-xs py-0.5 rounded-full font-bold">In Stock</span>
+</td>
+<td class="py-space-sm pr-space-md pl-space-xs text-right">
+<div class="flex items-center justify-end gap-space-xs text-secondary">
+<button class="p-1 hover:text-on-surface rounded hover:bg-surface-container" title="Duplicate option" type="button"><span class="material-symbols-outlined text-[18px]">content_copy</span></button>
+<button class="p-1 hover:text-error rounded hover:bg-error-container" title="Delete option" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Quick Add Table Inline Hint -->
+<div class="p-space-sm bg-surface-container flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-secondary">
+                Tip: Press <kbd class="px-1.5 py-0.5 bg-surface-container-lowest rounded text-on-surface font-numeral-timer text-numeral-timer shadow-sm">Enter ↵</kbd> inside option title to create subsequent rows immediately.
+              </span>
+<button class="font-label-sm text-label-sm text-primary hover:underline flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[14px]">upload_file</span>
+                Bulk Import CSV
+              </button>
+</div>
+</div>
+</div>
+<!-- =================================================================== -->
+<!-- SECTION 3: KDS & Kitchen Printing Behavior                          -->
+<!-- =================================================================== -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-space-md">
+<!-- Kitchen Chit Behavior -->
+<div class="md:col-span-6 bg-surface-container-low p-space-md rounded-xl flex flex-col justify-between gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">receipt_long</span>
+<span class="font-title-md text-title-md text-on-surface">3. KDS &amp; Chit Printing Rules</span>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary font-bold bg-tertiary/10 px-space-xs py-0.5 rounded">Active</span>
+</div>
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between bg-surface-container-lowest p-space-sm rounded-lg shadow-sm">
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface">Print on Kitchen Chit</span>
+<span class="font-body-sm text-body-sm text-secondary">Output abbreviation on thermal ticket printer</span>
+</div>
+<input checked="" class="w-5 h-5 accent-primary cursor-pointer" type="checkbox"/>
+</div>
+<div class="flex items-center justify-between bg-surface-container-lowest p-space-sm rounded-lg shadow-sm">
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface">Highlight on KDS Screen</span>
+<span class="font-body-sm text-body-sm text-secondary">Apply visual accent bar on Expo / Grill stations</span>
+</div>
+<!-- Color Badge Picker -->
+<div class="flex items-center gap-1.5">
+<button class="w-6 h-6 rounded-full bg-primary-container ring-2 ring-primary ring-offset-2" title="Orange High-Priority" type="button"></button>
+<button class="w-6 h-6 rounded-full bg-tertiary-container hover:scale-110 transition-transform" title="Emerald Done" type="button"></button>
+<button class="w-6 h-6 rounded-full bg-error hover:scale-110 transition-transform" title="Red Allergen" type="button"></button>
+<button class="w-6 h-6 rounded-full bg-secondary-container hover:scale-110 transition-transform" title="Slate Neutral" type="button"></button>
+</div>
+</div>
+</div>
+</div>
+<!-- Station Routing Override -->
+<div class="md:col-span-6 bg-surface-container-low p-space-md rounded-xl flex flex-col justify-between gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">alt_route</span>
+<span class="font-title-md text-title-md text-on-surface">Station Routing Override</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary">Grill 01</span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-lg text-label-lg text-on-surface" for="station-route">Prep Station Destination</label>
+<div class="bg-surface-container-lowest px-space-md py-2.5 rounded-lg flex items-center justify-between shadow-sm cursor-pointer">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[18px]">outdoor_grill</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Grill &amp; Broiler Line (Grill-01)</span>
+<span class="font-body-sm text-body-sm text-secondary">Chits route simultaneously with Parent Steak item</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-secondary text-[20px]">expand_more</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs text-secondary text-[12px]">
+<span class="material-symbols-outlined text-[16px] text-tertiary">check_circle</span>
+<span>All 8 assigned menu items share Grill-01 routing profile.</span>
+</div>
+</div>
+</div>
+<!-- =================================================================== -->
+<!-- SECTION 4: Assigned Menu Items Preview                              -->
+<!-- =================================================================== -->
+<div class="bg-surface-container-low p-space-lg rounded-xl flex flex-col gap-space-md">
+<div class="flex items-center justify-between flex-wrap gap-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">link</span>
+<span class="font-title-md text-title-md text-on-surface">4. Currently Assigned Menu Items (8 dishes)</span>
+</div>
+<button class="bg-surface-container-lowest hover:bg-surface-container text-primary font-label-md text-label-md px-space-md py-1 rounded-full shadow-sm flex items-center gap-1 transition-all active:scale-95" type="button">
+<span class="material-symbols-outlined text-[16px]">add_link</span>
+<span>+ Link to More Items</span>
+</button>
+</div>
+<!-- Items Chips Gallery -->
+<div class="flex items-center flex-wrap gap-space-sm">
+<!-- Chip 1 -->
+<div class="bg-surface-container-lowest pl-space-sm pr-space-xs py-1 rounded-lg shadow-sm flex items-center gap-space-sm group">
+<div class="w-6 h-6 rounded bg-surface-container flex items-center justify-center text-[12px] font-bold text-primary">🥩</div>
+<span class="font-label-md text-label-md text-on-surface">Dry-Aged Ribeye 14oz</span>
+<span class="bg-surface-container text-secondary px-1 rounded text-[11px]">$58.00</span>
+<button class="w-5 h-5 rounded hover:bg-error-container hover:text-error flex items-center justify-center text-secondary transition-colors" title="Unlink Ribeye" type="button">
+<span class="material-symbols-outlined text-[14px]">close</span>
+</button>
+</div>
+<!-- Chip 2 -->
+<div class="bg-surface-container-lowest pl-space-sm pr-space-xs py-1 rounded-lg shadow-sm flex items-center gap-space-sm group">
+<div class="w-6 h-6 rounded bg-surface-container flex items-center justify-center text-[12px] font-bold text-primary">🥩</div>
+<span class="font-label-md text-label-md text-on-surface">Smoked Prime Ribeye (12oz)</span>
+<span class="bg-surface-container text-secondary px-1 rounded text-[11px]">$52.00</span>
+<button class="w-5 h-5 rounded hover:bg-error-container hover:text-error flex items-center justify-center text-secondary transition-colors" title="Unlink Prime Rib" type="button">
+<span class="material-symbols-outlined text-[14px]">close</span>
+</button>
+</div>
+<!-- Chip 3 -->
+<div class="bg-surface-container-lowest pl-space-sm pr-space-xs py-1 rounded-lg shadow-sm flex items-center gap-space-sm group">
+<div class="w-6 h-6 rounded bg-surface-container flex items-center justify-center text-[12px] font-bold text-primary">🥩</div>
+<span class="font-label-md text-label-md text-on-surface">Wagyu Flat Iron Steak 10oz</span>
+<span class="bg-surface-container text-secondary px-1 rounded text-[11px]">$46.00</span>
+<button class="w-5 h-5 rounded hover:bg-error-container hover:text-error flex items-center justify-center text-secondary transition-colors" title="Unlink Wagyu" type="button">
+<span class="material-symbols-outlined text-[14px]">close</span>
+</button>
+</div>
+<!-- Chip 4 -->
+<div class="bg-surface-container-lowest pl-space-sm pr-space-xs py-1 rounded-lg shadow-sm flex items-center gap-space-sm group">
+<div class="w-6 h-6 rounded bg-surface-container flex items-center justify-center text-[12px] font-bold text-primary">🥩</div>
+<span class="font-label-md text-label-md text-on-surface">Filet Mignon Centre-Cut 8oz</span>
+<span class="bg-surface-container text-secondary px-1 rounded text-[11px]">$62.00</span>
+<button class="w-5 h-5 rounded hover:bg-error-container hover:text-error flex items-center justify-center text-secondary transition-colors" title="Unlink Filet" type="button">
+<span class="material-symbols-outlined text-[14px]">close</span>
+</button>
+</div>
+<!-- More items badge -->
+<div class="bg-surface-container px-space-sm py-1 rounded-lg flex items-center gap-1 text-secondary font-label-sm text-label-sm">
+<span>+4 more mains</span>
+</div>
+</div>
+</div>
+</div>
+<!-- =================================================================== -->
+<!-- MODAL FOOTER ACTIONS (Level 3 Sticky Bar)                           -->
+<!-- =================================================================== -->
+<div class="px-space-xl py-space-md bg-surface-container-lowest flex items-center justify-between">
+<!-- Left: Destructive Action -->
+<button class="text-error hover:bg-error-container px-space-md py-2 rounded-full font-label-md text-label-md flex items-center gap-space-xs transition-colors group" type="button">
+<span class="material-symbols-outlined text-[18px]">delete_forever</span>
+<span>Delete Group</span>
+</button>
+<!-- Right: Primary Save & Cancel Actions -->
+<div class="flex items-center gap-space-md">
+<button class="bg-surface-container hover:bg-surface-container-high text-on-surface px-space-lg py-2.5 rounded-full font-label-md text-label-md transition-all active:scale-95 shadow-sm" id="footer-cancel-btn" type="button">
+            Cancel
+          </button>
+<button class="bg-primary-container hover:bg-primary text-on-primary px-space-xl py-2.5 rounded-full font-label-lg text-label-lg flex items-center gap-space-sm shadow-md hover:shadow-lg transition-all active:scale-95 group" id="save-group-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">save</span>
+<span>Save Modifier Group</span>
+<span class="bg-on-primary-container/20 text-on-primary text-[10px] font-bold px-1.5 py-0.5 rounded group-hover:bg-white/20">⌘S</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Micro-interactions: Vanilla JS for Modal & Dynamic Actions -->
+<script>
+    (function initModifierModal() {
+      const closeBtn = document.getElementById('close-modal-btn');
+      const cancelBtn = document.getElementById('footer-cancel-btn');
+      const saveBtn = document.getElementById('save-group-btn');
+      const backdrop = document.getElementById('modifier-modal-backdrop');
+      const addOptionBtn = document.getElementById('add-option-btn');
+
+      function dismissModal() {
+        backdrop.classList.add('opacity-0', 'pointer-events-none');
+        backdrop.style.transition = 'opacity 200ms ease';
+      }
+
+      if (closeBtn) closeBtn.addEventListener('click', dismissModal);
+      if (cancelBtn) cancelBtn.addEventListener('click', dismissModal);
+
+      // Keyboard Shortcut listener (Esc & Cmd+S)
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          dismissModal();
+        }
+        if ((e.metaKey || e.ctrlKey) && e.key === 's') {
+          e.preventDefault();
+          saveBtn.classList.add('scale-95');
+          saveBtn.innerHTML = '<span class="material-symbols-outlined text-[18px] animate-spin">refresh</span><span>Saving Changes...</span>';
+          setTimeout(() => {
+            saveBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]">check</span><span>Saved Successfully</span>';
+            setTimeout(dismissModal, 500);
+          }, 600);
+        }
+      });
+
+      if (saveBtn) {
+        saveBtn.addEventListener('click', () => {
+          saveBtn.innerHTML = '<span class="material-symbols-outlined text-[18px] animate-spin">refresh</span><span>Saving Changes...</span>';
+          setTimeout(() => {
+            saveBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]">check</span><span>Saved Successfully</span>';
+            setTimeout(dismissModal, 400);
+          }, 600);
+        });
+      }
+
+      if (addOptionBtn) {
+        addOptionBtn.addEventListener('click', () => {
+          const tbody = document.querySelector('table tbody');
+          if (!tbody) return;
+          const newRow = document.createElement('tr');
+          newRow.className = 'hover:bg-surface-container-low/60 transition-colors animate-in fade-in slide-in-from-bottom-2 duration-150 group';
+          newRow.innerHTML = `
+            <td class="py-space-sm pl-space-md pr-space-xs text-center text-secondary/60">
+              <span class="material-symbols-outlined text-[18px] cursor-grab group-hover:text-primary">drag_indicator</span>
+            </td>
+            <td class="py-space-sm px-space-md">
+              <input type="text" placeholder="e.g. Extra Blue Cheese Crust" autofocus class="bg-transparent border-0 outline-none font-label-lg text-label-lg text-on-surface w-full placeholder:text-secondary/50 focus:ring-1 focus:ring-primary rounded px-1"/>
+            </td>
+            <td class="py-space-sm px-space-md">
+              <input type="text" value="+$3.00" class="bg-transparent border-0 outline-none font-numeral-price text-numeral-price text-primary w-20"/>
+            </td>
+            <td class="py-space-sm px-space-md">
+              <input type="text" value="CRUST" class="bg-surface-container font-numeral-timer text-numeral-timer text-on-surface px-space-xs py-0.5 rounded font-bold w-16 uppercase"/>
+            </td>
+            <td class="py-space-sm px-space-md">
+              <span class="font-numeral-timer text-numeral-timer text-secondary">0m</span>
+            </td>
+            <td class="py-space-sm px-space-md">
+              <span class="text-secondary/70 italic text-[11px]">Add Tag</span>
+            </td>
+            <td class="py-space-sm px-space-md text-center">
+              <input type="radio" name="default-modifier" class="w-4 h-4 accent-primary cursor-pointer"/>
+            </td>
+            <td class="py-space-sm px-space-md text-center">
+              <span class="bg-tertiary/10 text-tertiary font-label-sm text-label-sm px-space-xs py-0.5 rounded-full font-bold">Active</span>
+            </td>
+            <td class="py-space-sm pr-space-md pl-space-xs text-right">
+              <div class="flex items-center justify-end gap-space-xs text-secondary">
+                <button type="button" class="p-1 hover:text-error rounded hover:bg-error-container" onclick="this.closest('tr').remove()"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+              </div>
+            </td>
+          `;
+          tbody.appendChild(newRow);
+        });
+      }
+    })();
+  </script>
+</div></main></div></body></html>
