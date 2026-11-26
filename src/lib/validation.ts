@@ -53,6 +53,8 @@ export const updateOrderSchema = z.object({
       "cancelled",
     ])
     .optional(),
+  paymentStatus: z.enum(["unpaid", "bill_requested", "paid"]).optional(),
+  paymentMethod: z.enum(["cash", "upi", "card_terminal"]).optional(),
   rejectionReason: z.string().max(240).optional(),
   assignedChef: z.string().max(80).optional(),
   assignedRunner: z.string().max(80).optional(),
@@ -147,7 +149,11 @@ export const settingsUpdateSchema = z.object({
   subtitle: z.string().min(2).max(120).optional(),
   monogram: z.string().min(1).max(3).optional(),
   isOpen: z.boolean().optional(),
+  onboardingCompleted: z.boolean().optional(),
+  onboardingStep: z.number().int().min(1).max(5).optional(),
   activeServiceSession: z.string().min(2).max(80).optional(),
+  address: z.string().min(2).max(200).optional(),
+  phone: z.string().min(5).max(30).optional(),
   taxRate: z.number().min(0).max(0.5).optional(),
   serviceChargeRate: z.number().min(0).max(0.3).optional(),
   currencySymbol: z.string().min(1).max(4).optional(),
@@ -183,7 +189,25 @@ export const paymentSettleSchema = z.object({
   tableId: z.string().min(1).optional(),
   restaurantSlug: z.string().min(1).optional(),
   tableToken: z.string().min(1).optional(),
-  method: z.enum(["card_terminal", "apple_pay", "google_pay", "upi", "cash", "split"]),
+  method: z.enum(["card_terminal", "apple_pay", "google_pay", "upi", "cash", "split", "razorpay"]),
   tipPercent: z.number().min(0).max(50).optional(),
   splitCount: z.number().int().min(1).max(12).default(1),
+});
+
+export const createRazorpayOrderSchema = z.object({
+  restaurantSlug: z.string().min(1),
+  tableToken: z.string().min(1),
+  tipPercent: z.number().min(0).max(50).optional(),
+  splitCount: z.number().int().min(1).max(12).default(1),
+});
+
+export const verifyRazorpayPaymentSchema = z.object({
+  restaurantSlug: z.string().min(1),
+  tableToken: z.string().min(1),
+  tipPercent: z.number().min(0).max(50).optional(),
+  splitCount: z.number().int().min(1).max(12).default(1),
+  razorpay_order_id: z.string().optional(),
+  razorpay_payment_id: z.string().optional(),
+  razorpay_signature: z.string().optional(),
+  demoMode: z.boolean().optional(),
 });

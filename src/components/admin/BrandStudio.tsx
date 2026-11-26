@@ -21,6 +21,12 @@ interface BrandSettings {
 interface BrandStudioProps {
   settings: BrandSettings | null;
   restaurantName: string;
+  restaurantInfo?: {
+    address: string;
+    phone: string;
+    taxRate: number;
+    serviceChargeRate: number;
+  };
 }
 
 const THEME_PRESETS = [
@@ -81,7 +87,7 @@ function Toggle({ value, onChange, label }: { value: boolean; onChange: (v: bool
   );
 }
 
-export default function BrandStudio({ settings, restaurantName }: BrandStudioProps) {
+export default function BrandStudio({ settings, restaurantName, restaurantInfo }: BrandStudioProps) {
   const defaults: BrandSettings = {
     primaryColor: "#a03400",
     accentColor: "#346247",
@@ -98,6 +104,11 @@ export default function BrandStudio({ settings, restaurantName }: BrandStudioPro
   };
 
   const [form, setForm] = useState<BrandSettings>(settings ?? defaults);
+  const [address, setAddress] = useState(restaurantInfo?.address ?? "Downtown Hospitality District");
+  const [phone, setPhone] = useState(restaurantInfo?.phone ?? "+91 98765 43210");
+  const [taxPercent, setTaxPercent] = useState(String((restaurantInfo?.taxRate ?? 0.05) * 100));
+  const [serviceChargePercent, setServiceChargePercent] = useState(String((restaurantInfo?.serviceChargeRate ?? 0) * 100));
+
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
 
@@ -115,7 +126,13 @@ export default function BrandStudio({ settings, restaurantName }: BrandStudioPro
     await fetch("/api/settings", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(form),
+      body: JSON.stringify({
+        ...form,
+        address: address.trim(),
+        phone: phone.trim(),
+        taxRate: parseFloat(taxPercent) / 100,
+        serviceChargeRate: parseFloat(serviceChargePercent) / 100,
+      }),
     });
     setSaving(false);
     setSaved(true);
@@ -146,6 +163,78 @@ export default function BrandStudio({ settings, restaurantName }: BrandStudioPro
           {saving ? "Saving…" : saved ? "Saved ✓" : "Save & Publish"}
         </button>
       </div>
+
+      {/* Restaurant Profile & Tax Configuration */}
+      <section
+        className="rounded-2xl border p-6 space-y-4"
+        style={{ background: "var(--stitch-surface-container-low)", borderColor: "var(--stitch-outline-variant)" }}
+      >
+        <h2
+          className="text-base font-bold flex items-center gap-2"
+          style={{ color: "var(--stitch-on-surface)", fontFamily: "var(--font-playfair)" }}
+        >
+          <span className="material-symbols-outlined text-[20px]" style={{ color: "var(--stitch-primary)" }}>storefront</span>
+          Restaurant Profile &amp; Taxation
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label className="block text-xs font-semibold mb-1 uppercase tracking-wider" style={{ color: "var(--stitch-on-surface-variant)" }}>
+              Physical Address *
+            </label>
+            <input
+              value={address}
+              onChange={(e) => setAddress(e.target.value)}
+              placeholder="e.g. 42 Promenade Road, Connaught Place"
+              className="w-full px-3.5 py-2.5 rounded-xl border text-sm"
+              style={{ background: "var(--stitch-surface-container)", borderColor: "var(--stitch-outline-variant)" }}
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-semibold mb-1 uppercase tracking-wider" style={{ color: "var(--stitch-on-surface-variant)" }}>
+              Contact Phone Number *
+            </label>
+            <input
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              placeholder="e.g. +91 98765 43210"
+              className="w-full px-3.5 py-2.5 rounded-xl border text-sm"
+              style={{ background: "var(--stitch-surface-container)", borderColor: "var(--stitch-outline-variant)" }}
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-semibold mb-1 uppercase tracking-wider" style={{ color: "var(--stitch-on-surface-variant)" }}>
+              GST Tax Percentage (%)
+            </label>
+            <input
+              type="number"
+              min="0"
+              max="28"
+              step="0.1"
+              value={taxPercent}
+              onChange={(e) => setTaxPercent(e.target.value)}
+              className="w-full px-3.5 py-2.5 rounded-xl border text-sm"
+              style={{ background: "var(--stitch-surface-container)", borderColor: "var(--stitch-outline-variant)" }}
+            />
+            <span className="text-[11px] text-on-surface-variant mt-0.5 block">Applied to customer food orders (Standard 5% GST in India)</span>
+          </div>
+          <div>
+            <label className="block text-xs font-semibold mb-1 uppercase tracking-wider" style={{ color: "var(--stitch-on-surface-variant)" }}>
+              Service Charge Percentage (%)
+            </label>
+            <input
+              type="number"
+              min="0"
+              max="20"
+              step="0.5"
+              value={serviceChargePercent}
+              onChange={(e) => setServiceChargePercent(e.target.value)}
+              className="w-full px-3.5 py-2.5 rounded-xl border text-sm"
+              style={{ background: "var(--stitch-surface-container)", borderColor: "var(--stitch-outline-variant)" }}
+            />
+            <span className="text-[11px] text-on-surface-variant mt-0.5 block">Optional hospitality surcharge (Default 0%)</span>
+          </div>
+        </div>
+      </section>
 
       {/* Theme presets */}
       <section

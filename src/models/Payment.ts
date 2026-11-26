@@ -6,7 +6,8 @@ export type PaymentMethod =
   | "google_pay"
   | "upi"
   | "cash"
-  | "split";
+  | "split"
+  | "razorpay";
 
 export interface IPayment extends Document {
   restaurantId: Types.ObjectId;
@@ -48,7 +49,7 @@ const PaymentSchema = new Schema<IPayment>(
     totalAmount: { type: Number, required: true, min: 0 },
     method: {
       type: String,
-      enum: ["card_terminal", "apple_pay", "google_pay", "upi", "cash", "split"],
+      enum: ["card_terminal", "apple_pay", "google_pay", "upi", "cash", "split", "razorpay"],
       default: "card_terminal",
     },
     status: {

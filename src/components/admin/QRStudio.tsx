@@ -42,19 +42,35 @@ export default function QRStudio({ tables, restaurantSlug }: QRStudioProps) {
     a.click();
   }
 
+  function handlePrintAll() {
+    window.print();
+  }
+
   return (
-    <div className="p-6 max-w-6xl mx-auto" style={{ background: "var(--stitch-surface)" }}>
-      <div className="mb-6">
-        <h1
-          className="text-2xl font-bold"
-          style={{ fontFamily: "var(--font-playfair)", color: "var(--stitch-on-surface)" }}
-        >
-          QR Code Studio
-        </h1>
-        <p className="text-sm mt-1" style={{ color: "var(--stitch-on-surface-variant)" }}>
-          Generate and download QR codes for each table
-        </p>
-      </div>
+    <>
+      <div className="p-6 max-w-6xl mx-auto print:hidden" style={{ background: "var(--stitch-surface)" }}>
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h1
+              className="text-2xl font-bold"
+              style={{ fontFamily: "var(--font-playfair)", color: "var(--stitch-on-surface)" }}
+            >
+              QR Code Studio
+            </h1>
+            <p className="text-sm mt-1" style={{ color: "var(--stitch-on-surface-variant)" }}>
+              Generate, download and print tabletop QR codes for each dining station
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={handlePrintAll}
+            className="flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold text-white shadow-sm hover:brightness-105 cursor-pointer transition-all"
+            style={{ background: "var(--stitch-primary)" }}
+          >
+            <span className="material-symbols-outlined text-[18px]">print</span>
+            Print All Table Stands (A4)
+          </button>
+        </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Table list */}
@@ -208,5 +224,47 @@ export default function QRStudio({ tables, restaurantSlug }: QRStudioProps) {
         </div>
       </div>
     </div>
-  );
+
+    {/* Print-Only Table Stands Sheet (A4 layout with 2x2 cards) */}
+    <div className="hidden print:grid grid-cols-2 gap-8 p-6 bg-white text-black min-h-screen">
+      {tables.map((table) => (
+        <div
+          key={table._id}
+          className="border-2 border-dashed border-neutral-400 p-6 rounded-2xl flex flex-col items-center justify-between text-center"
+          style={{ minHeight: "380px", pageBreakInside: "avoid" }}
+        >
+          <div>
+            <p className="text-xs uppercase tracking-widest font-bold text-neutral-500 mb-1">
+              DinePlus Digital Menu &amp; Ordering
+            </p>
+            <h2 className="text-2xl font-bold">
+              Table {table.number}
+            </h2>
+            {table.label && <p className="text-xs text-neutral-600">{table.label}</p>}
+          </div>
+
+          <div className="my-2 p-3 bg-white border border-neutral-300 rounded-xl shadow-xs">
+            {table.qrDataUrl && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={table.qrDataUrl}
+                alt={`Table ${table.number} QR`}
+                className="w-44 h-44 object-contain"
+              />
+            )}
+          </div>
+
+          <div className="space-y-1">
+            <p className="text-sm font-semibold text-neutral-800">
+              📲 Scan with Phone Camera to Order
+            </p>
+            <p className="text-[10px] text-neutral-500">
+              No app download or registration needed
+            </p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </>
+);
 }

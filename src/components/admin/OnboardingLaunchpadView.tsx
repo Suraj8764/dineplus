@@ -14,12 +14,19 @@ interface OnboardingProps {
     ownerName: string;
     ownerRole: string;
     tableCount: number;
+    onboardingStep?: number;
+    onboardingCompleted?: boolean;
   };
 }
 
 export default function OnboardingLaunchpadView({ tenant }: OnboardingProps) {
   const [copied, setCopied] = useState(false);
-  const [completedSteps, setCompletedSteps] = useState<number[]>([1]);
+  const [completedSteps, setCompletedSteps] = useState<number[]>(() => {
+    const initial = [1];
+    const maxStep = tenant.onboardingCompleted ? 4 : (tenant.onboardingStep ?? 1);
+    for (let s = 2; s <= maxStep; s++) initial.push(s);
+    return initial;
+  });
 
   function copyUrl() {
     const url = `${tenant.slug}.dineplus.app`;
@@ -32,13 +39,31 @@ export default function OnboardingLaunchpadView({ tenant }: OnboardingProps) {
   // SVG circle calculation: radius = 15, circumference = 2 * PI * 15 ~= 94.2
   const dashoffset = 94.2 - (94.2 * completionPct) / 100;
 
+  async function persistProgress(nextSteps: number[]) {
+    const highest = Math.max(...nextSteps, 1);
+    const completed = nextSteps.length === 4;
+    try {
+      await fetch("/api/settings", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          onboardingStep: highest,
+          onboardingCompleted: completed,
+        }),
+      });
+    } catch {}
+  }
+
   function toggleStep(stepNum: number) {
     if (stepNum === 1) return; // Step 1 is always completed
+    let updated: number[];
     if (completedSteps.includes(stepNum)) {
-      setCompletedSteps(completedSteps.filter((s) => s !== stepNum));
+      updated = completedSteps.filter((s) => s !== stepNum);
     } else {
-      setCompletedSteps([...completedSteps, stepNum]);
+      updated = [...completedSteps, stepNum];
     }
+    setCompletedSteps(updated);
+    persistProgress(updated);
   }
 
   return (

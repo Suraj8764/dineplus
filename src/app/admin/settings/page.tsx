@@ -40,6 +40,12 @@ export default async function SettingsPage() {
         enableSommelierCall: (s.enableSommelierCall as boolean) ?? false,
       } : null}
       restaurantName={r ? (r.name as string) : "My Restaurant"}
+      restaurantInfo={{
+        address: r ? (r.address as string) : "",
+        phone: r ? (r.phone as string) : "",
+        taxRate: r ? Number(r.taxRate ?? 0.05) : 0.05,
+        serviceChargeRate: r ? Number(r.serviceChargeRate ?? 0) : 0,
+      }}
     />
   );
 }

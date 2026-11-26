@@ -28,6 +28,8 @@ export default async function OnboardingPage() {
     ownerName: session.name || String(restRec.ownerName),
     ownerRole: session.title || "Restaurant Admin",
     tableCount: Number(restRec.tableCount ?? 0),
+    onboardingStep: Number(restRec.onboardingStep ?? 1),
+    onboardingCompleted: Boolean(restRec.onboardingCompleted ?? false),
   };
 
   return <OnboardingLaunchpadView tenant={tenantData} />;

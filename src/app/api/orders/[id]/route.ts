@@ -130,6 +130,44 @@ export async function PATCH(
       }
     }
 
+    if (parsed.paymentStatus) {
+      if (session.role === "kitchen") {
+        return NextResponse.json(
+          { error: "Kitchen staff cannot modify payment status" },
+          { status: 403 }
+        );
+      }
+      next.paymentStatus = parsed.paymentStatus;
+      if (parsed.paymentStatus === "paid") {
+        next.status = "completed";
+        next.completedAt = new Date();
+
+        await db.payments.create({
+          tableId: existing.tableId,
+          tableNumber: existing.tableNumber,
+          orderIds: [existing._id],
+          subtotal: existing.subtotal,
+          taxAmount: existing.taxAmount,
+          tipAmount: existing.tipAmount || 0,
+          totalAmount: existing.totalAmount,
+          method: parsed.paymentMethod ?? "cash",
+          status: "completed",
+          splitCount: 1,
+          transactionRef: `TXN-STAFF-${Date.now().toString().slice(-6)}`,
+          paidAt: new Date(),
+        });
+
+        await db.serviceRequests.updateMany(
+          {
+            tableId: existing.tableId,
+            type: "bill",
+            status: { $ne: "resolved" },
+          },
+          { $set: { status: "resolved", resolvedAt: new Date() } }
+        );
+      }
+    }
+
     if (parsed.assignedChef) next.assignedChef = parsed.assignedChef;
     if (parsed.assignedRunner) next.assignedRunner = parsed.assignedRunner;
 
@@ -137,6 +175,7 @@ export async function PATCH(
       status: next.status,
       items: next.items,
     };
+    if (next.paymentStatus) patch.paymentStatus = next.paymentStatus;
     if (next.acceptedAt) patch.acceptedAt = next.acceptedAt;
     if (next.preparingAt) patch.preparingAt = next.preparingAt;
     if (next.readyAt) patch.readyAt = next.readyAt;

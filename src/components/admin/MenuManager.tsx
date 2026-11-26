@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Eye, EyeOff, Trash2 } from "lucide-react";
+import { Eye, EyeOff, Trash2, Plus, X } from "lucide-react";
 
 interface Category {
   _id: string;
@@ -28,9 +28,31 @@ interface MenuManagerProps {
   items: MenuItem[];
 }
 
-export default function MenuManager({ categories, items: initialItems }: MenuManagerProps) {
+export default function MenuManager({ categories: initialCategories, items: initialItems }: MenuManagerProps) {
+  const [categories, setCategories] = useState<Category[]>(initialCategories);
   const [items, setItems] = useState<MenuItem[]>(initialItems);
   const [selectedCat, setSelectedCat] = useState<string>(categories[0]?._id ?? "all");
+
+  // Modals
+  const [showAddCat, setShowAddCat] = useState(false);
+  const [showAddDish, setShowAddDish] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
+
+  // Add Category form
+  const [catName, setCatName] = useState("");
+  const [catSubtitle, setCatSubtitle] = useState("");
+
+  // Add Dish form
+  const [dishName, setDishName] = useState("");
+  const [dishDesc, setDishDesc] = useState("");
+  const [dishPrice, setDishPrice] = useState("");
+  const [dishCatId, setDishCatId] = useState(categories[0]?._id ?? "");
+  const [dishIsVeg, setDishIsVeg] = useState(true);
+  const [dishIsVegan, setDishIsVegan] = useState(false);
+  const [dishPrepTime, setDishPrepTime] = useState("15");
+  const [dishStation, setDishStation] = useState<"hot" | "cold" | "pasta" | "grill" | "bar" | "pastry">("hot");
+  const [dishImageUrl, setDishImageUrl] = useState("");
 
   async function toggleAvailability(itemId: string, current: boolean) {
     await fetch(`/api/menu/${itemId}`, {
@@ -49,6 +71,99 @@ export default function MenuManager({ categories, items: initialItems }: MenuMan
     setItems((prev) => prev.filter((m) => m._id !== itemId));
   }
 
+  async function handleCreateCategory(e: React.FormEvent) {
+    e.preventDefault();
+    if (!catName.trim()) return;
+    setSaving(true);
+    setError("");
+    try {
+      const res = await fetch("/api/categories", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: catName.trim(),
+          subtitle: catSubtitle.trim() || undefined,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data.error || "Failed to create category");
+        return;
+      }
+      const newCat: Category = {
+        _id: data.category._id,
+        name: data.category.name,
+        displayOrder: data.category.sortOrder ?? categories.length + 1,
+        isActive: data.category.isActive ?? true,
+      };
+      setCategories((prev) => [...prev, newCat]);
+      setSelectedCat(newCat._id);
+      setCatName("");
+      setCatSubtitle("");
+      setShowAddCat(false);
+    } catch {
+      setError("Network error creating category");
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function handleCreateDish(e: React.FormEvent) {
+    e.preventDefault();
+    if (!dishName.trim() || !dishPrice) return;
+    setSaving(true);
+    setError("");
+    try {
+      const dietaryTags: string[] = [];
+      if (dishIsVeg) dietaryTags.push("Vegetarian");
+      if (dishIsVegan) dietaryTags.push("Vegan");
+
+      const res = await fetch("/api/menu", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: dishName.trim(),
+          description: dishDesc.trim() || "Freshly curated specialty dish.",
+          price: parseFloat(dishPrice),
+          categoryId: dishCatId || categories[0]?._id,
+          isVeg: dishIsVeg,
+          dietaryTags,
+          prepTimeMins: parseInt(dishPrepTime, 10) || 15,
+          station: dishStation,
+          imageUrl: dishImageUrl.trim() || "/images/stitch/autumn-degustation-hero.jpg",
+          isAvailable: true,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data.error || "Failed to create menu item");
+        return;
+      }
+      const newItem: MenuItem = {
+        _id: data.item._id,
+        name: data.item.name,
+        description: data.item.description,
+        basePrice: data.item.price,
+        categoryId: data.item.categoryId,
+        isAvailable: data.item.isAvailable,
+        isVegetarian: data.item.isVeg,
+        isVegan: dishIsVegan,
+        imageUrl: data.item.imageUrl,
+        dietaryTags: data.item.dietaryTags || [],
+      };
+      setItems((prev) => [...prev, newItem]);
+      setDishName("");
+      setDishDesc("");
+      setDishPrice("");
+      setDishImageUrl("");
+      setShowAddDish(false);
+    } catch {
+      setError("Network error creating dish");
+    } finally {
+      setSaving(false);
+    }
+  }
+
   const displayedItems =
     selectedCat === "all"
       ? items
@@ -56,17 +171,48 @@ export default function MenuManager({ categories, items: initialItems }: MenuMan
 
   return (
     <div className="p-6 max-w-5xl mx-auto space-y-6" style={{ background: "var(--stitch-surface)" }}>
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1
             className="text-2xl font-bold"
             style={{ fontFamily: "var(--font-playfair)", color: "var(--stitch-on-surface)" }}
           >
-            Menu & Categories
+            Menu &amp; Categories
           </h1>
           <p className="text-sm mt-1" style={{ color: "var(--stitch-on-surface-variant)" }}>
-            {items.length} items across {categories.length} categories
+            {items.length} dishes across {categories.length} categories
           </p>
+        </div>
+        <div className="flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => {
+              setError("");
+              setShowAddCat(true);
+            }}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border text-xs font-semibold cursor-pointer hover:bg-surface-container transition-colors"
+            style={{
+              borderColor: "var(--stitch-outline-variant)",
+              color: "var(--stitch-on-surface)",
+              background: "var(--stitch-surface-container-low)",
+            }}
+          >
+            <Plus className="w-3.5 h-3.5" />
+            Add Category
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setError("");
+              if (!dishCatId && categories[0]) setDishCatId(categories[0]._id);
+              setShowAddDish(true);
+            }}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold text-white cursor-pointer shadow-sm hover:brightness-105 transition-all"
+            style={{ background: "var(--stitch-primary)" }}
+          >
+            <Plus className="w-3.5 h-3.5" />
+            Add Dish
+          </button>
         </div>
       </div>
 
@@ -74,7 +220,7 @@ export default function MenuManager({ categories, items: initialItems }: MenuMan
       <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
         <button
           onClick={() => setSelectedCat("all")}
-          className="px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap shrink-0"
+          className="px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap shrink-0 cursor-pointer"
           style={{
             background: selectedCat === "all" ? "var(--stitch-primary)" : "var(--stitch-surface-container)",
             color: selectedCat === "all" ? "var(--stitch-on-primary)" : "var(--stitch-on-surface-variant)",
@@ -88,7 +234,7 @@ export default function MenuManager({ categories, items: initialItems }: MenuMan
             <button
               key={cat._id}
               onClick={() => setSelectedCat(cat._id)}
-              className="px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap shrink-0"
+              className="px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap shrink-0 cursor-pointer"
               style={{
                 background: selectedCat === cat._id ? "var(--stitch-primary)" : "var(--stitch-surface-container)",
                 color: selectedCat === cat._id ? "var(--stitch-on-primary)" : "var(--stitch-on-surface-variant)",
@@ -108,7 +254,7 @@ export default function MenuManager({ categories, items: initialItems }: MenuMan
             style={{ background: "var(--stitch-surface-container)", borderColor: "var(--stitch-outline-variant)" }}
           >
             <p className="text-sm" style={{ color: "var(--stitch-on-surface-variant)" }}>
-              No items in this category
+              No dishes in this category yet. Click &quot;Add Dish&quot; above to create one.
             </p>
           </div>
         ) : (
@@ -154,12 +300,12 @@ export default function MenuManager({ categories, items: initialItems }: MenuMan
 
               <div className="flex items-center gap-3 shrink-0">
                 <span className="text-sm font-bold" style={{ color: "var(--stitch-primary)" }}>
-                  ${item.basePrice.toFixed(2)}
+                  ₹{item.basePrice.toFixed(2)}
                 </span>
                 <button
                   onClick={() => toggleAvailability(item._id, item.isAvailable)}
-                  className="p-1.5 rounded-lg transition-opacity hover:opacity-70"
-                  title={item.isAvailable ? "Mark unavailable" : "Mark available"}
+                  className="p-1.5 rounded-lg transition-opacity hover:opacity-70 cursor-pointer"
+                  title={item.isAvailable ? "Mark out of stock" : "Mark in stock"}
                 >
                   {item.isAvailable
                     ? <Eye className="w-4 h-4" style={{ color: "var(--stitch-tertiary)" }} />
@@ -168,8 +314,8 @@ export default function MenuManager({ categories, items: initialItems }: MenuMan
                 </button>
                 <button
                   onClick={() => deleteItem(item._id)}
-                  className="p-1.5 rounded-lg transition-opacity hover:opacity-70"
-                  title="Delete item"
+                  className="p-1.5 rounded-lg transition-opacity hover:opacity-70 cursor-pointer"
+                  title="Delete dish"
                 >
                   <Trash2 className="w-4 h-4" style={{ color: "var(--stitch-error)" }} />
                 </button>
@@ -178,6 +324,239 @@ export default function MenuManager({ categories, items: initialItems }: MenuMan
           ))
         )}
       </div>
+
+      {/* Add Category Modal */}
+      {showAddCat && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
+          <div
+            className="w-full max-w-md rounded-2xl border p-6 shadow-xl space-y-4"
+            style={{ background: "var(--stitch-surface-container-lowest)", borderColor: "var(--stitch-outline-variant)" }}
+          >
+            <div className="flex items-center justify-between border-b pb-3" style={{ borderColor: "var(--stitch-outline-variant)" }}>
+              <h2 className="text-base font-bold" style={{ color: "var(--stitch-on-surface)" }}>
+                Add Menu Category
+              </h2>
+              <button onClick={() => setShowAddCat(false)} className="p-1 rounded-lg hover:bg-surface-container cursor-pointer">
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            {error && <p className="text-xs p-2 rounded-lg bg-error-container text-error">{error}</p>}
+            <form onSubmit={handleCreateCategory} className="space-y-3">
+              <div>
+                <label className="block text-xs font-semibold uppercase mb-1" style={{ color: "var(--stitch-on-surface-variant)" }}>
+                  Category Name *
+                </label>
+                <input
+                  required
+                  value={catName}
+                  onChange={(e) => setCatName(e.target.value)}
+                  placeholder="e.g. Clay Oven Starters, Woodfire Pizzas"
+                  className="w-full px-3 py-2 rounded-xl border text-sm"
+                  style={{ background: "var(--stitch-surface-container)", borderColor: "var(--stitch-outline-variant)" }}
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold uppercase mb-1" style={{ color: "var(--stitch-on-surface-variant)" }}>
+                  Subtitle (Optional)
+                </label>
+                <input
+                  value={catSubtitle}
+                  onChange={(e) => setCatSubtitle(e.target.value)}
+                  placeholder="e.g. Slow-cooked overnight in traditional tandoor"
+                  className="w-full px-3 py-2 rounded-xl border text-sm"
+                  style={{ background: "var(--stitch-surface-container)", borderColor: "var(--stitch-outline-variant)" }}
+                />
+              </div>
+              <div className="flex justify-end gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setShowAddCat(false)}
+                  className="px-4 py-2 rounded-full border text-xs font-semibold cursor-pointer"
+                  style={{ borderColor: "var(--stitch-outline-variant)" }}
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={saving || !catName.trim()}
+                  className="px-4 py-2 rounded-full text-xs font-semibold text-white cursor-pointer disabled:opacity-50"
+                  style={{ background: "var(--stitch-primary)" }}
+                >
+                  {saving ? "Creating…" : "Save Category"}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Add Dish Modal */}
+      {showAddDish && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
+          <div
+            className="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl border p-6 shadow-xl space-y-4"
+            style={{ background: "var(--stitch-surface-container-lowest)", borderColor: "var(--stitch-outline-variant)" }}
+          >
+            <div className="flex items-center justify-between border-b pb-3" style={{ borderColor: "var(--stitch-outline-variant)" }}>
+              <h2 className="text-base font-bold" style={{ color: "var(--stitch-on-surface)" }}>
+                Add New Dish
+              </h2>
+              <button onClick={() => setShowAddDish(false)} className="p-1 rounded-lg hover:bg-surface-container cursor-pointer">
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            {error && <p className="text-xs p-2 rounded-lg bg-error-container text-error">{error}</p>}
+            <form onSubmit={handleCreateDish} className="space-y-3">
+              <div>
+                <label className="block text-xs font-semibold uppercase mb-1" style={{ color: "var(--stitch-on-surface-variant)" }}>
+                  Dish Name *
+                </label>
+                <input
+                  required
+                  value={dishName}
+                  onChange={(e) => setDishName(e.target.value)}
+                  placeholder="e.g. Truffle Butter Naan, Smoked Paneer Tikka"
+                  className="w-full px-3 py-2 rounded-xl border text-sm"
+                  style={{ background: "var(--stitch-surface-container)", borderColor: "var(--stitch-outline-variant)" }}
+                />
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-semibold uppercase mb-1" style={{ color: "var(--stitch-on-surface-variant)" }}>
+                    Base Price (₹) *
+                  </label>
+                  <input
+                    required
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    value={dishPrice}
+                    onChange={(e) => setDishPrice(e.target.value)}
+                    placeholder="280.00"
+                    className="w-full px-3 py-2 rounded-xl border text-sm"
+                    style={{ background: "var(--stitch-surface-container)", borderColor: "var(--stitch-outline-variant)" }}
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold uppercase mb-1" style={{ color: "var(--stitch-on-surface-variant)" }}>
+                    Category *
+                  </label>
+                  <select
+                    value={dishCatId}
+                    onChange={(e) => setDishCatId(e.target.value)}
+                    className="w-full px-3 py-2 rounded-xl border text-sm"
+                    style={{ background: "var(--stitch-surface-container)", borderColor: "var(--stitch-outline-variant)" }}
+                  >
+                    {categories.map((c) => (
+                      <option key={c._id} value={c._id}>
+                        {c.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label className="block text-xs font-semibold uppercase mb-1" style={{ color: "var(--stitch-on-surface-variant)" }}>
+                  Description *
+                </label>
+                <textarea
+                  required
+                  rows={2}
+                  value={dishDesc}
+                  onChange={(e) => setDishDesc(e.target.value)}
+                  placeholder="Ingredients, preparation technique, taste profile..."
+                  className="w-full px-3 py-2 rounded-xl border text-sm"
+                  style={{ background: "var(--stitch-surface-container)", borderColor: "var(--stitch-outline-variant)" }}
+                />
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-semibold uppercase mb-1" style={{ color: "var(--stitch-on-surface-variant)" }}>
+                    Kitchen Prep Time (mins)
+                  </label>
+                  <input
+                    type="number"
+                    min="1"
+                    max="120"
+                    value={dishPrepTime}
+                    onChange={(e) => setDishPrepTime(e.target.value)}
+                    className="w-full px-3 py-2 rounded-xl border text-sm"
+                    style={{ background: "var(--stitch-surface-container)", borderColor: "var(--stitch-outline-variant)" }}
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold uppercase mb-1" style={{ color: "var(--stitch-on-surface-variant)" }}>
+                    Kitchen Station
+                  </label>
+                  <select
+                    value={dishStation}
+                    onChange={(e) => setDishStation(e.target.value as typeof dishStation)}
+                    className="w-full px-3 py-2 rounded-xl border text-sm"
+                    style={{ background: "var(--stitch-surface-container)", borderColor: "var(--stitch-outline-variant)" }}
+                  >
+                    <option value="hot">Hot Kitchen</option>
+                    <option value="cold">Cold Larder / Salad</option>
+                    <option value="pasta">Pasta / Wok</option>
+                    <option value="grill">Clay Tandoor &amp; Grill</option>
+                    <option value="bar">Bar &amp; Mocktails</option>
+                    <option value="pastry">Bakery &amp; Pastry</option>
+                  </select>
+                </div>
+              </div>
+              <div className="flex items-center gap-6 pt-1">
+                <label className="flex items-center gap-2 text-xs font-semibold cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={dishIsVeg}
+                    onChange={(e) => setDishIsVeg(e.target.checked)}
+                    className="accent-primary"
+                  />
+                  <span>Vegetarian (Green mark)</span>
+                </label>
+                <label className="flex items-center gap-2 text-xs font-semibold cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={dishIsVegan}
+                    onChange={(e) => setDishIsVegan(e.target.checked)}
+                    className="accent-primary"
+                  />
+                  <span>Vegan</span>
+                </label>
+              </div>
+              <div>
+                <label className="block text-xs font-semibold uppercase mb-1" style={{ color: "var(--stitch-on-surface-variant)" }}>
+                  Dish Image URL (Optional)
+                </label>
+                <input
+                  value={dishImageUrl}
+                  onChange={(e) => setDishImageUrl(e.target.value)}
+                  placeholder="https://... or leave blank for default image"
+                  className="w-full px-3 py-2 rounded-xl border text-sm"
+                  style={{ background: "var(--stitch-surface-container)", borderColor: "var(--stitch-outline-variant)" }}
+                />
+              </div>
+              <div className="flex justify-end gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setShowAddDish(false)}
+                  className="px-4 py-2 rounded-full border text-xs font-semibold cursor-pointer"
+                  style={{ borderColor: "var(--stitch-outline-variant)" }}
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={saving || !dishName.trim() || !dishPrice}
+                  className="px-5 py-2 rounded-full text-xs font-semibold text-white cursor-pointer disabled:opacity-50"
+                  style={{ background: "var(--stitch-primary)" }}
+                >
+                  {saving ? "Creating…" : "Add Dish to Menu"}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

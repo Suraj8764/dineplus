@@ -37,8 +37,16 @@ export async function PATCH(req: NextRequest) {
       restaurantUpdates.subtitle = parsed.subtitle;
     if (parsed.monogram !== undefined)
       restaurantUpdates.monogram = parsed.monogram;
+    if (parsed.address !== undefined)
+      restaurantUpdates.address = parsed.address;
+    if (parsed.phone !== undefined)
+      restaurantUpdates.phone = parsed.phone;
     if (typeof parsed.isOpen === "boolean")
       restaurantUpdates.isOpen = parsed.isOpen;
+    if (typeof parsed.onboardingCompleted === "boolean")
+      restaurantUpdates.onboardingCompleted = parsed.onboardingCompleted;
+    if (typeof parsed.onboardingStep === "number")
+      restaurantUpdates.onboardingStep = parsed.onboardingStep;
     if (parsed.activeServiceSession !== undefined)
       restaurantUpdates.activeServiceSession = parsed.activeServiceSession;
     if (typeof parsed.taxRate === "number")
@@ -52,7 +60,11 @@ export async function PATCH(req: NextRequest) {
     delete settingsUpdates.restaurantName;
     delete settingsUpdates.subtitle;
     delete settingsUpdates.monogram;
+    delete settingsUpdates.address;
+    delete settingsUpdates.phone;
     delete settingsUpdates.isOpen;
+    delete settingsUpdates.onboardingCompleted;
+    delete settingsUpdates.onboardingStep;
     delete settingsUpdates.activeServiceSession;
     delete settingsUpdates.taxRate;
     delete settingsUpdates.serviceChargeRate;

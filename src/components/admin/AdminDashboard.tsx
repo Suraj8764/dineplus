@@ -120,6 +120,20 @@ function OrderCard({
     }
   }
 
+  async function markPaid(method: "cash" | "upi" = "cash") {
+    setLoading(true);
+    try {
+      const res = await fetch(`/api/orders/${order._id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ paymentStatus: "paid", paymentMethod: method }),
+      });
+      if (res.ok) onStatusChange(order._id, "completed");
+    } finally {
+      setLoading(false);
+    }
+  }
+
   return (
     <div
       className="rounded-2xl border p-5 flex flex-col gap-4"
@@ -158,7 +172,7 @@ function OrderCard({
           </div>
         </div>
         <span className="text-base font-semibold" style={{ color: "var(--stitch-primary)" }}>
-          ${order.total?.toFixed(2)}
+          ₹{order.total?.toFixed(2)}
         </span>
       </div>
 
@@ -170,40 +184,73 @@ function OrderCard({
               <span className="font-semibold">{item.quantity}×</span> {item.name}
             </span>
             <span style={{ color: "var(--stitch-on-surface-variant)" }}>
-              ${(item.unitPrice * item.quantity).toFixed(2)}
+              ₹{(item.unitPrice * item.quantity).toFixed(2)}
             </span>
           </li>
         ))}
       </ul>
 
       {/* Actions */}
-      {order.status !== "served" && order.status !== "completed" && order.status !== "cancelled" && (
-        <div className="flex gap-2 pt-2 border-t" style={{ borderColor: "var(--stitch-outline-variant)" }}>
-          {cfg.next && (
+      <div className="flex flex-col gap-2 pt-2 border-t" style={{ borderColor: "var(--stitch-outline-variant)" }}>
+        {order.status !== "served" && order.status !== "completed" && order.status !== "cancelled" && (
+          <div className="flex gap-2">
+            {cfg.next && (
+              <button
+                onClick={advance}
+                disabled={loading}
+                className="flex-1 py-2 rounded-xl text-sm font-semibold transition-opacity disabled:opacity-60 cursor-pointer"
+                style={{ background: "var(--stitch-primary)", color: "var(--stitch-on-primary)" }}
+              >
+                {loading ? "…" : cfg.nextLabel}
+              </button>
+            )}
+            {order.status === "pending" && (
+              <button
+                onClick={reject}
+                disabled={loading}
+                className="py-2 px-4 rounded-xl text-sm font-semibold transition-opacity disabled:opacity-60 cursor-pointer"
+                style={{
+                  background: "var(--stitch-error-container)",
+                  color: "var(--stitch-error)",
+                }}
+              >
+                Reject
+              </button>
+            )}
+          </div>
+        )}
+
+        {order.status !== "completed" && order.status !== "cancelled" && order.status !== "rejected" && (
+          <div className="flex gap-2">
             <button
-              onClick={advance}
+              onClick={() => markPaid("cash")}
               disabled={loading}
-              className="flex-1 py-2 rounded-xl text-sm font-semibold transition-opacity disabled:opacity-60"
-              style={{ background: "var(--stitch-primary)", color: "var(--stitch-on-primary)" }}
-            >
-              {loading ? "…" : cfg.nextLabel}
-            </button>
-          )}
-          {order.status === "pending" && (
-            <button
-              onClick={reject}
-              disabled={loading}
-              className="py-2 px-4 rounded-xl text-sm font-semibold transition-opacity disabled:opacity-60"
+              className="flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold border cursor-pointer hover:bg-surface-container transition-colors"
               style={{
-                background: "var(--stitch-error-container)",
-                color: "var(--stitch-error)",
+                borderColor: "var(--stitch-outline-variant)",
+                color: "var(--stitch-on-surface)",
+                background: "var(--stitch-surface-container-lowest)",
               }}
+              title="Record cash received and close order"
             >
-              Reject
+              💵 Cash Paid
             </button>
-          )}
-        </div>
-      )}
+            <button
+              onClick={() => markPaid("upi")}
+              disabled={loading}
+              className="flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold border cursor-pointer hover:bg-surface-container transition-colors"
+              style={{
+                borderColor: "var(--stitch-outline-variant)",
+                color: "var(--stitch-on-surface)",
+                background: "var(--stitch-surface-container-lowest)",
+              }}
+              title="Record Counter UPI received and close order"
+            >
+              📱 UPI Paid
+            </button>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

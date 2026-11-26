@@ -343,34 +343,110 @@ export function CustomerExperience({
     }
   };
 
-  const handleSettleBill = async (
-    method: "card_terminal" | "apple_pay" | "google_pay" | "upi" | "split"
-  ) => {
+  function loadRazorpayScript(): Promise<boolean> {
+    return new Promise((resolve) => {
+      if (typeof window === "undefined") return resolve(false);
+      if ((window as unknown as { Razorpay?: unknown }).Razorpay) return resolve(true);
+      const script = document.createElement("script");
+      script.src = "https://checkout.razorpay.com/v1/checkout.js";
+      script.onload = () => resolve(true);
+      script.onerror = () => resolve(false);
+      document.body.appendChild(script);
+    });
+  }
+
+  const handleSettleBill = async () => {
     setPayingBill(true);
     try {
-      const res = await fetch("/api/public/payments", {
+      const orderRes = await fetch("/api/public/payments/create-order", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           restaurantSlug: restaurant.slug,
           tableToken: table.qrToken,
-          method,
           tipPercent: billTipPercent,
           splitCount,
         }),
       });
-      const data = await res.json();
-      if (!res.ok) {
-        showToast(data.error || "Unable to settle bill");
+      const orderData = await orderRes.json();
+      if (!orderRes.ok) {
+        showToast(orderData.error || "Unable to initiate payment");
+        setPayingBill(false);
         return;
       }
-      setLastReceipt({
-        transactionRef: data.payment.transactionRef,
-        totalAmount: data.payment.totalAmount,
-        method,
+
+      const scriptLoaded = await loadRazorpayScript();
+
+      if (!orderData.demoMode && scriptLoaded && (window as unknown as { Razorpay?: unknown }).Razorpay) {
+        type RazorpayResponse = {
+          razorpay_order_id: string;
+          razorpay_payment_id: string;
+          razorpay_signature: string;
+        };
+        const RazorpayConstructor = (window as unknown as { Razorpay: new (opts: unknown) => { open: () => void } }).Razorpay;
+        const rzp = new RazorpayConstructor({
+          key: orderData.keyId,
+          amount: orderData.amount,
+          currency: orderData.currency || "INR",
+          name: orderData.restaurantName || restaurant.name,
+          description: `Table ${orderData.tableNumber || table.tableNumber} Dining Bill`,
+          order_id: orderData.razorpayOrderId,
+          theme: { color: "#9d4300" },
+          handler: async function (resp: RazorpayResponse) {
+            const verifyRes = await fetch("/api/public/payments/verify", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                restaurantSlug: restaurant.slug,
+                tableToken: table.qrToken,
+                tipPercent: billTipPercent,
+                splitCount,
+                razorpay_order_id: resp.razorpay_order_id,
+                razorpay_payment_id: resp.razorpay_payment_id,
+                razorpay_signature: resp.razorpay_signature,
+                demoMode: false,
+              }),
+            });
+            const verifyData = await verifyRes.json();
+            if (verifyRes.ok) {
+              setLastReceipt(verifyData.receipt);
+              await refreshOrders();
+              showToast(`Payment successful! Bill settled (${verifyData.receipt.transactionRef})`);
+            } else {
+              showToast(verifyData.error || "Payment verification failed");
+            }
+            setPayingBill(false);
+          },
+          modal: {
+            ondismiss: function () {
+              setPayingBill(false);
+            },
+          },
+        });
+        rzp.open();
+        return;
+      }
+
+      // Demo/Fallback mode when keys are not configured or in dev environment
+      const verifyRes = await fetch("/api/public/payments/verify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          restaurantSlug: restaurant.slug,
+          tableToken: table.qrToken,
+          tipPercent: billTipPercent,
+          splitCount,
+          demoMode: true,
+        }),
       });
-      await refreshOrders();
-      showToast(`Payment settled (${data.payment.transactionRef})`);
+      const verifyData = await verifyRes.json();
+      if (verifyRes.ok) {
+        setLastReceipt(verifyData.receipt);
+        await refreshOrders();
+        showToast(`Payment settled (${verifyData.receipt.transactionRef})`);
+      } else {
+        showToast(verifyData.error || "Unable to complete settlement");
+      }
     } catch {
       showToast("Payment processing error");
     } finally {
@@ -1448,17 +1524,17 @@ export function CustomerExperience({
                     <button
                       type="button"
                       disabled={payingBill}
-                      onClick={() =>
-                        handleSettleBill(splitCount > 1 ? "split" : "apple_pay")
-                      }
-                      className="w-full py-3 rounded-full bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg font-semibold flex items-center justify-center gap-2 shadow-md"
+                      onClick={() => handleSettleBill()}
+                      className="w-full py-3 rounded-full bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg font-semibold flex items-center justify-center gap-2 shadow-md cursor-pointer"
                     >
                       <CreditCard className="w-4 h-4" />
                       {payingBill
-                        ? "Processing..."
-                        : `Pay Now (${restaurant.currencySymbol}${unpaidTotal.toFixed(
-                            2
-                          )})`}
+                        ? "Opening Secure Checkout..."
+                        : `Pay Online with Razorpay / UPI / Card (${restaurant.currencySymbol}${
+                            splitCount > 1
+                              ? (unpaidTotal / splitCount).toFixed(2) + " each"
+                              : unpaidTotal.toFixed(2)
+                          })`}
                     </button>
                   </div>
                 </>
