@@ -1,7 +1,5 @@
 import mongoose from "mongoose";
-
-const MONGODB_URI =
-  process.env.MONGODB_URI ?? "mongodb://127.0.0.1:27017/veloute_dineplus";
+import { getEnv } from "@/lib/env";
 
 interface MongooseCache {
   conn: typeof mongoose | null;
@@ -24,8 +22,12 @@ export async function connectDB(): Promise<typeof mongoose> {
   }
 
   if (!cached.promise) {
+    const uri = getEnv().MONGODB_URI;
+    if (!uri) {
+      throw new Error("MONGODB_URI is required to connect to MongoDB (DB_PROVIDER=mongo)");
+    }
     cached.promise = mongoose
-      .connect(MONGODB_URI, {
+      .connect(uri, {
         bufferCommands: false,
       })
       .then((m) => m);

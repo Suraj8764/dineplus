@@ -1,10 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
-import { connectDB } from "@/lib/db";
 import { requireStaffSession } from "@/lib/auth";
 import { handleApiError, slugify } from "@/lib/api-utils";
 import { emitMenuUpdated } from "@/lib/realtime";
 import { categorySchema } from "@/lib/validation";
-import { MenuCategory } from "@/models";
+import { getTenantDb } from "@/lib/tenant-db";
 
 export async function GET() {
   try {
@@ -14,13 +13,12 @@ export async function GET() {
       "kitchen",
       "waiter",
     ]);
-    await connectDB();
+    const db = await getTenantDb(session);
 
-    const categories = await MenuCategory.find({
-      restaurantId: session.restaurantId,
-    })
-      .sort({ sortOrder: 1 })
-      .lean();
+    const categories = await db.menuCategories.find(
+      {},
+      { sort: { sortOrder: 1 } }
+    );
 
     return NextResponse.json({ categories });
   } catch (err) {
@@ -31,28 +29,21 @@ export async function GET() {
 export async function POST(req: NextRequest) {
   try {
     const session = await requireStaffSession(["owner", "manager"]);
-    await connectDB();
+    const db = await getTenantDb(session);
 
     const body = await req.json();
     const parsed = categorySchema.parse(body);
 
     let slug = slugify(parsed.name) || "category";
-    const exists = await MenuCategory.findOne({
-      restaurantId: session.restaurantId,
-      slug,
-    });
+    const exists = await db.menuCategories.exists({ slug });
     if (exists) {
       slug = `${slug}-${Date.now().toString().slice(-4)}`;
     }
 
     const sortOrder =
-      parsed.sortOrder ??
-      (await MenuCategory.countDocuments({
-        restaurantId: session.restaurantId,
-      })) + 1;
+      parsed.sortOrder ?? (await db.menuCategories.count({})) + 1;
 
-    const category = await MenuCategory.create({
-      restaurantId: session.restaurantId,
+    const category = await db.menuCategories.create({
       name: parsed.name,
       slug,
       subtitle: parsed.subtitle ?? "",
@@ -62,7 +53,7 @@ export async function POST(req: NextRequest) {
 
     emitMenuUpdated(session.restaurantId);
 
-    return NextResponse.json({ category: category.toObject() }, { status: 201 });
+    return NextResponse.json({ category }, { status: 201 });
   } catch (err) {
     return handleApiError(err);
   }

@@ -1,26 +1,22 @@
 import { NextResponse } from "next/server";
-import { connectDB } from "@/lib/db";
 import { requireStaffSession } from "@/lib/auth";
 import { handleApiError, roundCurrency } from "@/lib/api-utils";
-import { MenuCategory, MenuItem, Order, Payment, Table } from "@/models";
+import { getTenantDb } from "@/lib/tenant-db";
 
 export async function GET() {
   try {
     const session = await requireStaffSession(["owner", "manager"]);
-    await connectDB();
+    const db = await getTenantDb(session);
 
-    const restaurantId = session.restaurantId;
     const [orders, payments, items, categories, tables] = await Promise.all([
-      Order.find({
-        restaurantId,
-        status: { $nin: ["rejected", "cancelled"] },
-      })
-        .sort({ createdAt: -1 })
-        .lean(),
-      Payment.find({ restaurantId, status: "completed" }).lean(),
-      MenuItem.find({ restaurantId }).lean(),
-      MenuCategory.find({ restaurantId }).lean(),
-      Table.find({ restaurantId }).lean(),
+      db.orders.find(
+        { status: { $nin: ["rejected", "cancelled"] } },
+        { sort: { createdAt: -1 } }
+      ),
+      db.payments.find({ status: "completed" }),
+      db.menuItems.find({}),
+      db.menuCategories.find({}),
+      db.tables.find({}),
     ]);
 
     const totalRevenue = roundCurrency(

@@ -1,41 +1,17 @@
 import { NextRequest, NextResponse } from "next/server";
-import { connectDB } from "@/lib/db";
-import { getStaffSession } from "@/lib/auth";
-import { Restaurant } from "@/models";
-import { handleApiError } from "@/lib/api-utils";
+import { assertSameOrigin, handleApiError, parseBody } from "@/lib/api-utils";
+import { requirePermission } from "@/lib/auth";
+import { objectIdSchema, updateRestaurantSchema } from "@/lib/schemas";
+import { updateRestaurant } from "@/server/services/provisioning";
 
-export async function PATCH(
-  req: NextRequest,
-  { params }: { params: Promise<{ id: string }> }
-) {
+export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   try {
-    const session = await getStaffSession();
-    if (!session || session.role !== "super_admin") {
-      return NextResponse.json({ error: "Unauthorized Super Admin access" }, { status: 403 });
-    }
-
-    const { id } = await params;
-    await connectDB();
-    const body = await req.json();
-
-    const allowedUpdates = ["status", "subscriptionPlan", "mrr", "tableCount", "isOpen", "name", "cuisineType"];
-    const updateObj: Record<string, unknown> = {};
-
-    for (const key of allowedUpdates) {
-      if (body[key] !== undefined) {
-        updateObj[key] = body[key];
-      }
-    }
-
-    const updated = await Restaurant.findByIdAndUpdate(id, updateObj, { new: true });
-    if (!updated) {
-      return NextResponse.json({ error: "Restaurant tenant not found" }, { status: 404 });
-    }
-
-    return NextResponse.json({
-      success: true,
-      restaurant: updated,
-    });
+    assertSameOrigin(req);
+    const session = await requirePermission("platform:manage");
+    const id = objectIdSchema.parse((await params).id);
+    const patch = await parseBody(req, updateRestaurantSchema);
+    await updateRestaurant({ userId: session.userId, role: session.role }, id, patch, req);
+    return NextResponse.json({ success: true });
   } catch (err) {
     return handleApiError(err);
   }

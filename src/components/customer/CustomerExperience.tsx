@@ -136,24 +136,26 @@ export function CustomerExperience({
     }
   }, [restaurant.slug, table.qrToken]);
 
-  useEffect(() => {
-    async function refreshOrders() {
-      try {
-        const res = await fetch(
-          `/api/public/orders?restaurantSlug=${encodeURIComponent(
-            restaurant.slug
-          )}&tableToken=${encodeURIComponent(table.qrToken)}`
-        );
-        if (!res.ok) return;
-        const data = await res.json();
-        if (data.orders) setOrders(data.orders);
-        if (data.serviceRequests) setServiceRequests(data.serviceRequests);
-      } catch {
-        // ignore
-      }
+  const refreshOrders = useCallback(async () => {
+    try {
+      const res = await fetch(
+        `/api/public/orders?restaurantSlug=${encodeURIComponent(
+          restaurant.slug
+        )}&tableToken=${encodeURIComponent(table.qrToken)}`
+      );
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data.orders) setOrders(data.orders);
+      if (data.serviceRequests) setServiceRequests(data.serviceRequests);
+    } catch {
+      // ignore
     }
-    refreshOrders();
   }, [restaurant.slug, table.qrToken]);
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- initial data load; component is replaced in P4
+    refreshOrders();
+  }, [refreshOrders]);
 
   // Real-time Socket.IO room subscription for this restaurant & table
   useEffect(() => {

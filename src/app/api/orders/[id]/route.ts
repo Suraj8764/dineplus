@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
-import { connectDB } from "@/lib/db";
 import { requireStaffSession } from "@/lib/auth";
 import { handleApiError } from "@/lib/api-utils";
 import { emitOrderUpdated, emitTableUpdated } from "@/lib/realtime";
 import { updateOrderSchema } from "@/lib/validation";
-import { Order, Table } from "@/models";
+import { getTenantDb } from "@/lib/tenant-db";
+import type { Order, Update } from "@/data";
 
 export async function GET(
   _req: NextRequest,
@@ -17,13 +17,10 @@ export async function GET(
       "kitchen",
       "waiter",
     ]);
-    await connectDB();
+    const db = await getTenantDb(session);
     const { id } = await context.params;
 
-    const order = await Order.findOne({
-      _id: id,
-      restaurantId: session.restaurantId,
-    }).lean();
+    const order = await db.orders.findById(id);
 
     if (!order) {
       return NextResponse.json({ error: "Order not found" }, { status: 404 });
@@ -46,16 +43,13 @@ export async function PATCH(
       "kitchen",
       "waiter",
     ]);
-    await connectDB();
+    const db = await getTenantDb(session);
     const { id } = await context.params;
     const body = await req.json();
     const parsed = updateOrderSchema.parse(body);
 
-    const order = await Order.findOne({
-      _id: id,
-      restaurantId: session.restaurantId,
-    });
-    if (!order) {
+    const existing = await db.orders.findById(id);
+    if (!existing) {
       return NextResponse.json({ error: "Order not found" }, { status: 404 });
     }
 
@@ -83,16 +77,17 @@ export async function PATCH(
       }
     }
 
+    const next: Order = { ...existing, items: existing.items.map((it) => ({ ...it })) };
+
     if (
       typeof parsed.itemIndex === "number" &&
       parsed.itemStatus &&
-      order.items[parsed.itemIndex]
+      next.items[parsed.itemIndex]
     ) {
-      order.items[parsed.itemIndex].itemStatus = parsed.itemStatus;
-      order.markModified("items");
-      if (order.status === "accepted" && parsed.itemStatus === "prepping") {
-        order.status = "preparing";
-        order.preparingAt = order.preparingAt ?? new Date();
+      next.items[parsed.itemIndex].itemStatus = parsed.itemStatus;
+      if (next.status === "accepted" && parsed.itemStatus === "prepping") {
+        next.status = "preparing";
+        next.preparingAt = next.preparingAt ?? new Date();
       }
     }
 
@@ -100,92 +95,102 @@ export async function PATCH(
     let notifyWaiterReady = false;
 
     if (parsed.status) {
-      order.status = parsed.status;
+      next.status = parsed.status;
       const now = new Date();
       if (parsed.status === "accepted") {
-        order.acceptedAt = order.acceptedAt ?? now;
-        order.assignedChef =
-          parsed.assignedChef ?? order.assignedChef ?? "Chef Marco V. (Station 2)";
+        next.acceptedAt = next.acceptedAt ?? now;
+        next.assignedChef =
+          parsed.assignedChef ?? next.assignedChef ?? session.name;
         notifyKitchen = true;
       } else if (parsed.status === "preparing") {
-        order.acceptedAt = order.acceptedAt ?? now;
-        order.preparingAt = order.preparingAt ?? now;
-        order.assignedChef =
-          parsed.assignedChef ?? order.assignedChef ?? session.name;
-        order.items.forEach((item) => {
+        next.acceptedAt = next.acceptedAt ?? now;
+        next.preparingAt = next.preparingAt ?? now;
+        next.assignedChef =
+          parsed.assignedChef ?? next.assignedChef ?? session.name;
+        next.items.forEach((item) => {
           if (item.itemStatus === "queued") item.itemStatus = "prepping";
         });
-        order.markModified("items");
       } else if (parsed.status === "ready") {
-        order.readyAt = now;
-        order.assignedRunner =
-          parsed.assignedRunner ?? order.assignedRunner ?? "Runner: Leo M.";
-        order.items.forEach((item) => {
+        next.readyAt = now;
+        next.assignedRunner =
+          parsed.assignedRunner ?? next.assignedRunner ?? session.name;
+        next.items.forEach((item) => {
           item.itemStatus = "done";
         });
-        order.markModified("items");
         notifyWaiterReady = true;
       } else if (parsed.status === "served") {
-        order.servedAt = now;
-        order.assignedRunner =
-          parsed.assignedRunner ?? order.assignedRunner ?? session.name;
+        next.servedAt = now;
+        next.assignedRunner =
+          parsed.assignedRunner ?? next.assignedRunner ?? session.name;
       } else if (parsed.status === "completed") {
-        order.completedAt = now;
+        next.completedAt = now;
       } else if (parsed.status === "rejected") {
-        order.rejectionReason =
+        next.rejectionReason =
           parsed.rejectionReason || "Item unavailable / modified by host";
       }
     }
 
-    if (parsed.assignedChef) order.assignedChef = parsed.assignedChef;
-    if (parsed.assignedRunner) order.assignedRunner = parsed.assignedRunner;
+    if (parsed.assignedChef) next.assignedChef = parsed.assignedChef;
+    if (parsed.assignedRunner) next.assignedRunner = parsed.assignedRunner;
 
-    await order.save();
+    const patch: NonNullable<Update<Order>["$set"]> = {
+      status: next.status,
+      items: next.items,
+    };
+    if (next.acceptedAt) patch.acceptedAt = next.acceptedAt;
+    if (next.preparingAt) patch.preparingAt = next.preparingAt;
+    if (next.readyAt) patch.readyAt = next.readyAt;
+    if (next.servedAt) patch.servedAt = next.servedAt;
+    if (next.completedAt) patch.completedAt = next.completedAt;
+    if (next.assignedChef) patch.assignedChef = next.assignedChef;
+    if (next.assignedRunner) patch.assignedRunner = next.assignedRunner;
+    if (next.rejectionReason) patch.rejectionReason = next.rejectionReason;
+
+    const order = await db.orders.updateOne({ _id: existing._id }, { $set: patch });
+    if (!order) {
+      return NextResponse.json({ error: "Order not found" }, { status: 404 });
+    }
 
     // Update table floor status cleanly based on active orders at that table
-    const table = await Table.findOne({
-      _id: order.tableId,
-      restaurantId: session.restaurantId,
-    });
+    const table = await db.tables.findById(order.tableId);
     if (table) {
-      const openOrders = await Order.find({
-        restaurantId: session.restaurantId,
+      const openOrders = await db.orders.find({
         tableId: table._id,
         status: { $in: ["pending", "accepted", "preparing", "ready"] },
-      }).lean();
+      });
 
+      let tableStatus = table.status;
       if (openOrders.some((o) => o.status === "ready")) {
-        table.status = "ready";
+        tableStatus = "ready";
       } else if (openOrders.some((o) => o.status === "pending")) {
-        table.status = "order_new";
+        tableStatus = "order_new";
       } else if (
         openOrders.some(
           (o) => o.status === "accepted" || o.status === "preparing"
         )
       ) {
-        table.status = "preparing";
+        tableStatus = "preparing";
       } else if (order.status === "served") {
-        table.status = "occupied";
+        tableStatus = "occupied";
       } else if (order.status === "completed") {
-        table.status =
-          order.paymentStatus === "paid" ? "dirty" : "occupied";
+        tableStatus = order.paymentStatus === "paid" ? "dirty" : "occupied";
       } else if (order.status === "rejected" && openOrders.length === 0) {
-        table.status = "occupied";
+        tableStatus = "occupied";
       }
 
-      await table.save();
-      emitTableUpdated(session.restaurantId, table.toObject());
+      const updatedTable = await db.tables.updateOne(
+        { _id: table._id },
+        { $set: { status: tableStatus } }
+      );
+      emitTableUpdated(session.restaurantId, updatedTable ?? table);
     }
 
-    const plainOrder = order.toObject();
-    emitOrderUpdated(
-      session.restaurantId,
-      order.tableId.toString(),
-      plainOrder,
-      { notifyKitchen, notifyWaiterReady }
-    );
+    emitOrderUpdated(session.restaurantId, order.tableId, order, {
+      notifyKitchen,
+      notifyWaiterReady,
+    });
 
-    return NextResponse.json({ order: plainOrder });
+    return NextResponse.json({ order });
   } catch (err) {
     return handleApiError(err);
   }

@@ -165,7 +165,7 @@ export default function StaffSettings({ staff, restaurant, currentUserRole }: St
       </section>
 
       {/* Add staff */}
-      {(currentUserRole === "owner" || currentUserRole === "manager") && (
+      {(currentUserRole === "owner" || currentUserRole === "restaurant_admin" || currentUserRole === "manager") && (
         <section
           className="rounded-2xl border p-6"
           style={{ background: "var(--stitch-surface-container-low)", borderColor: "var(--stitch-outline-variant)" }}

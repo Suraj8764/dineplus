@@ -1,10 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
-import { connectDB } from "@/lib/db";
 import { requireStaffSession } from "@/lib/auth";
 import { handleApiError } from "@/lib/api-utils";
 import { emitMenuUpdated } from "@/lib/realtime";
 import { categorySchema } from "@/lib/validation";
-import { MenuCategory, MenuItem } from "@/models";
+import { getTenantDb } from "@/lib/tenant-db";
 
 export async function PATCH(
   req: NextRequest,
@@ -12,16 +11,15 @@ export async function PATCH(
 ) {
   try {
     const session = await requireStaffSession(["owner", "manager"]);
-    await connectDB();
+    const db = await getTenantDb(session);
     const { id } = await context.params;
     const body = await req.json();
     const parsed = categorySchema.partial().parse(body);
 
-    const category = await MenuCategory.findOneAndUpdate(
-      { _id: id, restaurantId: session.restaurantId },
-      { $set: parsed },
-      { new: true }
-    ).lean();
+    const category = await db.menuCategories.updateOne(
+      { _id: id },
+      { $set: parsed }
+    );
 
     if (!category) {
       return NextResponse.json({ error: "Category not found" }, { status: 404 });
@@ -41,13 +39,15 @@ export async function DELETE(
 ) {
   try {
     const session = await requireStaffSession(["owner", "manager"]);
-    await connectDB();
+    const db = await getTenantDb(session);
     const { id } = await context.params;
 
-    const itemCount = await MenuItem.countDocuments({
-      restaurantId: session.restaurantId,
-      categoryId: id,
-    });
+    const category = await db.menuCategories.findById(id);
+    if (!category) {
+      return NextResponse.json({ error: "Category not found" }, { status: 404 });
+    }
+
+    const itemCount = await db.menuItems.count({ categoryId: id });
     if (itemCount > 0) {
       return NextResponse.json(
         { error: "Remove or reassign dishes in this category before deleting" },
@@ -55,10 +55,7 @@ export async function DELETE(
       );
     }
 
-    const deleted = await MenuCategory.findOneAndDelete({
-      _id: id,
-      restaurantId: session.restaurantId,
-    });
+    const deleted = await db.menuCategories.deleteOne({ _id: id });
     if (!deleted) {
       return NextResponse.json({ error: "Category not found" }, { status: 404 });
     }

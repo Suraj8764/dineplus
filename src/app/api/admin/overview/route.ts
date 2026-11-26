@@ -1,18 +1,8 @@
 import { NextResponse } from "next/server";
-import { connectDB } from "@/lib/db";
 import { requireStaffSession } from "@/lib/auth";
 import { handleApiError, roundCurrency } from "@/lib/api-utils";
-import {
-  MenuCategory,
-  MenuItem,
-  Order,
-  Payment,
-  Restaurant,
-  RestaurantSettings,
-  ServiceRequest,
-  Table,
-  User,
-} from "@/models";
+import { getTenantDb } from "@/lib/tenant-db";
+import { getStore } from "@/data";
 
 export async function GET() {
   try {
@@ -22,9 +12,8 @@ export async function GET() {
       "kitchen",
       "waiter",
     ]);
-    await connectDB();
-
-    const restaurantId = session.restaurantId;
+    const db = await getTenantDb(session);
+    const store = await getStore();
 
     const [
       restaurant,
@@ -37,26 +26,21 @@ export async function GET() {
       payments,
       staff,
     ] = await Promise.all([
-      Restaurant.findById(restaurantId).lean(),
-      RestaurantSettings.findOne({ restaurantId }).lean(),
-      Table.find({ restaurantId }).sort({ tableNumber: 1 }).lean(),
-      MenuCategory.find({ restaurantId }).sort({ sortOrder: 1 }).lean(),
-      MenuItem.find({ restaurantId }).sort({ sortOrder: 1 }).lean(),
-      Order.find({ restaurantId }).sort({ createdAt: -1 }).limit(80).lean(),
-      ServiceRequest.find({
-        restaurantId,
-        status: { $ne: "resolved" },
-      })
-        .sort({ createdAt: -1 })
-        .lean(),
-      Payment.find({ restaurantId, status: "completed" })
-        .sort({ paidAt: -1 })
-        .limit(100)
-        .lean(),
-      User.find({ restaurantId })
-        .select("-passwordHash")
-        .sort({ createdAt: 1 })
-        .lean(),
+      store.restaurants.findById(db.restaurantId),
+      db.restaurantSettings.findOne({}),
+      db.tables.find({}, { sort: { tableNumber: 1 } }),
+      db.menuCategories.find({}, { sort: { sortOrder: 1 } }),
+      db.menuItems.find({}, { sort: { sortOrder: 1 } }),
+      db.orders.find({}, { sort: { createdAt: -1 }, limit: 80 }),
+      db.serviceRequests.find(
+        { status: { $ne: "resolved" } },
+        { sort: { createdAt: -1 } }
+      ),
+      db.payments.find(
+        { status: "completed" },
+        { sort: { paidAt: -1 }, limit: 100 }
+      ),
+      db.users.find({}, { omit: ["passwordHash"], sort: { createdAt: 1 } }),
     ]);
 
     const newCount = orders.filter((o) => o.status === "pending").length;
@@ -90,7 +74,7 @@ export async function GET() {
         ? roundCurrency(
             prepDurations.reduce((a, b) => a + b, 0) / prepDurations.length
           )
-        : 14.2;
+        : 0;
 
     return NextResponse.json({
       session,

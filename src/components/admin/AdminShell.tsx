@@ -27,6 +27,7 @@ interface StaffSession {
   restaurantName: string;
   title: string;
   avatarUrl: string;
+  impersonatedBy?: string;
 }
 
 interface AdminShellProps {
@@ -108,39 +109,51 @@ function SidebarContent({ session, pathname, setSidebarOpen, handleLogout, loggi
 
       {/* Nav */}
       <nav className="flex-1 overflow-y-auto py-4 px-3 space-y-6">
-        {NAV_ITEMS.map((group) => (
-          <div key={group.section}>
-            <p
-              className="text-[10px] font-bold tracking-widest uppercase px-3 mb-2"
-              style={{ color: "var(--stitch-on-surface-variant)" }}
-            >
-              {group.section}
-            </p>
-            <ul className="space-y-0.5">
-              {group.items.map((item) => {
-                const active = isActive(item.href, item.exact);
-                return (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      onClick={() => setSidebarOpen(false)}
-                      className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors"
-                      style={{
-                        background: active ? "var(--stitch-primary-container)" : "transparent",
-                        color: active
-                          ? "var(--stitch-on-primary-container)"
-                          : "var(--stitch-on-surface-variant)",
-                      }}
-                    >
-                      <item.icon className="w-4 h-4 shrink-0" />
-                      {item.label}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        ))}
+        {NAV_ITEMS.map((group) => {
+          const visibleItems = group.items.filter((item) => {
+            if (session.role === "kitchen") {
+              return item.href === "/admin" || item.href === "/admin/kitchen";
+            }
+            if (session.role === "waiter") {
+              return item.href === "/admin" || item.href === "/admin/tables";
+            }
+            return true;
+          });
+          if (visibleItems.length === 0) return null;
+          return (
+            <div key={group.section}>
+              <p
+                className="text-[10px] font-bold tracking-widest uppercase px-3 mb-2"
+                style={{ color: "var(--stitch-on-surface-variant)" }}
+              >
+                {group.section}
+              </p>
+              <ul className="space-y-0.5">
+                {visibleItems.map((item) => {
+                  const active = isActive(item.href, item.exact);
+                  return (
+                    <li key={item.href}>
+                      <Link
+                        href={item.href}
+                        onClick={() => setSidebarOpen(false)}
+                        className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors"
+                        style={{
+                          background: active ? "var(--stitch-primary-container)" : "transparent",
+                          color: active
+                            ? "var(--stitch-on-primary-container)"
+                            : "var(--stitch-on-surface-variant)",
+                        }}
+                      >
+                        <item.icon className="w-4 h-4 shrink-0" />
+                        {item.label}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          );
+        })}
       </nav>
 
       {/* Profile */}
@@ -189,6 +202,12 @@ export default function AdminShell({ session, children }: AdminShellProps) {
     router.push("/admin/login");
   }
 
+  async function handleExitImpersonation() {
+    await fetch("/api/super-admin/impersonate", { method: "DELETE" });
+    router.push("/super-admin/restaurants");
+    router.refresh();
+  }
+
   return (
     <div className="flex h-screen overflow-hidden" style={{ background: "var(--stitch-surface)" }}>
       {/* Desktop sidebar */}
@@ -220,6 +239,28 @@ export default function AdminShell({ session, children }: AdminShellProps) {
 
       {/* Main content */}
       <div className="flex flex-col flex-1 min-w-0 overflow-hidden">
+        {session.impersonatedBy && (
+          <div
+            className="px-4 py-2 flex items-center justify-between text-xs font-semibold shrink-0 z-30"
+            style={{
+              background: "var(--stitch-primary)",
+              color: "var(--stitch-on-primary)",
+            }}
+          >
+            <span>Support Access Active — Viewing workspace for {session.restaurantName}</span>
+            <button
+              onClick={handleExitImpersonation}
+              className="px-3 py-1 rounded-full text-xs font-bold hover:brightness-110 transition-all cursor-pointer"
+              style={{
+                background: "var(--stitch-surface-container-lowest)",
+                color: "var(--stitch-primary)",
+              }}
+            >
+              Exit to Super Admin
+            </button>
+          </div>
+        )}
+
         {/* Mobile top bar */}
         <header
           className="lg:hidden flex items-center gap-3 px-4 py-3 border-b shrink-0"

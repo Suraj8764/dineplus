@@ -1,8 +1,6 @@
 import { redirect } from "next/navigation";
 import Link from "next/link";
-import { connectDB } from "@/lib/db";
-import { ensureDatabaseSeeded } from "@/lib/seed";
-import { Restaurant, Table } from "@/models";
+import { getStore } from "@/data";
 
 export const dynamic = "force-dynamic";
 
@@ -12,13 +10,12 @@ export default async function QrTokenEntryPage({
   params: Promise<{ qrToken: string }>;
 }) {
   const { qrToken } = await params;
-  await connectDB();
-  await ensureDatabaseSeeded();
+  const store = await getStore();
 
-  const table = await Table.findOne({
+  const table = await store.tables.findOne({
     qrToken,
     isActive: true,
-  }).lean();
+  });
 
   if (!table) {
     return (
@@ -42,9 +39,25 @@ export default async function QrTokenEntryPage({
     );
   }
 
-  const restaurant = await Restaurant.findById(table.restaurantId).lean();
+  const restaurant = await store.restaurants.findById(table.restaurantId);
   if (!restaurant) {
     redirect("/");
+  }
+
+  if (restaurant.status === "suspended" || restaurant.status === "inactive") {
+    return (
+      <div className="min-h-screen bg-surface flex items-center justify-center p-6 text-center">
+        <div className="max-w-md bg-surface-container-lowest p-8 rounded-2xl border border-outline-variant/50 shadow-sm">
+          <h1 className="font-headline-md text-headline-md text-on-surface">
+            Temporarily Unavailable
+          </h1>
+          <p className="text-body-sm text-on-surface-variant mt-2">
+            This restaurant is not accepting digital orders right now. Please
+            ask your host for assistance.
+          </p>
+        </div>
+      </div>
+    );
   }
 
   redirect(

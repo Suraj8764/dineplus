@@ -1,53 +1,47 @@
 import { NextRequest, NextResponse } from "next/server";
-import { connectDB } from "@/lib/db";
-import { ensureDatabaseSeeded } from "@/lib/seed";
+import { getStore } from "@/data";
+import type { Restaurant, Table } from "@/data/schema";
+import { getTenantDbFromVerifiedSession } from "@/lib/tenant-db";
+import { enforceRateLimit } from "@/lib/rate-limit";
 import { handleApiError } from "@/lib/api-utils";
-import {
-  MenuCategory,
-  MenuItem,
-  Restaurant,
-  RestaurantSettings,
-  Table,
-} from "@/models";
+
+const UNAVAILABLE_STATUSES: readonly string[] = ["suspended", "inactive"];
 
 export async function GET(req: NextRequest) {
   try {
-    await connectDB();
-    await ensureDatabaseSeeded();
+    await enforceRateLimit(req, "publicRead");
 
     const { searchParams } = new URL(req.url);
     const restaurantSlug = searchParams.get("restaurantSlug");
     const tableNumber = searchParams.get("tableNumber");
     const token = searchParams.get("token");
 
-    let restaurant = null;
-    let table = null;
+    const store = await getStore();
+    let restaurant: Restaurant | null = null;
+    let table: Table | null = null;
 
     if (token && !restaurantSlug) {
-      table = await Table.findOne({ qrToken: token, isActive: true }).lean();
+      table = await store.tables.findOne({ qrToken: token, isActive: true });
       if (!table) {
         return NextResponse.json(
           { error: "Invalid or expired QR table token" },
           { status: 404 }
         );
       }
-      restaurant = await Restaurant.findById(table.restaurantId).lean();
+      restaurant = await store.restaurants.findById(table.restaurantId);
     } else if (restaurantSlug) {
-      restaurant = await Restaurant.findOne({
+      restaurant = await store.restaurants.findOne({
         slug: restaurantSlug.toLowerCase(),
-      }).lean();
+      });
       if (!restaurant) {
         return NextResponse.json(
           { error: "Restaurant not found" },
           { status: 404 }
         );
       }
+      const scoped = await getTenantDbFromVerifiedSession(restaurant._id);
       if (token) {
-        table = await Table.findOne({
-          restaurantId: restaurant._id,
-          qrToken: token,
-          isActive: true,
-        }).lean();
+        table = await scoped.tables.findOne({ qrToken: token, isActive: true });
         if (!table) {
           return NextResponse.json(
             { error: "QR token does not match any active table in this restaurant" },
@@ -56,11 +50,10 @@ export async function GET(req: NextRequest) {
         }
       } else if (tableNumber) {
         const padded = tableNumber.padStart(2, "0");
-        table = await Table.findOne({
-          restaurantId: restaurant._id,
-          $or: [{ tableNumber }, { tableNumber: padded }],
+        table = await scoped.tables.findOne({
+          tableNumber: { $in: [tableNumber, padded] },
           isActive: true,
-        }).lean();
+        });
       }
     }
 
@@ -71,14 +64,21 @@ export async function GET(req: NextRequest) {
       );
     }
 
+    if (UNAVAILABLE_STATUSES.includes(restaurant.status)) {
+      return NextResponse.json(
+        { error: "This restaurant is temporarily unavailable" },
+        { status: 503 }
+      );
+    }
+
+    const db = await getTenantDbFromVerifiedSession(restaurant._id);
     const [settings, categories, items] = await Promise.all([
-      RestaurantSettings.findOne({ restaurantId: restaurant._id }).lean(),
-      MenuCategory.find({ restaurantId: restaurant._id, isActive: true })
-        .sort({ sortOrder: 1, createdAt: 1 })
-        .lean(),
-      MenuItem.find({ restaurantId: restaurant._id })
-        .sort({ sortOrder: 1, createdAt: 1 })
-        .lean(),
+      db.restaurantSettings.findOne({}),
+      db.menuCategories.find(
+        { isActive: true },
+        { sort: { sortOrder: 1, createdAt: 1 } }
+      ),
+      db.menuItems.find({}, { sort: { sortOrder: 1, createdAt: 1 } }),
     ]);
 
     return NextResponse.json({

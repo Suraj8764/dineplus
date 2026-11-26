@@ -30,6 +30,13 @@ export interface IRestaurantSettings extends Document {
   enableGratuity: boolean;
   audioChimeEnabled: boolean;
   defaultDarkMode: boolean;
+  currency: string;
+  /** GST and service charge in basis points (500 = 5%). */
+  taxBps: number;
+  serviceChargeBps: number;
+  openingHours: { day: number; open: string; close: string; closed: boolean }[];
+  upiId?: string;
+  paymentMethods: ("cash" | "upi" | "card" | "online")[];
   createdAt: Date;
   updatedAt: Date;
 }
@@ -93,6 +100,25 @@ const RestaurantSettingsSchema = new Schema<IRestaurantSettings>(
     enableGratuity: { type: Boolean, default: true },
     audioChimeEnabled: { type: Boolean, default: true },
     defaultDarkMode: { type: Boolean, default: false },
+    currency: { type: String, default: "INR" },
+    taxBps: { type: Number, default: 500, min: 0, max: 5000, validate: Number.isInteger },
+    serviceChargeBps: { type: Number, default: 0, min: 0, max: 3000, validate: Number.isInteger },
+    openingHours: {
+      type: [
+        new Schema(
+          {
+            day: { type: Number, min: 0, max: 6, required: true },
+            open: { type: String, default: "10:00" },
+            close: { type: String, default: "23:00" },
+            closed: { type: Boolean, default: false },
+          },
+          { _id: false }
+        ),
+      ],
+      default: [],
+    },
+    upiId: { type: String, trim: true },
+    paymentMethods: { type: [String], enum: ["cash", "upi", "card", "online"], default: ["cash", "upi"] },
   },
   { timestamps: true }
 );

@@ -1,88 +1,93 @@
 import { NextRequest, NextResponse } from "next/server";
-import { connectDB } from "@/lib/db";
-import { ensureDatabaseSeeded } from "@/lib/seed";
+import bcrypt from "bcryptjs";
+import { assertSameOrigin, handleApiError, parseBody } from "@/lib/api-utils";
 import { setStaffSessionCookie, verifyPassword } from "@/lib/auth";
-import { handleApiError } from "@/lib/api-utils";
+import { connectDB } from "@/lib/db";
+import { normalizeRole } from "@/lib/permissions";
+import { enforceRateLimit } from "@/lib/rate-limit";
+import { homePathForRole } from "@/lib/routes";
+import { ensureDatabaseSeeded } from "@/lib/seed";
 import { loginSchema } from "@/lib/validation";
-import { Restaurant, User } from "@/models";
+import { Restaurant } from "@/models/Restaurant";
+import { User } from "@/models/User";
+import { writeAudit } from "@/server/services/audit";
+
+// Valid hash so a missing account costs the same time as a wrong password.
+const DUMMY_HASH = bcrypt.hashSync("dineplus-timing-equaliser", 12);
+
+const BAD_CREDENTIALS = { error: "Invalid email or password" };
 
 export async function POST(req: NextRequest) {
   try {
+    assertSameOrigin(req);
+    await enforceRateLimit(req, "loginIp");
+    const { email, password } = await parseBody(req, loginSchema);
+    await enforceRateLimit(req, "login", email.toLowerCase());
+
     await connectDB();
     await ensureDatabaseSeeded();
-    const body = await req.json();
-    const { email, password } = loginSchema.parse(body);
 
-    const user = await User.findOne({
-      email: email.toLowerCase(),
-      isActive: true,
-    });
-    if (!user) {
-      return NextResponse.json(
-        { error: "Invalid credentials" },
-        { status: 401 }
-      );
-    }
-
-    const ok = await verifyPassword(password, user.passwordHash);
-    if (!ok) {
-      return NextResponse.json(
-        { error: "Invalid credentials" },
-        { status: 401 }
-      );
-    }
-
-    if (user.role === "super_admin") {
-      const superSession = {
-        userId: user._id.toString(),
-        restaurantId: "super_admin",
-        restaurantSlug: "super_admin",
-        role: "super_admin" as const,
-        name: user.name,
-        title: user.title || "Chief Platform Architect",
-        email: user.email,
-        avatarUrl: user.avatarUrl || "/images/stitch/manager-avatar.jpg",
-      };
-
-      await setStaffSessionCookie(superSession);
-
-      return NextResponse.json({
-        user: superSession,
-        redirectTo: "/super-admin",
-        isSuperAdmin: true,
+    const user = await User.findOne({ email: email.toLowerCase(), isActive: true });
+    const passwordOk = await verifyPassword(password, user?.passwordHash ?? DUMMY_HASH);
+    if (!user || !passwordOk) {
+      await writeAudit({
+        action: "auth.login_failed",
+        entityType: "user",
+        entityId: user?._id.toString(),
+        restaurantId: user?.restaurantId?.toString(),
+        req,
+        metadata: { reason: user ? "bad_password" : "unknown_user" },
       });
+      return NextResponse.json(BAD_CREDENTIALS, { status: 401 });
     }
 
-    const restaurant = await Restaurant.findById(user.restaurantId);
-    if (!restaurant) {
+    if (!user.isActivated) {
       return NextResponse.json(
-        { error: "Tenant restaurant not found" },
-        { status: 404 }
+        { error: "Your account is not activated yet. Use the invitation link sent to your email." },
+        { status: 403 }
       );
     }
 
-    const session = {
+    const role = normalizeRole(user.role);
+    if (!role) return NextResponse.json(BAD_CREDENTIALS, { status: 401 });
+
+    let restaurantId = "super_admin";
+    let restaurantSlug = "super_admin";
+    let restaurantInfo: { id: string; name: string; slug: string } | undefined;
+
+    if (role !== "super_admin") {
+      const restaurant = user.restaurantId ? await Restaurant.findById(user.restaurantId).lean() : null;
+      if (!restaurant) return NextResponse.json(BAD_CREDENTIALS, { status: 401 });
+      if (restaurant.status === "suspended" || restaurant.status === "inactive") {
+        return NextResponse.json(
+          { error: "This restaurant account is currently unavailable. Please contact DinePlus support." },
+          { status: 403 }
+        );
+      }
+      restaurantId = restaurant._id.toString();
+      restaurantSlug = restaurant.slug;
+      restaurantInfo = { id: restaurantId, name: restaurant.name, slug: restaurantSlug };
+    }
+
+    user.lastLoginAt = new Date();
+    await user.save();
+
+    await setStaffSessionCookie({
       userId: user._id.toString(),
-      restaurantId: restaurant._id.toString(),
-      restaurantSlug: restaurant.slug,
+      restaurantId,
+      restaurantSlug,
       role: user.role,
       name: user.name,
       title: user.title,
       email: user.email,
-      avatarUrl: user.avatarUrl || "/images/stitch/claire-avatar.jpg",
-    };
-
-    await setStaffSessionCookie(session);
+      avatarUrl: user.avatarUrl ?? "",
+      sv: user.sessionVersion ?? 0,
+    });
 
     return NextResponse.json({
-      user: session,
-      redirectTo: "/admin",
-      isSuperAdmin: false,
-      restaurant: {
-        id: restaurant._id.toString(),
-        name: restaurant.name,
-        slug: restaurant.slug,
-      },
+      redirectTo: homePathForRole(role),
+      isSuperAdmin: role === "super_admin",
+      restaurant: restaurantInfo,
     });
   } catch (err) {
     return handleApiError(err);

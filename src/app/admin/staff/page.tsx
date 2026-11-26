@@ -9,6 +9,9 @@ export const dynamic = "force-dynamic";
 export default async function StaffPage() {
   const session = await getStaffSession();
   if (!session) redirect("/admin/login");
+  if (!["owner", "restaurant_admin", "manager"].includes(session.role)) {
+    redirect("/admin");
+  }
 
   await connectDB();
 

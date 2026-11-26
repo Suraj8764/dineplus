@@ -1,28 +1,37 @@
 import { NextRequest, NextResponse } from "next/server";
-import { connectDB } from "@/lib/db";
-import { ensureDatabaseSeeded } from "@/lib/seed";
+import { getStore } from "@/data";
+import type { TableStatus } from "@/data/schema";
+import { getTenantDbFromVerifiedSession } from "@/lib/tenant-db";
+import { enforceRateLimit } from "@/lib/rate-limit";
 import { handleApiError } from "@/lib/api-utils";
 import { emitServiceRequest, emitTableUpdated } from "@/lib/realtime";
 import { createServiceRequestSchema } from "@/lib/validation";
-import { Order, Restaurant, ServiceRequest, Table } from "@/models";
+
+const UNAVAILABLE_STATUSES: readonly string[] = ["suspended", "inactive"];
 
 export async function POST(req: NextRequest) {
   try {
-    await connectDB();
-    await ensureDatabaseSeeded();
-
     const body = await req.json();
     const parsed = createServiceRequestSchema.parse(body);
 
-    const restaurant = await Restaurant.findOne({
+    await enforceRateLimit(req, "orderPlace", parsed.tableToken);
+
+    const store = await getStore();
+    const restaurant = await store.restaurants.findOne({
       slug: parsed.restaurantSlug.toLowerCase(),
     });
     if (!restaurant) {
       return NextResponse.json({ error: "Restaurant not found" }, { status: 404 });
     }
+    if (UNAVAILABLE_STATUSES.includes(restaurant.status)) {
+      return NextResponse.json(
+        { error: "This restaurant is temporarily unavailable" },
+        { status: 503 }
+      );
+    }
 
-    const table = await Table.findOne({
-      restaurantId: restaurant._id,
+    const db = await getTenantDbFromVerifiedSession(restaurant._id);
+    const table = await db.tables.findOne({
       qrToken: parsed.tableToken,
       isActive: true,
     });
@@ -30,8 +39,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Invalid table token" }, { status: 403 });
     }
 
-    const requestDoc = await ServiceRequest.create({
-      restaurantId: restaurant._id,
+    const serviceRequest = await db.serviceRequests.create({
       tableId: table._id,
       tableNumber: table.tableNumber,
       tableZone: table.zone,
@@ -41,11 +49,11 @@ export async function POST(req: NextRequest) {
       status: "active",
     });
 
+    let nextStatus: TableStatus | undefined;
     if (parsed.type === "bill") {
-      table.status = "bill_requested";
-      await Order.updateMany(
+      nextStatus = "bill_requested";
+      await db.orders.updateMany(
         {
-          restaurantId: restaurant._id,
           tableId: table._id,
           paymentStatus: "unpaid",
           status: { $nin: ["rejected", "cancelled"] },
@@ -53,21 +61,18 @@ export async function POST(req: NextRequest) {
         { $set: { paymentStatus: "bill_requested" } }
       );
     } else if (parsed.type === "waiter" || parsed.type === "sommelier") {
-      table.status = "call_waiter";
+      nextStatus = "call_waiter";
     }
-    table.lastActiveAt = new Date();
-    await table.save();
+    const updatedTable =
+      (await db.tables.updateOne(
+        { _id: table._id },
+        { $set: { ...(nextStatus ? { status: nextStatus } : {}), lastActiveAt: new Date() } }
+      )) ?? table;
 
-    const plainReq = requestDoc.toObject();
-    emitServiceRequest(
-      restaurant._id.toString(),
-      table._id.toString(),
-      "service:requested",
-      plainReq
-    );
-    emitTableUpdated(restaurant._id.toString(), table.toObject());
+    emitServiceRequest(restaurant._id, table._id, "service:requested", serviceRequest);
+    emitTableUpdated(restaurant._id, updatedTable);
 
-    return NextResponse.json({ serviceRequest: plainReq }, { status: 201 });
+    return NextResponse.json({ serviceRequest }, { status: 201 });
   } catch (err) {
     return handleApiError(err);
   }

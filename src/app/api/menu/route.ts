@@ -1,10 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
-import { connectDB } from "@/lib/db";
 import { requireStaffSession } from "@/lib/auth";
 import { handleApiError, slugify } from "@/lib/api-utils";
 import { emitMenuUpdated } from "@/lib/realtime";
 import { menuItemSchema } from "@/lib/validation";
-import { MenuCategory, MenuItem } from "@/models";
+import { getTenantDb } from "@/lib/tenant-db";
 
 export async function GET() {
   try {
@@ -14,15 +13,11 @@ export async function GET() {
       "kitchen",
       "waiter",
     ]);
-    await connectDB();
+    const db = await getTenantDb(session);
 
     const [categories, items] = await Promise.all([
-      MenuCategory.find({ restaurantId: session.restaurantId })
-        .sort({ sortOrder: 1 })
-        .lean(),
-      MenuItem.find({ restaurantId: session.restaurantId })
-        .sort({ sortOrder: 1, createdAt: 1 })
-        .lean(),
+      db.menuCategories.find({}, { sort: { sortOrder: 1 } }),
+      db.menuItems.find({}, { sort: { sortOrder: 1, createdAt: 1 } }),
     ]);
 
     return NextResponse.json({ categories, items });
@@ -34,15 +29,12 @@ export async function GET() {
 export async function POST(req: NextRequest) {
   try {
     const session = await requireStaffSession(["owner", "manager"]);
-    await connectDB();
+    const db = await getTenantDb(session);
 
     const body = await req.json();
     const parsed = menuItemSchema.parse(body);
 
-    const category = await MenuCategory.findOne({
-      _id: parsed.categoryId,
-      restaurantId: session.restaurantId,
-    });
+    const category = await db.menuCategories.findById(parsed.categoryId);
     if (!category) {
       return NextResponse.json(
         { error: "Category not found in your restaurant" },
@@ -51,23 +43,19 @@ export async function POST(req: NextRequest) {
     }
 
     let slug = slugify(parsed.name) || "dish";
-    const exists = await MenuItem.findOne({
-      restaurantId: session.restaurantId,
-      slug,
-    });
+    const exists = await db.menuItems.exists({ slug });
     if (exists) {
       slug = `${slug}-${Date.now().toString().slice(-4)}`;
     }
 
     if (parsed.isSpotlight) {
-      await MenuItem.updateMany(
-        { restaurantId: session.restaurantId, isSpotlight: true },
+      await db.menuItems.updateMany(
+        { isSpotlight: true },
         { $set: { isSpotlight: false } }
       );
     }
 
-    const item = await MenuItem.create({
-      restaurantId: session.restaurantId,
+    const item = await db.menuItems.create({
       categoryId: category._id,
       name: parsed.name,
       slug,
@@ -86,15 +74,12 @@ export async function POST(req: NextRequest) {
       prepTimeMins: parsed.prepTimeMins,
       station: parsed.station,
       customizations: parsed.customizations,
-      sortOrder: await MenuItem.countDocuments({
-        restaurantId: session.restaurantId,
-        categoryId: category._id,
-      }),
+      sortOrder: await db.menuItems.count({ categoryId: category._id }),
     });
 
     emitMenuUpdated(session.restaurantId);
 
-    return NextResponse.json({ item: item.toObject() }, { status: 201 });
+    return NextResponse.json({ item }, { status: 201 });
   } catch (err) {
     return handleApiError(err);
   }

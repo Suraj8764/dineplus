@@ -1,10 +1,10 @@
-import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { verifyStaffToken } from "@/lib/auth";
+import { getStaffSession } from "@/lib/auth";
+import SuperAdminShell from "@/components/super-admin/SuperAdminShell";
 
 export const metadata = {
   title: "DinePlus Super Admin | Platform Command Center",
-  description: "Centralized SaaS telemetry, tenant orchestration, and provisioning engine.",
+  description: "Restaurants, plans and platform metrics.",
 };
 
 export default async function SuperAdminLayout({
@@ -12,25 +12,8 @@ export default async function SuperAdminLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const cookieStore = await cookies();
-  const token = cookieStore.get("staff_token")?.value;
+  const session = await getStaffSession();
+  if (!session || session.role !== "super_admin") redirect("/login");
 
-  if (!token) {
-    redirect("/login?super_admin=true");
-  }
-
-  try {
-    const session = await verifyStaffToken(token);
-    if (!session || session.role !== "super_admin") {
-      redirect("/login?super_admin=true");
-    }
-  } catch {
-    redirect("/login?super_admin=true");
-  }
-
-  return (
-    <div className="min-h-screen bg-surface font-body-md text-on-surface antialiased">
-      {children}
-    </div>
-  );
+  return <SuperAdminShell user={{ name: session.name, email: session.email }}>{children}</SuperAdminShell>;
 }

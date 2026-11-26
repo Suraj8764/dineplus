@@ -1,7 +1,7 @@
-import mongoose, { Schema, Document, Model } from "mongoose";
+import mongoose, { Schema, Document, Model, Types } from "mongoose";
 
-export type TenantStatus = "active" | "trial" | "suspended" | "pending_activation";
-export type SubscriptionTier = "starter" | "growth" | "business" | "enterprise";
+export type TenantStatus = "active" | "trial" | "suspended" | "inactive" | "pending_activation";
+export type SubscriptionTier = string;
 
 export interface IRestaurant extends Document {
   name: string;
@@ -23,6 +23,9 @@ export interface IRestaurant extends Document {
   tableCount: number;
   onboardingCompleted: boolean;
   onboardingStep: number;
+  planId?: Types.ObjectId;
+  coverImageUrl?: string;
+  isPublished: boolean;
   currency: string;
   currencySymbol: string;
   taxRate: number;
@@ -56,19 +59,18 @@ const RestaurantSchema = new Schema<IRestaurant>(
     ownerPhone: { type: String, default: "+1 (555) 000-0000" },
     status: {
       type: String,
-      enum: ["active", "trial", "suspended", "pending_activation"],
+      enum: ["active", "trial", "suspended", "inactive", "pending_activation"],
       default: "active",
       index: true,
     },
-    subscriptionPlan: {
-      type: String,
-      enum: ["starter", "growth", "business", "enterprise"],
-      default: "growth",
-    },
+    subscriptionPlan: { type: String, default: "starter", lowercase: true, trim: true },
     mrr: { type: Number, default: 199 },
     tableCount: { type: Number, default: 24 },
     onboardingCompleted: { type: Boolean, default: false },
     onboardingStep: { type: Number, default: 1 },
+    planId: { type: Schema.Types.ObjectId, ref: "Plan", index: true },
+    coverImageUrl: { type: String },
+    isPublished: { type: Boolean, default: false },
     currency: { type: String, default: "USD" },
     currencySymbol: { type: String, default: "$" },
     taxRate: { type: Number, default: 0.085, min: 0, max: 0.5 },

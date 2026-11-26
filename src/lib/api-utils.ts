@@ -1,9 +1,17 @@
 import { NextResponse } from "next/server";
-import { ZodError } from "zod";
+import { ZodError, type ZodType } from "zod";
 import { AuthError } from "@/lib/auth";
+import { HttpError, RateLimitError } from "@/lib/errors";
+import { ForbiddenError } from "@/lib/permissions";
 
 export function handleApiError(err: unknown) {
-  if (err instanceof AuthError) {
+  if (err instanceof RateLimitError) {
+    return NextResponse.json(
+      { error: err.message },
+      { status: 429, headers: { "Retry-After": String(err.retryAfterSec) } }
+    );
+  }
+  if (err instanceof AuthError || err instanceof HttpError || err instanceof ForbiddenError) {
     return NextResponse.json({ error: err.message }, { status: err.status });
   }
   if (err instanceof ZodError) {
@@ -19,9 +27,32 @@ export function handleApiError(err: unknown) {
     );
   }
   console.error("[API Error]", err);
-  const message =
-    err instanceof Error ? err.message : "Internal server error";
-  return NextResponse.json({ error: message }, { status: 500 });
+  return NextResponse.json({ error: "Something went wrong. Please try again." }, { status: 500 });
+}
+
+/** Parses and validates a JSON body; malformed JSON becomes a 400, not a 500. */
+export async function parseBody<T>(req: Request, schema: ZodType<T>): Promise<T> {
+  let raw: unknown;
+  try {
+    raw = await req.json();
+  } catch {
+    throw new HttpError(400, "Request body must be valid JSON");
+  }
+  return schema.parse(raw);
+}
+
+/** Rejects cross-site browser requests to cookie-authenticated mutation endpoints. */
+export function assertSameOrigin(req: Request): void {
+  const origin = req.headers.get("origin");
+  if (!origin) return;
+  const host = req.headers.get("x-forwarded-host") ?? req.headers.get("host");
+  let originHost: string;
+  try {
+    originHost = new URL(origin).host;
+  } catch {
+    throw new ForbiddenError("Invalid origin");
+  }
+  if (host && originHost !== host) throw new ForbiddenError("Cross-origin request rejected");
 }
 
 export function slugify(input: string): string {

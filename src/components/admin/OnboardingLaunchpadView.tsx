@@ -258,7 +258,7 @@ export default function OnboardingLaunchpadView({ tenant }: OnboardingProps) {
                     </p>
                     <div className="flex items-center gap-2 shrink-0">
                       <Link
-                        href="/admin/menu/ai-scanner"
+                        href="/admin/menu"
                         className="inline-flex items-center gap-1 font-label-sm text-xs text-primary font-bold hover:underline"
                       >
                         AI Scanner
@@ -305,7 +305,7 @@ export default function OnboardingLaunchpadView({ tenant }: OnboardingProps) {
                       Map {tenant.tableCount} dining zones and generate table-side QR codes.
                     </p>
                     <Link
-                      href="/admin/floor-plan"
+                      href="/admin/tables"
                       className="inline-flex items-center gap-1 font-label-lg text-xs text-primary font-bold hover:text-primary-container shrink-0 transition-colors"
                     >
                       Open Floor Plan

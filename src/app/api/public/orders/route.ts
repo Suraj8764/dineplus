@@ -1,22 +1,17 @@
 import { NextRequest, NextResponse } from "next/server";
-import { connectDB } from "@/lib/db";
-import { ensureDatabaseSeeded } from "@/lib/seed";
+import { getStore } from "@/data";
+import type { OrderItem, SelectedCustomization } from "@/data/schema";
+import { getTenantDbFromVerifiedSession } from "@/lib/tenant-db";
+import { enforceRateLimit } from "@/lib/rate-limit";
 import { handleApiError, roundCurrency } from "@/lib/api-utils";
 import { emitOrderPlaced, emitTableUpdated } from "@/lib/realtime";
 import { placeOrderSchema } from "@/lib/validation";
-import {
-  MenuItem,
-  Order,
-  Restaurant,
-  ServiceRequest,
-  Table,
-} from "@/models";
-import type { IOrderItem, ISelectedCustomization } from "@/models/Order";
+
+const UNAVAILABLE_STATUSES: readonly string[] = ["suspended", "inactive"];
 
 export async function GET(req: NextRequest) {
   try {
-    await connectDB();
-    await ensureDatabaseSeeded();
+    await enforceRateLimit(req, "publicRead");
 
     const { searchParams } = new URL(req.url);
     const restaurantSlug = searchParams.get("restaurantSlug");
@@ -29,18 +24,25 @@ export async function GET(req: NextRequest) {
       );
     }
 
-    const restaurant = await Restaurant.findOne({
+    const store = await getStore();
+    const restaurant = await store.restaurants.findOne({
       slug: restaurantSlug.toLowerCase(),
-    }).lean();
+    });
     if (!restaurant) {
       return NextResponse.json({ error: "Restaurant not found" }, { status: 404 });
     }
+    if (UNAVAILABLE_STATUSES.includes(restaurant.status)) {
+      return NextResponse.json(
+        { error: "This restaurant is temporarily unavailable" },
+        { status: 503 }
+      );
+    }
 
-    const table = await Table.findOne({
-      restaurantId: restaurant._id,
+    const db = await getTenantDbFromVerifiedSession(restaurant._id);
+    const table = await db.tables.findOne({
       qrToken: tableToken,
       isActive: true,
-    }).lean();
+    });
     if (!table) {
       return NextResponse.json(
         { error: "Invalid table token" },
@@ -49,20 +51,14 @@ export async function GET(req: NextRequest) {
     }
 
     const [orders, serviceRequests] = await Promise.all([
-      Order.find({
-        restaurantId: restaurant._id,
-        tableId: table._id,
-      })
-        .sort({ createdAt: -1 })
-        .limit(30)
-        .lean(),
-      ServiceRequest.find({
-        restaurantId: restaurant._id,
-        tableId: table._id,
-        status: { $ne: "resolved" },
-      })
-        .sort({ createdAt: -1 })
-        .lean(),
+      db.orders.find(
+        { tableId: table._id },
+        { sort: { createdAt: -1 }, limit: 30 }
+      ),
+      db.serviceRequests.find(
+        { tableId: table._id, status: { $ne: "resolved" } },
+        { sort: { createdAt: -1 } }
+      ),
     ]);
 
     return NextResponse.json({
@@ -77,19 +73,25 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   try {
-    await connectDB();
-    await ensureDatabaseSeeded();
-
     const body = await req.json();
     const parsed = placeOrderSchema.parse(body);
 
-    const restaurant = await Restaurant.findOne({
+    await enforceRateLimit(req, "orderPlace", parsed.tableToken);
+
+    const store = await getStore();
+    const restaurant = await store.restaurants.findOne({
       slug: parsed.restaurantSlug.toLowerCase(),
     });
     if (!restaurant) {
       return NextResponse.json(
         { error: "Restaurant not found" },
         { status: 404 }
+      );
+    }
+    if (UNAVAILABLE_STATUSES.includes(restaurant.status)) {
+      return NextResponse.json(
+        { error: "This restaurant is temporarily unavailable" },
+        { status: 503 }
       );
     }
     if (!restaurant.isOpen) {
@@ -99,8 +101,8 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const table = await Table.findOne({
-      restaurantId: restaurant._id,
+    const db = await getTenantDbFromVerifiedSession(restaurant._id);
+    const table = await db.tables.findOne({
       qrToken: parsed.tableToken,
       isActive: true,
     });
@@ -112,14 +114,13 @@ export async function POST(req: NextRequest) {
     }
 
     const menuItemIds = parsed.items.map((item) => item.menuItemId);
-    const dbMenuItems = await MenuItem.find({
+    const dbMenuItems = await db.menuItems.find({
       _id: { $in: menuItemIds },
-      restaurantId: restaurant._id,
-    }).lean();
+    });
 
-    const itemMap = new Map(dbMenuItems.map((m) => [m._id.toString(), m]));
+    const itemMap = new Map(dbMenuItems.map((m) => [m._id, m]));
 
-    const builtItems: IOrderItem[] = [];
+    const builtItems: OrderItem[] = [];
     let subtotal = 0;
     let maxPrepTime = 10;
 
@@ -138,7 +139,7 @@ export async function POST(req: NextRequest) {
         );
       }
 
-      const verifiedCustomizations: ISelectedCustomization[] = [];
+      const verifiedCustomizations: SelectedCustomization[] = [];
       let customizationDelta = 0;
 
       for (const sel of reqItem.selectedCustomizations) {
@@ -215,13 +216,10 @@ export async function POST(req: NextRequest) {
       subtotal + taxAmount + serviceCharge + tipAmount
     );
 
-    const existingCount = await Order.countDocuments({
-      restaurantId: restaurant._id,
-    });
+    const existingCount = await db.orders.count();
     const orderNumber = `#ORD-${2892 + existingCount}`;
 
-    const order = await Order.create({
-      restaurantId: restaurant._id,
+    const order = await db.orders.create({
       tableId: table._id,
       tableNumber: table.tableNumber,
       tableZone: table.zone,
@@ -243,24 +241,24 @@ export async function POST(req: NextRequest) {
       estimatedPrepMins: maxPrepTime,
     });
 
-    table.status = "order_new";
-    table.lastActiveAt = new Date();
-    if (table.currentGuestCount === 0) {
-      table.currentGuestCount = Math.min(2, table.capacity);
-    }
-    await table.save();
+    const updatedTable =
+      (await db.tables.updateOne(
+        { _id: table._id },
+        {
+          $set: {
+            status: "order_new",
+            lastActiveAt: new Date(),
+            ...(table.currentGuestCount === 0
+              ? { currentGuestCount: Math.min(2, table.capacity) }
+              : {}),
+          },
+        }
+      )) ?? table;
 
-    const plainOrder = order.toObject();
-    const plainTable = table.toObject();
+    emitOrderPlaced(restaurant._id, table._id, order);
+    emitTableUpdated(restaurant._id, updatedTable);
 
-    emitOrderPlaced(
-      restaurant._id.toString(),
-      table._id.toString(),
-      plainOrder
-    );
-    emitTableUpdated(restaurant._id.toString(), plainTable);
-
-    return NextResponse.json({ order: plainOrder }, { status: 201 });
+    return NextResponse.json({ order }, { status: 201 });
   } catch (err) {
     return handleApiError(err);
   }

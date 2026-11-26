@@ -4,11 +4,12 @@ import { connectDB } from "@/lib/db";
 import { hashPassword, requireStaffSession } from "@/lib/auth";
 import { handleApiError } from "@/lib/api-utils";
 import { User } from "@/models";
+import { passwordSchema } from "@/lib/schemas";
 
 const createStaffSchema = z.object({
   name: z.string().min(2).max(80),
   email: z.string().email(),
-  password: z.string().min(6),
+  password: passwordSchema,
   role: z.enum(["manager", "kitchen", "waiter"]),
   title: z.string().min(2).max(60),
   station: z.string().max(60).optional(),

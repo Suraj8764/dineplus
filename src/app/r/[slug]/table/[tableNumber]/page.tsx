@@ -1,14 +1,8 @@
 import React from "react";
 import Link from "next/link";
-import { connectDB } from "@/lib/db";
-import { ensureDatabaseSeeded } from "@/lib/seed";
-import {
-  MenuCategory,
-  MenuItem,
-  Restaurant,
-  RestaurantSettings,
-  Table,
-} from "@/models";
+import { getStore } from "@/data";
+import type { Table } from "@/data/schema";
+import { getTenantDbFromVerifiedSession } from "@/lib/tenant-db";
 import { CustomerExperience } from "@/components/customer/CustomerExperience";
 
 export const dynamic = "force-dynamic";
@@ -23,12 +17,10 @@ export default async function CustomerTablePage({
   const { slug, tableNumber } = await params;
   const { token } = await searchParams;
 
-  await connectDB();
-  await ensureDatabaseSeeded();
-
-  const restaurant = await Restaurant.findOne({
+  const store = await getStore();
+  const restaurant = await store.restaurants.findOne({
     slug: slug.toLowerCase(),
-  }).lean();
+  });
 
   if (!restaurant) {
     return (
@@ -51,18 +43,30 @@ export default async function CustomerTablePage({
     );
   }
 
+  if (restaurant.status === "suspended" || restaurant.status === "inactive") {
+    return (
+      <div className="min-h-screen bg-surface flex items-center justify-center p-6 text-center">
+        <div className="max-w-md bg-surface-container-lowest p-8 rounded-2xl border border-outline-variant/50 shadow-sm">
+          <h1 className="font-headline-md text-headline-md text-on-surface">
+            Temporarily Unavailable
+          </h1>
+          <p className="text-body-sm text-on-surface-variant mt-2">
+            This restaurant is not accepting digital orders right now. Please
+            ask your host for assistance.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  const db = await getTenantDbFromVerifiedSession(restaurant._id);
   const paddedTable = tableNumber.padStart(2, "0");
-  const table = token
-    ? await Table.findOne({
-        restaurantId: restaurant._id,
-        qrToken: token,
+  const table: Table | null = token
+    ? await db.tables.findOne({ qrToken: token, isActive: true })
+    : await db.tables.findOne({
+        tableNumber: { $in: [tableNumber, paddedTable] },
         isActive: true,
-      }).lean()
-    : await Table.findOne({
-        restaurantId: restaurant._id,
-        $or: [{ tableNumber }, { tableNumber: paddedTable }],
-        isActive: true,
-      }).lean();
+      });
 
   if (!table) {
     return (
@@ -87,13 +91,9 @@ export default async function CustomerTablePage({
   }
 
   const [settings, categories, items] = await Promise.all([
-    RestaurantSettings.findOne({ restaurantId: restaurant._id }).lean(),
-    MenuCategory.find({ restaurantId: restaurant._id, isActive: true })
-      .sort({ sortOrder: 1 })
-      .lean(),
-    MenuItem.find({ restaurantId: restaurant._id })
-      .sort({ sortOrder: 1, createdAt: 1 })
-      .lean(),
+    db.restaurantSettings.findOne({}),
+    db.menuCategories.find({ isActive: true }, { sort: { sortOrder: 1 } }),
+    db.menuItems.find({}, { sort: { sortOrder: 1, createdAt: 1 } }),
   ]);
 
   return (

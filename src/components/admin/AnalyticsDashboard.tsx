@@ -64,9 +64,9 @@ export default function AnalyticsDashboard({ orders }: AnalyticsDashboardProps) 
       {/* KPI cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {[
-          { label: "Total Revenue", value: `$${totalRevenue.toFixed(2)}`, icon: DollarSign },
+          { label: "Total Revenue", value: `₹${totalRevenue.toFixed(2)}`, icon: DollarSign },
           { label: "Total Orders", value: orders.length, icon: BarChart3 },
-          { label: "Avg Order Value", value: `$${avgOrderValue.toFixed(2)}`, icon: TrendingUp },
+          { label: "Avg Order Value", value: `₹${avgOrderValue.toFixed(2)}`, icon: TrendingUp },
           { label: "Unique Dishes Sold", value: Object.keys(dishCounts).length, icon: Utensils },
         ].map((card) => (
           <div

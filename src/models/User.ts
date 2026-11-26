@@ -2,6 +2,8 @@ import mongoose, { Schema, Document, Model, Types } from "mongoose";
 
 export type UserRole =
   | "super_admin"
+  | "restaurant_admin"
+  /** @deprecated legacy alias of restaurant_admin; removed once data is migrated in P2 */
   | "owner"
   | "manager"
   | "kitchen"
@@ -22,6 +24,8 @@ export interface IUser extends Document {
   activationToken?: string;
   activationExpiresAt?: Date;
   isActivated: boolean;
+  lastLoginAt?: Date;
+  sessionVersion: number;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -39,7 +43,7 @@ const UserSchema = new Schema<IUser>(
     passwordHash: { type: String, required: true },
     role: {
       type: String,
-      enum: ["super_admin", "owner", "manager", "kitchen", "waiter", "cashier"],
+      enum: ["super_admin", "restaurant_admin", "owner", "manager", "kitchen", "waiter", "cashier"],
       required: true,
       default: "manager",
     },
@@ -51,6 +55,8 @@ const UserSchema = new Schema<IUser>(
     activationToken: { type: String, index: true },
     activationExpiresAt: { type: Date },
     isActivated: { type: Boolean, default: true },
+    lastLoginAt: { type: Date },
+    sessionVersion: { type: Number, default: 0 },
   },
   { timestamps: true }
 );
