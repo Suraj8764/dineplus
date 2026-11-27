@@ -112,7 +112,7 @@ export async function POST(req: NextRequest) {
     ]);
 
     const enriched = { ...table.toObject(), qrUrl, qrSvg, qrDataUrl };
-    emitTableUpdated(session.restaurantId, enriched);
+    await emitTableUpdated(session.restaurantId, enriched);
 
     return NextResponse.json({ table: enriched }, { status: 201 });
   } catch (err) {

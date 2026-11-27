@@ -7,7 +7,6 @@ import {
   CheckCircle2,
   ChevronRight,
   Clock,
-  CreditCard,
   Droplets,
   Headset,
   Mic,
@@ -22,7 +21,7 @@ import {
   Wifi,
   Wine,
 } from "lucide-react";
-import { getSocket } from "@/lib/socket-client";
+import { getPusherClient, pusherChannels } from "@/lib/pusher-client";
 import { computeThemeStyleVars } from "@/lib/theme-presets";
 import type {
   MenuCategoryDTO,
@@ -90,7 +89,7 @@ export function CustomerExperience({
 
   const [guestSessionId] = useState<string>(() => {
     if (typeof window !== "undefined") {
-      const storageKey = `veloute_guest_${initialRestaurant.slug}_${initialTable.tableNumber}`;
+      const storageKey = `dineplus_guest_${initialRestaurant.slug}_${initialTable.tableNumber}`;
       const existing = window.localStorage.getItem(storageKey);
       if (existing) return existing;
       const fresh = `guest-${Math.random().toString(36).slice(2, 10)}`;
@@ -100,15 +99,9 @@ export function CustomerExperience({
     return `guest-${initialTable.tableNumber}`;
   });
 
-  // Payment / Bill states
+  // Bill view only. Payment is always confirmed by staff, never by the guest's browser.
   const [billTipPercent, setBillTipPercent] = useState(15);
   const [splitCount, setSplitCount] = useState(1);
-  const [payingBill, setPayingBill] = useState(false);
-  const [lastReceipt, setLastReceipt] = useState<{
-    transactionRef: string;
-    totalAmount: number;
-    method: string;
-  } | null>(null);
 
   const showToast = useCallback((msg: string) => {
     setToastMsg(msg);
@@ -157,19 +150,26 @@ export function CustomerExperience({
     refreshOrders();
   }, [refreshOrders]);
 
-  // Real-time Socket.IO room subscription for this restaurant & table
+  // Fallback when the websocket is blocked or drops: keep order status fresh by polling.
   useEffect(() => {
-    const socket = getSocket();
-    const join = () => {
-      socket.emit("join:table", {
-        restaurantId: restaurant._id,
-        tableId: table._id,
-      });
-    };
-    join();
-    socket.on("connect", join);
+    const timer = setInterval(() => {
+      refreshOrders();
+    }, 20000);
+    return () => clearInterval(timer);
+  }, [refreshOrders]);
 
-    socket.on("order:updated", (updatedOrder: OrderDTO) => {
+  // Real-time Pusher channel subscription for this table & restaurant
+  useEffect(() => {
+    const pusher = getPusherClient();
+    if (!pusher) return;
+
+    const tableChannelName = pusherChannels.table(initialRestaurant._id, initialTable._id);
+    const publicChannelName = pusherChannels.public(initialRestaurant._id);
+
+    const tableChannel = pusher.subscribe(tableChannelName);
+    const publicChannel = pusher.subscribe(publicChannelName);
+
+    const handleOrderUpdated = (updatedOrder: OrderDTO) => {
       setOrders((prev) => {
         const exists = prev.some((o) => o._id === updatedOrder._id);
         if (exists) {
@@ -186,38 +186,39 @@ export function CustomerExperience({
       } else if (updatedOrder.status === "served") {
         showToast(`${updatedOrder.orderNumber} served at ${table.label}`);
       }
-    });
+    };
 
-    socket.on(
-      "settings:updated",
-      (payload: {
-        restaurant?: RestaurantDTO;
-        settings?: RestaurantSettingsDTO;
-      }) => {
-        if (payload.restaurant) setRestaurant(payload.restaurant);
-        if (payload.settings) {
-          setSettings(payload.settings);
-          setDarkMode(Boolean(payload.settings.defaultDarkMode));
-        }
+    const handleSettingsUpdated = (payload: {
+      restaurant?: RestaurantDTO;
+      settings?: RestaurantSettingsDTO;
+    }) => {
+      if (payload.restaurant) setRestaurant(payload.restaurant);
+      if (payload.settings) {
+        setSettings(payload.settings);
+        setDarkMode(Boolean(payload.settings.defaultDarkMode));
       }
-    );
+    };
 
-    socket.on("menu:updated", () => {
+    const handleMenuUpdated = () => {
       refreshMenu();
-    });
+    };
 
-    socket.on("service:updated", () => {
+    const handleServiceUpdated = () => {
       refreshOrders();
-    });
+    };
+
+    tableChannel.bind("order:updated", handleOrderUpdated);
+    tableChannel.bind("service:updated", handleServiceUpdated);
+    publicChannel.bind("settings:updated", handleSettingsUpdated);
+    publicChannel.bind("menu:updated", handleMenuUpdated);
 
     return () => {
-      socket.off("connect", join);
-      socket.off("order:updated");
-      socket.off("settings:updated");
-      socket.off("menu:updated");
-      socket.off("service:updated");
+      tableChannel.unbind_all();
+      publicChannel.unbind_all();
+      pusher.unsubscribe(tableChannelName);
+      pusher.unsubscribe(publicChannelName);
     };
-  }, [restaurant._id, table._id, table.label, refreshMenu, refreshOrders, showToast]);
+  }, [initialRestaurant._id, initialTable._id, table.label, refreshMenu, refreshOrders, showToast]);
 
   const handleServiceAction = async (
     type: ServiceRequestDTO["type"],
@@ -340,117 +341,6 @@ export function CustomerExperience({
       showToast("Network error placing order");
     } finally {
       setSubmittingOrder(false);
-    }
-  };
-
-  function loadRazorpayScript(): Promise<boolean> {
-    return new Promise((resolve) => {
-      if (typeof window === "undefined") return resolve(false);
-      if ((window as unknown as { Razorpay?: unknown }).Razorpay) return resolve(true);
-      const script = document.createElement("script");
-      script.src = "https://checkout.razorpay.com/v1/checkout.js";
-      script.onload = () => resolve(true);
-      script.onerror = () => resolve(false);
-      document.body.appendChild(script);
-    });
-  }
-
-  const handleSettleBill = async () => {
-    setPayingBill(true);
-    try {
-      const orderRes = await fetch("/api/public/payments/create-order", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          restaurantSlug: restaurant.slug,
-          tableToken: table.qrToken,
-          tipPercent: billTipPercent,
-          splitCount,
-        }),
-      });
-      const orderData = await orderRes.json();
-      if (!orderRes.ok) {
-        showToast(orderData.error || "Unable to initiate payment");
-        setPayingBill(false);
-        return;
-      }
-
-      const scriptLoaded = await loadRazorpayScript();
-
-      if (!orderData.demoMode && scriptLoaded && (window as unknown as { Razorpay?: unknown }).Razorpay) {
-        type RazorpayResponse = {
-          razorpay_order_id: string;
-          razorpay_payment_id: string;
-          razorpay_signature: string;
-        };
-        const RazorpayConstructor = (window as unknown as { Razorpay: new (opts: unknown) => { open: () => void } }).Razorpay;
-        const rzp = new RazorpayConstructor({
-          key: orderData.keyId,
-          amount: orderData.amount,
-          currency: orderData.currency || "INR",
-          name: orderData.restaurantName || restaurant.name,
-          description: `Table ${orderData.tableNumber || table.tableNumber} Dining Bill`,
-          order_id: orderData.razorpayOrderId,
-          theme: { color: "#9d4300" },
-          handler: async function (resp: RazorpayResponse) {
-            const verifyRes = await fetch("/api/public/payments/verify", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                restaurantSlug: restaurant.slug,
-                tableToken: table.qrToken,
-                tipPercent: billTipPercent,
-                splitCount,
-                razorpay_order_id: resp.razorpay_order_id,
-                razorpay_payment_id: resp.razorpay_payment_id,
-                razorpay_signature: resp.razorpay_signature,
-                demoMode: false,
-              }),
-            });
-            const verifyData = await verifyRes.json();
-            if (verifyRes.ok) {
-              setLastReceipt(verifyData.receipt);
-              await refreshOrders();
-              showToast(`Payment successful! Bill settled (${verifyData.receipt.transactionRef})`);
-            } else {
-              showToast(verifyData.error || "Payment verification failed");
-            }
-            setPayingBill(false);
-          },
-          modal: {
-            ondismiss: function () {
-              setPayingBill(false);
-            },
-          },
-        });
-        rzp.open();
-        return;
-      }
-
-      // Demo/Fallback mode when keys are not configured or in dev environment
-      const verifyRes = await fetch("/api/public/payments/verify", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          restaurantSlug: restaurant.slug,
-          tableToken: table.qrToken,
-          tipPercent: billTipPercent,
-          splitCount,
-          demoMode: true,
-        }),
-      });
-      const verifyData = await verifyRes.json();
-      if (verifyRes.ok) {
-        setLastReceipt(verifyData.receipt);
-        await refreshOrders();
-        showToast(`Payment settled (${verifyData.receipt.transactionRef})`);
-      } else {
-        showToast(verifyData.error || "Unable to complete settlement");
-      }
-    } catch {
-      showToast("Payment processing error");
-    } finally {
-      setPayingBill(false);
     }
   };
 
@@ -1386,21 +1276,7 @@ export function CustomerExperience({
 
               {unpaidOrders.length === 0 ? (
                 <div className="py-4 text-sm text-on-surface-variant">
-                  {lastReceipt ? (
-                    <div className="p-3 rounded-xl bg-tertiary-container/20 text-tertiary flex flex-col gap-1">
-                      <span className="font-bold flex items-center gap-1.5">
-                        <CheckCircle2 className="w-4 h-4" />
-                        Check Settled ({lastReceipt.transactionRef})
-                      </span>
-                      <span>
-                        Paid {restaurant.currencySymbol}
-                        {lastReceipt.totalAmount.toFixed(2)} via{" "}
-                        {lastReceipt.method.replace("_", " ")}
-                      </span>
-                    </div>
-                  ) : (
-                    "No unpaid orders on this table."
-                  )}
+                  No unpaid orders on this table.
                 </div>
               ) : (
                 <>
@@ -1512,30 +1388,18 @@ export function CustomerExperience({
                       onClick={() =>
                         handleServiceAction(
                           "bill",
-                          `${table.label} • Requested printed check & card terminal`,
-                          `Host notified to bring terminal to ${table.label}`
+                          `${table.label} • Requested the bill`,
+                          `Staff notified. They will bring your bill to ${table.label}`
                         )
                       }
-                      className="w-full py-2.5 rounded-xl bg-surface-container-high text-on-surface font-label-md text-label-md font-semibold flex items-center justify-center gap-2"
-                    >
-                      <ReceiptText className="w-4 h-4 text-primary" />
-                      Request Printed Bill &amp; Terminal
-                    </button>
-                    <button
-                      type="button"
-                      disabled={payingBill}
-                      onClick={() => handleSettleBill()}
                       className="w-full py-3 rounded-full bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg font-semibold flex items-center justify-center gap-2 shadow-md cursor-pointer"
                     >
-                      <CreditCard className="w-4 h-4" />
-                      {payingBill
-                        ? "Opening Secure Checkout..."
-                        : `Pay Online with Razorpay / UPI / Card (${restaurant.currencySymbol}${
-                            splitCount > 1
-                              ? (unpaidTotal / splitCount).toFixed(2) + " each"
-                              : unpaidTotal.toFixed(2)
-                          })`}
+                      <ReceiptText className="w-4 h-4" />
+                      Request Bill
                     </button>
+                    <p className="text-xs text-on-surface-variant text-center">
+                      Pay the staff at your table by cash, UPI or card.
+                    </p>
                   </div>
                 </>
               )}

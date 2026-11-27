@@ -77,7 +77,7 @@ export async function POST(req: NextRequest) {
       sortOrder: await db.menuItems.count({ categoryId: category._id }),
     });
 
-    emitMenuUpdated(session.restaurantId);
+    await emitMenuUpdated(session.restaurantId);
 
     return NextResponse.json({ item }, { status: 201 });
   } catch (err) {

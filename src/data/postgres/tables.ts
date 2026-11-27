@@ -16,7 +16,7 @@ import {
 } from "drizzle-orm/pg-core";
 import { sql, type SQL } from "drizzle-orm";
 import { entities, type EntityName } from "../schema";
-import type { EntityDef, FieldMeta, IndexDef } from "../fields";
+import type { AnyEntityDef, FieldMeta, IndexDef } from "../fields";
 
 export type DynTable = PgTable & Record<string, PgColumn>;
 
@@ -73,7 +73,7 @@ function literal(value: string | number | boolean): SQL {
   return sql.raw(`'${value.replace(/'/g, "''")}'`);
 }
 
-function indexName(entity: EntityDef<any, any>, def: IndexDef): string {
+function indexName(entity: AnyEntityDef, def: IndexDef): string {
   const cols = def.fields.map(toSnake).join("_");
   const where = def.where ? `_where_${Object.keys(def.where).map(toSnake).join("_")}` : "";
   const name = `${entity.table}_${cols}${where}${def.unique ? "_uidx" : "_idx"}`;
@@ -83,7 +83,7 @@ function indexName(entity: EntityDef<any, any>, def: IndexDef): string {
 
 const registry = {} as Record<EntityName, DynTable>;
 
-function buildTable(entity: EntityDef<any, any>): DynTable {
+function buildTable(entity: AnyEntityDef): DynTable {
   const cols: Record<string, PgColumnBuilderBase> = {
     id: uuid("id").primaryKey().defaultRandom(),
   };
@@ -126,7 +126,7 @@ function buildTable(entity: EntityDef<any, any>): DynTable {
   return table as unknown as DynTable;
 }
 
-for (const [name, entity] of Object.entries(entities) as [EntityName, EntityDef<any, any>][]) {
+for (const [name, entity] of Object.entries(entities) as [EntityName, AnyEntityDef][]) {
   registry[name] = buildTable(entity);
 }
 
@@ -157,4 +157,5 @@ export const {
   inviteTokens: inviteTokensTable,
   aiScanJobs: aiScanJobsTable,
   counters: countersTable,
+  supportMessages: supportMessagesTable,
 } = registry;

@@ -2,6 +2,7 @@
 
 import { useState, useCallback } from "react";
 import { Clock, ChefHat, CheckCircle } from "lucide-react";
+import { useStaffLive } from "@/lib/use-staff-live";
 
 interface OrderItem {
   name: string;
@@ -34,9 +35,16 @@ function elapsed(iso: string) {
 
 export default function KitchenDisplay({ orders: initialOrders, restaurantName }: KitchenDisplayProps) {
   const [orders, setOrders] = useState<KitchenOrder[]>(initialOrders);
+  const [prevInitialOrders, setPrevInitialOrders] = useState(initialOrders);
+  if (initialOrders !== prevInitialOrders) {
+    setPrevInitialOrders(initialOrders);
+    setOrders(initialOrders);
+  }
+  useStaffLive({ chimeOn: ["order:new"], pollMs: 10000 });
 
   const advance = useCallback(async (orderId: string, currentStatus: string) => {
-    const nextStatus = currentStatus === "accepted" ? "preparing" : "ready";
+    const nextStatus =
+      currentStatus === "pending" ? "accepted" : currentStatus === "accepted" ? "preparing" : "ready";
     const res = await fetch(`/api/orders/${orderId}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
@@ -51,6 +59,15 @@ export default function KitchenDisplay({ orders: initialOrders, restaurantName }
         );
       }
     }
+  }, []);
+
+  const reject = useCallback(async (orderId: string) => {
+    const res = await fetch(`/api/orders/${orderId}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ status: "rejected", rejectionReason: "Rejected by kitchen" }),
+    });
+    if (res.ok) setOrders((prev) => prev.filter((o) => o._id !== orderId));
   }, []);
 
   return (
@@ -153,7 +170,7 @@ export default function KitchenDisplay({ orders: initialOrders, restaurantName }
                         color: isPreparing ? "var(--stitch-on-primary)" : "var(--stitch-on-surface-variant)",
                       }}
                     >
-                      {isPreparing ? "Preparing" : "Accepted"}
+                      {order.status === "pending" ? "New" : isPreparing ? "Preparing" : "Accepted"}
                     </span>
                   </div>
                 </div>
@@ -188,17 +205,30 @@ export default function KitchenDisplay({ orders: initialOrders, restaurantName }
                 </div>
 
                 {/* Action */}
-                <div className="px-4 pb-4">
+                <div className="px-4 pb-4 flex gap-2">
                   <button
                     onClick={() => advance(order._id, order.status)}
-                    className="w-full py-2.5 rounded-xl text-sm font-semibold transition-opacity"
+                    className="flex-1 py-2.5 rounded-xl text-sm font-semibold transition-opacity cursor-pointer"
                     style={{
                       background: isPreparing ? "var(--stitch-tertiary)" : "var(--stitch-primary)",
                       color: "var(--stitch-on-primary)",
                     }}
                   >
-                    {isPreparing ? "✓ Mark Ready for Runner" : "Start Cooking"}
+                    {order.status === "pending"
+                      ? "Accept Order"
+                      : isPreparing
+                        ? "✓ Mark Ready for Runner"
+                        : "Start Cooking"}
                   </button>
+                  {order.status === "pending" && (
+                    <button
+                      onClick={() => reject(order._id)}
+                      className="px-4 py-2.5 rounded-xl text-sm font-semibold cursor-pointer"
+                      style={{ background: "var(--stitch-error-container)", color: "var(--stitch-error)" }}
+                    >
+                      Reject
+                    </button>
+                  )}
                 </div>
               </div>
             );

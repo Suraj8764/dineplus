@@ -53,11 +53,11 @@ export async function PATCH(
               { $set: { status: "occupied" } }
             )) ?? table;
         }
-        emitTableUpdated(session.restaurantId, updatedTable);
+        await emitTableUpdated(session.restaurantId, updatedTable);
       }
     }
 
-    emitServiceRequest(
+    await emitServiceRequest(
       session.restaurantId,
       sr.tableId,
       "service:updated",

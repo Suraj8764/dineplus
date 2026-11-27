@@ -21,3 +21,4 @@ export { AuditLog } from "./AuditLog";
 export { InviteToken } from "./InviteToken";
 export { AIScanJob } from "./AIScanJob";
 export { Counter } from "./Counter";
+export { SupportMessage } from "./SupportMessage";

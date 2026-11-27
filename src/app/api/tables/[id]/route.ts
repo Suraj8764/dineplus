@@ -58,7 +58,7 @@ export async function PATCH(
       : ["", ""];
 
     const enriched = { ...table.toObject(), qrUrl, qrSvg, qrDataUrl };
-    emitTableUpdated(session.restaurantId, enriched);
+    await emitTableUpdated(session.restaurantId, enriched);
 
     return NextResponse.json({ table: enriched });
   } catch (err) {

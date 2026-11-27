@@ -70,9 +70,22 @@ export const f = {
   ids: () => make<string[]>("ids"),
 };
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export type AnyFieldBuilder = FieldBuilder<any, boolean, boolean>;
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type FieldRecord = Record<string, FieldBuilder<any, boolean, boolean>>;
 
 export type TimestampMode = "both" | "created" | "none";
+
+/** Structural interface that all EntityDef instances satisfy; use instead of EntityDef<any,any> in function signatures. */
+export interface AnyEntityDef {
+  readonly table: string;
+  readonly model: string;
+  readonly timestamps: TimestampMode;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  readonly fields: Record<string, FieldBuilder<any, boolean, boolean>>;
+  readonly indexes: readonly IndexDef[];
+}
 
 export interface IndexDef<K extends string = string> {
   readonly fields: readonly K[];
@@ -106,9 +119,12 @@ export function defineEntity<const F extends FieldRecord, const TS extends Times
 }
 
 type FieldType<B> = B extends FieldBuilder<infer T, boolean, boolean> ? T : never;
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 type RequiredKeys<F extends FieldRecord> = { [K in keyof F]: F[K] extends FieldBuilder<any, false, boolean> ? K : never }[keyof F];
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 type OptionalKeys<F extends FieldRecord> = { [K in keyof F]: F[K] extends FieldBuilder<any, true, boolean> ? K : never }[keyof F];
 type InsertOptionalKeys<F extends FieldRecord> = {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   [K in keyof F]: F[K] extends FieldBuilder<any, true, boolean> ? K : F[K] extends FieldBuilder<any, false, true> ? K : never;
 }[keyof F];
 type InsertRequiredKeys<F extends FieldRecord> = Exclude<keyof F, InsertOptionalKeys<F>>;
@@ -120,17 +136,17 @@ type StampFields<TS extends TimestampMode> = TS extends "both"
     : unknown;
 
 /** What every read returns: `_id` plus the declared fields. Absent optional values are `undefined`, never `null`. */
-export type Row<E extends EntityDef<any, any>> = E extends EntityDef<infer F, infer TS>
+export type Row<E extends AnyEntityDef> = E extends EntityDef<infer F, infer TS>
   ? { _id: string } & { [K in RequiredKeys<F>]: FieldType<F[K]> } & { [K in OptionalKeys<F>]?: FieldType<F[K]> } & StampFields<TS>
   : never;
 
 /** What create accepts: defaults and optional fields may be omitted. */
-export type NewRow<E extends EntityDef<any, any>> = E extends EntityDef<infer F, infer TS>
+export type NewRow<E extends AnyEntityDef> = E extends EntityDef<infer F, infer TS>
   ? { [K in InsertRequiredKeys<F>]: FieldType<F[K]> } & { [K in InsertOptionalKeys<F>]?: FieldType<F[K]> | null } & (TS extends "none"
         ? unknown
         : { createdAt?: Date })
   : never;
 
-export function stampsOf(entity: EntityDef<any, any>): readonly string[] {
+export function stampsOf(entity: AnyEntityDef): readonly string[] {
   return entity.timestamps === "both" ? ["createdAt", "updatedAt"] : entity.timestamps === "created" ? ["createdAt"] : [];
 }

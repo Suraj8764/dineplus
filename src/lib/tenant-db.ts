@@ -140,6 +140,7 @@ const TENANT_ENTITIES: readonly TenantEntityName[] = [
   "inviteTokens",
   "aiScanJobs",
   "counters",
+  "supportMessages",
 ];
 
 /** Pure constructor (store injected) so isolation can be tested without a database. */

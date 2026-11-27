@@ -221,10 +221,10 @@ export async function PATCH(
         { _id: table._id },
         { $set: { status: tableStatus } }
       );
-      emitTableUpdated(session.restaurantId, updatedTable ?? table);
+      await emitTableUpdated(session.restaurantId, updatedTable ?? table);
     }
 
-    emitOrderUpdated(session.restaurantId, order.tableId, order, {
+    await emitOrderUpdated(session.restaurantId, order.tableId, order, {
       notifyKitchen,
       notifyWaiterReady,
     });

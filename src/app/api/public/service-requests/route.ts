@@ -69,8 +69,8 @@ export async function POST(req: NextRequest) {
         { $set: { ...(nextStatus ? { status: nextStatus } : {}), lastActiveAt: new Date() } }
       )) ?? table;
 
-    emitServiceRequest(restaurant._id, table._id, "service:requested", serviceRequest);
-    emitTableUpdated(restaurant._id, updatedTable);
+    await emitServiceRequest(restaurant._id, table._id, "service:requested", serviceRequest);
+    await emitTableUpdated(restaurant._id, updatedTable);
 
     return NextResponse.json({ serviceRequest }, { status: 201 });
   } catch (err) {

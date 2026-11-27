@@ -34,7 +34,7 @@ export default async function StaffPage() {
     ? {
         _id: String(r._id),
         name: String(r.name ?? ""),
-        email: String(r.phone ?? r.address ?? ""),
+        email: String(r.ownerEmail ?? r.email ?? ""),
         phone: String(r.phone ?? ""),
       }
     : null;

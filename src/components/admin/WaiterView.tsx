@@ -2,6 +2,7 @@
 
 import { useState, useCallback } from "react";
 import { Bell, CheckCircle, Clock, Utensils } from "lucide-react";
+import { useStaffLive } from "@/lib/use-staff-live";
 
 interface WaiterOrder {
   _id: string;
@@ -43,6 +44,17 @@ const REQUEST_ICONS: Record<string, string> = {
 export default function WaiterView({ readyOrders: initial, serviceRequests: initialReqs, restaurantName }: WaiterViewProps) {
   const [orders, setOrders] = useState<WaiterOrder[]>(initial);
   const [requests, setRequests] = useState<ServiceReq[]>(initialReqs);
+  const [prevInitial, setPrevInitial] = useState(initial);
+  const [prevInitialReqs, setPrevInitialReqs] = useState(initialReqs);
+  if (initial !== prevInitial) {
+    setPrevInitial(initial);
+    setOrders(initial);
+  }
+  if (initialReqs !== prevInitialReqs) {
+    setPrevInitialReqs(initialReqs);
+    setRequests(initialReqs);
+  }
+  useStaffLive({ chimeOn: ["waiter:ready", "service:requested"] });
 
   const confirmServed = useCallback(async (orderId: string) => {
     await fetch(`/api/orders/${orderId}`, {

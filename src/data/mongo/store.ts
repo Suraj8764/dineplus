@@ -3,7 +3,7 @@ import "@/models";
 import { connectDB } from "@/lib/db";
 import { DuplicateKeyError, InvalidIdError } from "../errors";
 import { entities, type EntityName } from "../schema";
-import { stampsOf, type EntityDef, type FieldMeta, type Transform } from "../fields";
+import { stampsOf, type AnyEntityDef, type FieldMeta, type Transform } from "../fields";
 import type { Collection } from "../query";
 import type { DataStore } from "../store";
 
@@ -73,7 +73,7 @@ function convertOut(meta: FieldMeta, value: unknown): unknown {
   }
 }
 
-function fieldMeta(entity: EntityDef<any, any>, key: string): FieldMeta {
+function fieldMeta(entity: AnyEntityDef, key: string): FieldMeta {
   if (key === "_id") return ID_META;
   const meta = entity.fields[key] as FieldMeta | undefined;
   if (meta) return meta;
@@ -157,7 +157,7 @@ function translateField(meta: FieldMeta, cond: unknown): unknown {
 }
 
 /** Returns a MongoDB filter, or NEVER when the filter cannot match any document. */
-function translateFilter(entity: EntityDef<any, any>, filter: Rec | undefined): Rec | typeof NEVER {
+function translateFilter(entity: AnyEntityDef, filter: Rec | undefined): Rec | typeof NEVER {
   const out: Rec = {};
   if (!filter) return out;
   for (const [key, cond] of Object.entries(filter)) {
@@ -177,7 +177,7 @@ function translateFilter(entity: EntityDef<any, any>, filter: Rec | undefined): 
   return out;
 }
 
-function buildDoc(entity: EntityDef<any, any>, input: Rec): Rec {
+function buildDoc(entity: AnyEntityDef, input: Rec): Rec {
   const doc: Rec = {};
   for (const [key, meta] of Object.entries(entity.fields) as [string, FieldMeta][]) {
     let value = input[key];
@@ -193,7 +193,7 @@ function buildDoc(entity: EntityDef<any, any>, input: Rec): Rec {
   return doc;
 }
 
-function buildUpdate(entity: EntityDef<any, any>, update: Rec): Rec {
+function buildUpdate(entity: AnyEntityDef, update: Rec): Rec {
   const $set: Rec = {};
   const $unset: Rec = {};
   const $inc: Rec = {};
@@ -237,7 +237,7 @@ async function guarded<T>(run: () => Promise<T>): Promise<T> {
   }
 }
 
-function createCollection(entity: EntityDef<any, any>): Doc {
+function createCollection(entity: AnyEntityDef): Doc {
   const model = mongoose.models[entity.model] as Model<Rec> | undefined;
   if (!model) throw new Error(`Mongoose model "${entity.model}" is not registered`);
   const known = new Set<string>(["_id", ...Object.keys(entity.fields), ...stampsOf(entity)]);
@@ -385,7 +385,7 @@ export async function createMongoStore(): Promise<DataStore> {
   );
 
   const collections = Object.fromEntries(
-    (Object.entries(entities) as [EntityName, EntityDef<any, any>][]).map(([name, entity]) => [name, createCollection(entity)])
+    (Object.entries(entities) as [EntityName, AnyEntityDef][]).map(([name, entity]) => [name, createCollection(entity)])
   );
   const counters = mongoose.models.Counter as Model<Rec>;
 

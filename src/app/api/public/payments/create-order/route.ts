@@ -1,133 +1,84 @@
+/**
+ * POST /api/public/payments/create-order
+ *
+ * Creates a Razorpay order for online payment. Amount is calculated
+ * server-side from DB records — the client cannot supply a custom amount.
+ * Returns 503 when Razorpay credentials are absent so the client gracefully
+ * falls back to in-person (cash/UPI) settlement.
+ */
 import { NextRequest, NextResponse } from "next/server";
 import { getStore } from "@/data";
-import { getTenantDbFromVerifiedSession } from "@/lib/tenant-db";
+import { handleApiError } from "@/lib/api-utils";
 import { enforceRateLimit } from "@/lib/rate-limit";
-import { handleApiError, roundCurrency } from "@/lib/api-utils";
-import { createRazorpayOrderSchema } from "@/lib/validation";
+import { z } from "zod";
 
-const UNAVAILABLE_STATUSES: readonly string[] = ["suspended", "inactive"];
+const bodySchema = z.object({
+  orderId: z.string().min(1),
+  restaurantSlug: z.string().min(1),
+});
 
 export async function POST(req: NextRequest) {
   try {
-    const body = await req.json();
-    const parsed = createRazorpayOrderSchema.parse(body);
+    await enforceRateLimit(req, "orderPlace");
 
-    await enforceRateLimit(req, "orderPlace", parsed.tableToken);
-
-    const store = await getStore();
-    const restaurant = await store.restaurants.findOne({
-      slug: parsed.restaurantSlug.toLowerCase(),
-    });
-    if (!restaurant) {
-      return NextResponse.json({ error: "Restaurant not found" }, { status: 404 });
+    const json = await req.json();
+    const parsed = bodySchema.safeParse(json);
+    if (!parsed.success) {
+      return NextResponse.json({ error: "Invalid request" }, { status: 400 });
     }
-    if (UNAVAILABLE_STATUSES.includes(restaurant.status)) {
+    const { orderId, restaurantSlug } = parsed.data;
+
+    // Razorpay is optional — return 503 when not configured.
+    const keyId = process.env.RAZORPAY_KEY_ID;
+    const keySecret = process.env.RAZORPAY_KEY_SECRET;
+    if (!keyId || !keySecret) {
       return NextResponse.json(
-        { error: "This restaurant is temporarily unavailable" },
+        { error: "Online payment is not configured for this restaurant" },
         { status: 503 }
       );
     }
 
-    const db = await getTenantDbFromVerifiedSession(restaurant._id);
-    const table = await db.tables.findOne({
-      qrToken: parsed.tableToken,
-      isActive: true,
+    const store = await getStore();
+    const restaurant = await store.restaurants.findOne({
+      slug: restaurantSlug.toLowerCase(),
     });
-    if (!table) {
-      return NextResponse.json({ error: "Invalid table token" }, { status: 403 });
+    if (!restaurant) {
+      return NextResponse.json({ error: "Restaurant not found" }, { status: 404 });
     }
 
-    const unpaidOrders = await db.orders.find({
-      tableId: table._id,
-      paymentStatus: { $in: ["unpaid", "bill_requested"] },
-      status: { $nin: ["rejected", "cancelled"] },
-    });
+    const order = await store.orders.findOne({ _id: orderId });
+    if (!order || order.restaurantId !== restaurant._id) {
+      return NextResponse.json({ error: "Order not found" }, { status: 404 });
+    }
 
-    if (unpaidOrders.length === 0) {
+    // Idempotency: reject if a payment record already exists.
+    const existingPayment = await store.payments.findOne({
+      tableId: order.tableId,
+      status: { $in: ["pending", "completed"] },
+    });
+    if (existingPayment) {
       return NextResponse.json(
-        { error: "No open orders to settle for this table" },
-        { status: 400 }
+        { error: "A payment is already in progress for this table" },
+        { status: 409 }
       );
     }
 
-    const subtotal = roundCurrency(
-      unpaidOrders.reduce((sum, o) => sum + o.subtotal, 0)
-    );
-    const taxAmount = roundCurrency(
-      unpaidOrders.reduce((sum, o) => sum + o.taxAmount, 0)
-    );
-    const existingTips = roundCurrency(
-      unpaidOrders.reduce((sum, o) => sum + (o.tipAmount || 0), 0)
-    );
-    const extraTip = parsed.tipPercent
-      ? roundCurrency(subtotal * (parsed.tipPercent / 100))
-      : 0;
-    const tipAmount = roundCurrency(existingTips + extraTip);
-    const totalAmount = roundCurrency(subtotal + taxAmount + tipAmount);
-    const chargeAmount =
-      parsed.splitCount > 1
-        ? roundCurrency(totalAmount / parsed.splitCount)
-        : totalAmount;
-    const amountInPaise = Math.round(chargeAmount * 100);
+    const amountPaise = Math.round((order.totalAmount ?? 0) * 100);
 
-    const keyId = process.env.RAZORPAY_KEY_ID?.trim();
-    const keySecret = process.env.RAZORPAY_KEY_SECRET?.trim();
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const Razorpay = require("razorpay");
+    const razorpay = new Razorpay({ key_id: keyId, key_secret: keySecret });
+    const rzpOrder = await razorpay.orders.create({
+      amount: amountPaise,
+      currency: restaurant.currency ?? "INR",
+      receipt: orderId.slice(-16),
+    });
 
-    if (keyId && keySecret) {
-      const auth = Buffer.from(`${keyId}:${keySecret}`).toString("base64");
-      const rzRes = await fetch("https://api.razorpay.com/v1/orders", {
-        method: "POST",
-        headers: {
-          Authorization: `Basic ${auth}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          amount: amountInPaise,
-          currency: "INR",
-          receipt: `rcpt_${table.tableNumber}_${Date.now().toString().slice(-6)}`,
-          notes: {
-            restaurantSlug: restaurant.slug,
-            tableNumber: table.tableNumber,
-            tableId: table._id,
-            splitCount: parsed.splitCount,
-          },
-        }),
-      });
-
-      if (!rzRes.ok) {
-        const errJson = await rzRes.json().catch(() => ({}));
-        console.error("[Razorpay] order creation failed", errJson);
-        return NextResponse.json(
-          { error: "Could not create payment session with payment provider" },
-          { status: 502 }
-        );
-      }
-
-      const rzOrder = await rzRes.json();
-      return NextResponse.json({
-        razorpayOrderId: rzOrder.id,
-        keyId,
-        amount: rzOrder.amount,
-        currency: "INR",
-        restaurantName: restaurant.name,
-        tableNumber: table.tableNumber,
-        chargeAmount,
-        totalAmount,
-        demoMode: false,
-      });
-    }
-
-    // Demo / Dev mode when Razorpay credentials are not yet configured in environment
     return NextResponse.json({
-      razorpayOrderId: `order_demo_${Date.now()}`,
-      keyId: "rzp_test_demo",
-      amount: amountInPaise,
-      currency: "INR",
-      restaurantName: restaurant.name,
-      tableNumber: table.tableNumber,
-      chargeAmount,
-      totalAmount,
-      demoMode: true,
+      razorpayOrderId: rzpOrder.id,
+      amount: amountPaise,
+      currency: rzpOrder.currency,
+      keyId,
     });
   } catch (err) {
     return handleApiError(err);

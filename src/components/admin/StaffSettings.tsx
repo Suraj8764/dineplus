@@ -35,6 +35,7 @@ const ROLE_BADGES: Record<string, { bg: string; color: string }> = {
 export default function StaffSettings({ staff, restaurant, currentUserRole }: StaffSettingsProps) {
   const [inviteEmail, setInviteEmail] = useState("");
   const [inviteName, setInviteName] = useState("");
+  const [invitePassword, setInvitePassword] = useState("");
   const [inviteRole, setInviteRole] = useState<string>("waiter");
   const [inviting, setInviting] = useState(false);
   const [inviteError, setInviteError] = useState("");
@@ -49,15 +50,16 @@ export default function StaffSettings({ staff, restaurant, currentUserRole }: St
       const res = await fetch("/api/staff", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: inviteEmail, name: inviteName, role: inviteRole, password: "TempPass123!" }),
+        body: JSON.stringify({ email: inviteEmail, name: inviteName, role: inviteRole, password: invitePassword }),
       });
       const data = await res.json();
       if (!res.ok) {
         setInviteError(data.error ?? "Failed to create staff member");
       } else {
-        setInviteSuccess(`Staff member ${inviteName} created. Temp password: TempPass123!`);
+        setInviteSuccess(`Staff member ${inviteName} created successfully`);
         setInviteEmail("");
         setInviteName("");
+        setInvitePassword("");
       }
     } catch {
       setInviteError("Network error");
@@ -174,7 +176,7 @@ export default function StaffSettings({ staff, restaurant, currentUserRole }: St
             Add Staff Member
           </h2>
           <form onSubmit={handleInvite} className="space-y-4">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs font-semibold mb-1.5 uppercase tracking-wider" style={{ color: "var(--stitch-on-surface-variant)" }}>
                   Name
@@ -198,6 +200,20 @@ export default function StaffSettings({ staff, restaurant, currentUserRole }: St
                   onChange={(e) => setInviteEmail(e.target.value)}
                   required
                   placeholder="email@restaurant.com"
+                  className="w-full px-3 py-2 rounded-xl border text-sm"
+                  style={{ background: "var(--stitch-surface-container)", borderColor: "var(--stitch-outline-variant)", color: "var(--stitch-on-surface)" }}
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold mb-1.5 uppercase tracking-wider" style={{ color: "var(--stitch-on-surface-variant)" }}>
+                  Password
+                </label>
+                <input
+                  type="password"
+                  value={invitePassword}
+                  onChange={(e) => setInvitePassword(e.target.value)}
+                  required
+                  placeholder="At least 10 characters with letters and numbers"
                   className="w-full px-3 py-2 rounded-xl border text-sm"
                   style={{ background: "var(--stitch-surface-container)", borderColor: "var(--stitch-outline-variant)", color: "var(--stitch-on-surface)" }}
                 />

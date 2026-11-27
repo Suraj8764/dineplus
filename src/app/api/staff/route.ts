@@ -11,7 +11,7 @@ const createStaffSchema = z.object({
   email: z.string().email(),
   password: passwordSchema,
   role: z.enum(["manager", "kitchen", "waiter"]),
-  title: z.string().min(2).max(60),
+  title: z.string().min(2).max(60).optional(),
   station: z.string().max(60).optional(),
 });
 

@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { Eye, EyeOff, Trash2, Plus, X } from "lucide-react";
+import { useState, useRef } from "react";
+import { Eye, EyeOff, Trash2, Plus, X, Upload, Image as ImageIcon } from "lucide-react";
 
 interface Category {
   _id: string;
@@ -26,9 +26,16 @@ interface MenuItem {
 interface MenuManagerProps {
   categories: Category[];
   items: MenuItem[];
+  cloudinaryConfigured?: boolean;
+  currencySymbol?: string;
 }
 
-export default function MenuManager({ categories: initialCategories, items: initialItems }: MenuManagerProps) {
+export default function MenuManager({
+  categories: initialCategories,
+  items: initialItems,
+  cloudinaryConfigured = false,
+  currencySymbol = "₹",
+}: MenuManagerProps) {
   const [categories, setCategories] = useState<Category[]>(initialCategories);
   const [items, setItems] = useState<MenuItem[]>(initialItems);
   const [selectedCat, setSelectedCat] = useState<string>(categories[0]?._id ?? "all");
@@ -53,6 +60,8 @@ export default function MenuManager({ categories: initialCategories, items: init
   const [dishPrepTime, setDishPrepTime] = useState("15");
   const [dishStation, setDishStation] = useState<"hot" | "cold" | "pasta" | "grill" | "bar" | "pastry">("hot");
   const [dishImageUrl, setDishImageUrl] = useState("");
+  const [uploading, setUploading] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   async function toggleAvailability(itemId: string, current: boolean) {
     await fetch(`/api/menu/${itemId}`, {
@@ -105,6 +114,51 @@ export default function MenuManager({ categories: initialCategories, items: init
       setError("Network error creating category");
     } finally {
       setSaving(false);
+    }
+  }
+
+  async function handleImageUpload(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    // Validate file type
+    if (!file.type.startsWith("image/")) {
+      setError("Please select an image file");
+      return;
+    }
+
+    // Validate file size (max 5MB)
+    if (file.size > 5 * 1024 * 1024) {
+      setError("Image size must be less than 5MB");
+      return;
+    }
+
+    setUploading(true);
+    setError("");
+
+    try {
+      const formData = new FormData();
+      formData.append("file", file);
+
+      const res = await fetch("/api/upload/image", {
+        method: "POST",
+        body: formData,
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data.error || "Failed to upload image");
+        return;
+      }
+
+      setDishImageUrl(data.url);
+    } catch {
+      setError("Network error uploading image");
+    } finally {
+      setUploading(false);
+      if (fileInputRef.current) {
+        fileInputRef.current.value = "";
+      }
     }
   }
 
@@ -203,6 +257,10 @@ export default function MenuManager({ categories: initialCategories, items: init
           <button
             type="button"
             onClick={() => {
+              if (categories.length === 0) {
+                setError("Please create a category first before adding dishes");
+                return;
+              }
               setError("");
               if (!dishCatId && categories[0]) setDishCatId(categories[0]._id);
               setShowAddDish(true);
@@ -300,7 +358,7 @@ export default function MenuManager({ categories: initialCategories, items: init
 
               <div className="flex items-center gap-3 shrink-0">
                 <span className="text-sm font-bold" style={{ color: "var(--stitch-primary)" }}>
-                  ₹{item.basePrice.toFixed(2)}
+                  {currencySymbol}{item.basePrice.toFixed(2)}
                 </span>
                 <button
                   onClick={() => toggleAvailability(item._id, item.isAvailable)}
@@ -423,7 +481,7 @@ export default function MenuManager({ categories: initialCategories, items: init
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-semibold uppercase mb-1" style={{ color: "var(--stitch-on-surface-variant)" }}>
-                    Base Price (₹) *
+                    Base Price ({currencySymbol}) *
                   </label>
                   <input
                     required
@@ -441,18 +499,24 @@ export default function MenuManager({ categories: initialCategories, items: init
                   <label className="block text-xs font-semibold uppercase mb-1" style={{ color: "var(--stitch-on-surface-variant)" }}>
                     Category *
                   </label>
-                  <select
-                    value={dishCatId}
-                    onChange={(e) => setDishCatId(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border text-sm"
-                    style={{ background: "var(--stitch-surface-container)", borderColor: "var(--stitch-outline-variant)" }}
-                  >
-                    {categories.map((c) => (
-                      <option key={c._id} value={c._id}>
-                        {c.name}
-                      </option>
-                    ))}
-                  </select>
+                  {categories.length === 0 ? (
+                    <div className="w-full px-3 py-2 rounded-xl border text-sm text-center" style={{ background: "var(--stitch-surface-container)", borderColor: "var(--stitch-error)", color: "var(--stitch-error)" }}>
+                      No categories - create one first
+                    </div>
+                  ) : (
+                    <select
+                      value={dishCatId}
+                      onChange={(e) => setDishCatId(e.target.value)}
+                      className="w-full px-3 py-2 rounded-xl border text-sm"
+                      style={{ background: "var(--stitch-surface-container)", borderColor: "var(--stitch-outline-variant)" }}
+                    >
+                      {categories.map((c) => (
+                        <option key={c._id} value={c._id}>
+                          {c.name}
+                        </option>
+                      ))}
+                    </select>
+                  )}
                 </div>
               </div>
               <div>
@@ -525,15 +589,76 @@ export default function MenuManager({ categories: initialCategories, items: init
               </div>
               <div>
                 <label className="block text-xs font-semibold uppercase mb-1" style={{ color: "var(--stitch-on-surface-variant)" }}>
-                  Dish Image URL (Optional)
+                  Dish Image
                 </label>
-                <input
-                  value={dishImageUrl}
-                  onChange={(e) => setDishImageUrl(e.target.value)}
-                  placeholder="https://... or leave blank for default image"
-                  className="w-full px-3 py-2 rounded-xl border text-sm"
-                  style={{ background: "var(--stitch-surface-container)", borderColor: "var(--stitch-outline-variant)" }}
-                />
+                <div className="space-y-2">
+                  {/* Image Preview */}
+                  {dishImageUrl && (
+                    <div className="relative w-full h-32 rounded-xl overflow-hidden border" style={{ borderColor: "var(--stitch-outline-variant)" }}>
+                      <img src={dishImageUrl} alt="Preview" className="w-full h-full object-cover" />
+                      <button
+                        type="button"
+                        onClick={() => setDishImageUrl("")}
+                        className="absolute top-2 right-2 p-1.5 rounded-full bg-black/50 text-white hover:bg-black/70 transition-colors"
+                      >
+                        <X className="w-4 h-4" />
+                      </button>
+                    </div>
+                  )}
+
+                  {/* Upload Button */}
+                  <div className="flex items-center gap-2">
+                    <input
+                      ref={fileInputRef}
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp,image/gif,image/avif"
+                      onChange={handleImageUpload}
+                      className="hidden"
+                      disabled={uploading || !cloudinaryConfigured}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => fileInputRef.current?.click()}
+                      disabled={uploading || !cloudinaryConfigured}
+                      title={!cloudinaryConfigured ? "Configure Cloudinary in .env.local to upload files" : undefined}
+                      className="flex-1 flex items-center justify-center gap-2 px-3 py-2 rounded-xl border text-xs font-semibold transition-colors disabled:opacity-50"
+                      style={{
+                        borderColor: "var(--stitch-outline-variant)",
+                        background: "var(--stitch-surface-container)",
+                        color: "var(--stitch-on-surface)",
+                      }}
+                    >
+                      {uploading ? (
+                        <>
+                          <span className="animate-spin">⏳</span>
+                          Uploading...
+                        </>
+                      ) : (
+                        <>
+                          <Upload className="w-4 h-4" />
+                          Upload Image
+                        </>
+                      )}
+                    </button>
+                    {!cloudinaryConfigured && (
+                      <span className="text-xs" style={{ color: "var(--stitch-on-surface-variant)" }}>
+                        Cloudinary not configured
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Manual URL Input */}
+                  <div className="relative">
+                    <input
+                      value={dishImageUrl}
+                      onChange={(e) => setDishImageUrl(e.target.value)}
+                      placeholder="Or paste image URL here"
+                      className="w-full px-3 py-2 rounded-xl border text-sm pl-8"
+                      style={{ background: "var(--stitch-surface-container)", borderColor: "var(--stitch-outline-variant)" }}
+                    />
+                    <ImageIcon className="absolute left-2.5 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "var(--stitch-on-surface-variant)" }} />
+                  </div>
+                </div>
               </div>
               <div className="flex justify-end gap-2 pt-2">
                 <button

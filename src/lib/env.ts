@@ -23,6 +23,13 @@ const envSchema = z
   SUPABASE_JWT_SECRET: optional,
   AUTH_SECRET: secret,
   TABLE_SESSION_SECRET: secret,
+  SMTP_HOST: optional,
+  SMTP_PORT: optional,
+  SMTP_SECURE: optional,
+  SMTP_USER: optional,
+  SMTP_PASS: optional,
+  SMTP_SERVICE: optional,
+  SMTP_FROM: optional,
   RESEND_API_KEY: optional,
   EMAIL_FROM: optional,
   CLOUDINARY_CLOUD_NAME: optional,
@@ -33,6 +40,12 @@ const envSchema = z
   RAZORPAY_KEY_ID: optional,
   RAZORPAY_KEY_SECRET: optional,
   RAZORPAY_WEBHOOK_SECRET: optional,
+  PUSHER_APP_ID: optional,
+  PUSHER_KEY: optional,
+  PUSHER_SECRET: optional,
+  PUSHER_CLUSTER: optional,
+  NEXT_PUBLIC_PUSHER_KEY: optional,
+  NEXT_PUBLIC_PUSHER_CLUSTER: optional,
   AI_VISION_API_KEY: optional,
   AI_VISION_MODEL: optional,
   })
@@ -50,6 +63,11 @@ let cached: Env | undefined;
 
 /** Server-only. Throws with a readable message listing every invalid variable; no secret has a default. */
 export function getEnv(source: NodeJS.ProcessEnv = process.env): Env {
+  if (source === process.env && typeof window !== "undefined") {
+    throw new Error(
+      "getEnv() is server-only and cannot be called from Client Components. Pass required config from a Server Component."
+    );
+  }
   if (source === process.env && cached) return cached;
   const parsed = envSchema.safeParse(source);
   if (!parsed.success) {
@@ -61,11 +79,17 @@ export function getEnv(source: NodeJS.ProcessEnv = process.env): Env {
 }
 
 export function integrations(env: Env = getEnv()) {
+  const hasSmtp = Boolean(
+    (env.SMTP_HOST && (env.SMTP_USER || env.EMAIL_FROM || env.SMTP_FROM)) ||
+    (env.SMTP_SERVICE && env.SMTP_USER && env.SMTP_PASS)
+  );
+  const hasResend = Boolean(env.RESEND_API_KEY && env.EMAIL_FROM);
   return {
-    email: Boolean(env.RESEND_API_KEY && env.EMAIL_FROM),
+    email: hasSmtp || hasResend,
     storage: Boolean(env.CLOUDINARY_CLOUD_NAME && env.CLOUDINARY_API_KEY && env.CLOUDINARY_API_SECRET),
     redisRateLimit: Boolean(env.UPSTASH_REDIS_REST_URL && env.UPSTASH_REDIS_REST_TOKEN),
     razorpay: Boolean(env.RAZORPAY_KEY_ID && env.RAZORPAY_KEY_SECRET && env.RAZORPAY_WEBHOOK_SECRET),
+    realtime: Boolean(env.PUSHER_APP_ID && env.PUSHER_KEY && env.PUSHER_SECRET && env.PUSHER_CLUSTER),
     aiScanner: Boolean(env.AI_VISION_API_KEY && env.AI_VISION_MODEL),
   };
 }

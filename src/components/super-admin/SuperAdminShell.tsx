@@ -1,13 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { getPusherClient, pusherChannels } from "@/lib/pusher-client";
 
 const NAV = [
   { href: "/super-admin", label: "Overview", icon: "analytics", exact: true },
   { href: "/super-admin/restaurants", label: "Restaurants", icon: "store" },
   { href: "/super-admin/plans", label: "Plans & Pricing", icon: "monetization_on" },
+  { href: "/super-admin/support", label: "Support Chat", icon: "support_agent" },
 ];
 
 export default function SuperAdminShell({
@@ -20,6 +22,44 @@ export default function SuperAdminShell({
   const pathname = usePathname();
   const router = useRouter();
   const [open, setOpen] = useState(false);
+  const [unreadSupport, setUnreadSupport] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+    const loadUnread = async () => {
+      try {
+        const res = await fetch("/api/support/messages", { cache: "no-store" });
+        if (!res.ok) return;
+        const data = (await res.json()) as { totalUnread?: number };
+        if (active && typeof data.totalUnread === "number") {
+          setUnreadSupport(data.totalUnread);
+        }
+      } catch {
+        // ignore
+      }
+    };
+    void loadUnread();
+
+    const pusher = getPusherClient();
+    const chName = pusherChannels.supportSuperAdmin();
+    if (pusher) {
+      const channel = pusher.subscribe(chName);
+      channel.bind("support:inbox_updated", () => {
+        void loadUnread();
+      });
+      return () => {
+        active = false;
+        channel.unbind_all();
+        pusher.unsubscribe(chName);
+      };
+    }
+
+    const timer = setInterval(() => void loadUnread(), 20000);
+    return () => {
+      active = false;
+      clearInterval(timer);
+    };
+  }, [pathname]);
 
   async function logout() {
     await fetch("/api/auth/logout", { method: "POST" });
@@ -45,20 +85,28 @@ export default function SuperAdminShell({
       <nav className="flex-1 px-3 py-2 space-y-1" aria-label="Platform navigation">
         {NAV.map((item) => {
           const active = item.exact ? pathname === item.href : pathname.startsWith(item.href);
+          const showBadge = item.href === "/super-admin/support" && unreadSupport > 0;
           return (
             <Link
               key={item.href}
               href={item.href}
               onClick={() => setOpen(false)}
               aria-current={active ? "page" : undefined}
-              className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-label-lg transition-colors ${
+              className={`flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-label-lg transition-colors ${
                 active
                   ? "bg-primary-container text-on-primary-container shadow-sm"
                   : "text-surface-dim hover:bg-surface-container-highest/20 hover:text-surface-container-lowest"
               }`}
             >
-              <span className="material-symbols-outlined text-[20px]">{item.icon}</span>
-              {item.label}
+              <span className="flex items-center gap-3">
+                <span className="material-symbols-outlined text-[20px]">{item.icon}</span>
+                {item.label}
+              </span>
+              {showBadge && (
+                <span className="min-w-5 h-5 px-1.5 rounded-full bg-primary text-on-primary text-[11px] font-bold flex items-center justify-center">
+                  {unreadSupport > 99 ? "99+" : unreadSupport}
+                </span>
+              )}
             </Link>
           );
         })}

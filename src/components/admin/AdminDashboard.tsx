@@ -2,6 +2,7 @@
 
 import { useState, useCallback } from "react";
 import { Clock, CheckCircle, ChefHat, Bell, Truck, AlertTriangle } from "lucide-react";
+import { useStaffLive } from "@/lib/use-staff-live";
 
 type OrderStatus =
   | "pending"
@@ -273,6 +274,13 @@ export default function AdminDashboard({
   session,
 }: DashboardProps) {
   const [orders, setOrders] = useState<DashboardOrder[]>(initialOrders);
+  // Re-sync local state whenever the server component delivers fresh data (realtime refresh).
+  const [prevInitialOrders, setPrevInitialOrders] = useState(initialOrders);
+  if (initialOrders !== prevInitialOrders) {
+    setPrevInitialOrders(initialOrders);
+    setOrders(initialOrders);
+  }
+  useStaffLive({ chimeOn: ["order:new"] });
   const serviceReqs = initialReqs;
   const [filter, setFilter] = useState<FilterKey>("all");
 

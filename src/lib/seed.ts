@@ -1,7 +1,8 @@
-import { getStore } from "@/data";
+import { connectDB } from "@/lib/db";
 import { hashPassword } from "@/lib/auth";
 import { passwordSchema } from "@/lib/schemas";
 import { ensureDefaultPlans } from "@/server/services/plans";
+import { User } from "@/models";
 
 let bootstrapped: Promise<void> | null = null;
 
@@ -10,13 +11,14 @@ async function bootstrapSuperAdmin(): Promise<void> {
   const email = process.env.SUPER_ADMIN_EMAIL?.trim().toLowerCase();
   const password = process.env.SUPER_ADMIN_PASSWORD;
   if (!email || !password) return;
-  const store = await getStore();
-  if (await store.users.exists({ role: "super_admin" })) return;
+  await connectDB();
+  const existing = await User.findOne({ role: "super_admin" });
+  if (existing) return;
   if (!passwordSchema.safeParse(password).success) {
     console.error("[seed] SUPER_ADMIN_PASSWORD does not meet the password policy; super admin not created");
     return;
   }
-  await store.users.create({
+  await User.create({
     name: "Platform Owner",
     email,
     passwordHash: await hashPassword(password),
@@ -25,6 +27,7 @@ async function bootstrapSuperAdmin(): Promise<void> {
     isActive: true,
     isActivated: true,
   });
+  console.log("[seed] Super admin created successfully");
 }
 
 /** Idempotent platform bootstrap: default plans (editable later) and the first Super Admin. No demo data. */

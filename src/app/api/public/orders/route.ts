@@ -255,8 +255,8 @@ export async function POST(req: NextRequest) {
         }
       )) ?? table;
 
-    emitOrderPlaced(restaurant._id, table._id, order);
-    emitTableUpdated(restaurant._id, updatedTable);
+    await emitOrderPlaced(restaurant._id, table._id, order);
+    await emitTableUpdated(restaurant._id, updatedTable);
 
     return NextResponse.json({ order }, { status: 201 });
   } catch (err) {

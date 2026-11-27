@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getStore } from "@/data";
 import type { Table } from "@/data/schema";
 import { getTenantDbFromVerifiedSession } from "@/lib/tenant-db";
+import { toPublicRestaurant, toPublicSettings, toPublicTable } from "@/lib/public-dto";
 import { CustomerExperience } from "@/components/customer/CustomerExperience";
 
 export const dynamic = "force-dynamic";
@@ -14,7 +15,7 @@ export default async function CustomerTablePage({
   params: Promise<{ slug: string; tableNumber: string }>;
   searchParams: Promise<{ token?: string }>;
 }) {
-  const { slug, tableNumber } = await params;
+  const { slug } = await params;
   const { token } = await searchParams;
 
   const store = await getStore();
@@ -60,13 +61,10 @@ export default async function CustomerTablePage({
   }
 
   const db = await getTenantDbFromVerifiedSession(restaurant._id);
-  const paddedTable = tableNumber.padStart(2, "0");
+  // The QR token is the credential; a guessable table number alone must never open a table session.
   const table: Table | null = token
     ? await db.tables.findOne({ qrToken: token, isActive: true })
-    : await db.tables.findOne({
-        tableNumber: { $in: [tableNumber, paddedTable] },
-        isActive: true,
-      });
+    : null;
 
   if (!table) {
     return (
@@ -98,9 +96,9 @@ export default async function CustomerTablePage({
 
   return (
     <CustomerExperience
-      initialRestaurant={JSON.parse(JSON.stringify(restaurant))}
-      initialSettings={JSON.parse(JSON.stringify(settings))}
-      initialTable={JSON.parse(JSON.stringify(table))}
+      initialRestaurant={JSON.parse(JSON.stringify(toPublicRestaurant(restaurant)))}
+      initialSettings={JSON.parse(JSON.stringify(toPublicSettings(settings)))}
+      initialTable={JSON.parse(JSON.stringify(toPublicTable(table)))}
       initialCategories={JSON.parse(JSON.stringify(categories))}
       initialItems={JSON.parse(JSON.stringify(items))}
     />

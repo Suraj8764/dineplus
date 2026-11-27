@@ -51,7 +51,7 @@ export async function POST(req: NextRequest) {
       isActive: parsed.isActive ?? true,
     });
 
-    emitMenuUpdated(session.restaurantId);
+    await emitMenuUpdated(session.restaurantId);
 
     return NextResponse.json({ category }, { status: 201 });
   } catch (err) {

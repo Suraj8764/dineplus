@@ -15,7 +15,9 @@ import {
   LogOut,
   Menu,
 } from "lucide-react";
-import type { UserRole } from "@/models/User";
+import type { UserRole } from "@/data/schema";
+import { AdminSessionProvider } from "./AdminSessionContext";
+import SupportChatWidget from "./SupportChatWidget";
 
 interface StaffSession {
   userId: string;
@@ -209,6 +211,15 @@ export default function AdminShell({ session, children }: AdminShellProps) {
   }
 
   return (
+    <AdminSessionProvider
+      value={{
+        userId: session.userId,
+        restaurantId: session.restaurantId,
+        role: session.role,
+        name: session.name,
+        restaurantName: session.restaurantName,
+      }}
+    >
     <div className="flex h-screen overflow-hidden" style={{ background: "var(--stitch-surface)" }}>
       {/* Desktop sidebar */}
       <div className="hidden lg:flex">
@@ -284,6 +295,13 @@ export default function AdminShell({ session, children }: AdminShellProps) {
           {children}
         </main>
       </div>
+      <SupportChatWidget
+        restaurantId={session.restaurantId}
+        restaurantName={session.restaurantName}
+        userRole={session.role}
+        userName={session.name}
+      />
     </div>
+    </AdminSessionProvider>
   );
 }

@@ -25,7 +25,7 @@ export async function PATCH(
       return NextResponse.json({ error: "Category not found" }, { status: 404 });
     }
 
-    emitMenuUpdated(session.restaurantId);
+    await emitMenuUpdated(session.restaurantId);
 
     return NextResponse.json({ category });
   } catch (err) {
@@ -60,7 +60,7 @@ export async function DELETE(
       return NextResponse.json({ error: "Category not found" }, { status: 404 });
     }
 
-    emitMenuUpdated(session.restaurantId);
+    await emitMenuUpdated(session.restaurantId);
 
     return NextResponse.json({ ok: true });
   } catch (err) {

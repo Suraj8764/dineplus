@@ -4,6 +4,7 @@ import type { Restaurant, Table } from "@/data/schema";
 import { getTenantDbFromVerifiedSession } from "@/lib/tenant-db";
 import { enforceRateLimit } from "@/lib/rate-limit";
 import { handleApiError } from "@/lib/api-utils";
+import { toPublicRestaurant, toPublicSettings, toPublicTable } from "@/lib/public-dto";
 
 const UNAVAILABLE_STATUSES: readonly string[] = ["suspended", "inactive"];
 
@@ -13,7 +14,6 @@ export async function GET(req: NextRequest) {
 
     const { searchParams } = new URL(req.url);
     const restaurantSlug = searchParams.get("restaurantSlug");
-    const tableNumber = searchParams.get("tableNumber");
     const token = searchParams.get("token");
 
     const store = await getStore();
@@ -40,6 +40,7 @@ export async function GET(req: NextRequest) {
         );
       }
       const scoped = await getTenantDbFromVerifiedSession(restaurant._id);
+      // The QR token is the only accepted credential; a table number alone never resolves a table.
       if (token) {
         table = await scoped.tables.findOne({ qrToken: token, isActive: true });
         if (!table) {
@@ -48,12 +49,6 @@ export async function GET(req: NextRequest) {
             { status: 403 }
           );
         }
-      } else if (tableNumber) {
-        const padded = tableNumber.padStart(2, "0");
-        table = await scoped.tables.findOne({
-          tableNumber: { $in: [tableNumber, padded] },
-          isActive: true,
-        });
       }
     }
 
@@ -82,9 +77,9 @@ export async function GET(req: NextRequest) {
     ]);
 
     return NextResponse.json({
-      restaurant,
-      settings,
-      table,
+      restaurant: toPublicRestaurant(restaurant),
+      settings: toPublicSettings(settings),
+      table: toPublicTable(table),
       categories,
       items,
     });

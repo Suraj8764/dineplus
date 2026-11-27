@@ -8,7 +8,7 @@ export type OrderStatus = "pending" | "accepted" | "preparing" | "ready" | "serv
 export type PaymentStatus = "unpaid" | "bill_requested" | "paid";
 export type ItemPrepStatus = "queued" | "prepping" | "plated" | "done";
 export type KitchenStation = "hot" | "cold" | "pasta" | "grill" | "bar" | "pastry";
-export type PaymentMethod = "card_terminal" | "apple_pay" | "google_pay" | "upi" | "cash" | "split" | "razorpay";
+export type PaymentMethod = "card_terminal" | "apple_pay" | "google_pay" | "upi" | "cash" | "split";
 export type ServiceRequestType = "waiter" | "water" | "bill" | "sommelier" | "turnover_clean";
 export type SubscriptionStatus = "trialing" | "active" | "past_due" | "expired" | "cancelled";
 export type InvitePurpose = "owner_activation" | "staff_invite" | "password_reset";
@@ -573,6 +573,27 @@ export const counters = defineEntity({
   indexes: [{ fields: ["restaurantId", "key"], unique: true }],
 });
 
+export type SupportSenderSide = "restaurant" | "super_admin";
+
+export const supportMessages = defineEntity({
+  table: "support_messages",
+  model: "SupportMessage",
+  fields: {
+    restaurantId: rid(),
+    senderId: f.id().ref("users"),
+    senderName: f.str().trim(),
+    senderRole: f.str(),
+    senderSide: f.str<SupportSenderSide>(),
+    message: f.str().trim(),
+    readBySuperAdmin: f.bool().def(false),
+    readByAdmin: f.bool().def(false),
+  },
+  indexes: [
+    { fields: ["restaurantId", "createdAt"] },
+    { fields: ["senderSide", "readBySuperAdmin"] },
+  ],
+});
+
 export const entities = {
   restaurants,
   restaurantSettings,
@@ -597,6 +618,7 @@ export const entities = {
   inviteTokens,
   aiScanJobs,
   counters,
+  supportMessages,
 } as const;
 
 export type Entities = typeof entities;
@@ -625,6 +647,7 @@ export type AuditLog = Row<typeof auditLogs>;
 export type InviteToken = Row<typeof inviteTokens>;
 export type AIScanJob = Row<typeof aiScanJobs>;
 export type Counter = Row<typeof counters>;
+export type SupportMessageRow = Row<typeof supportMessages>;
 
 export type NewUser = NewRow<typeof users>;
 export type NewPlan = NewRow<typeof plans>;

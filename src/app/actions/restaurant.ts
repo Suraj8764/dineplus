@@ -24,7 +24,7 @@ export async function toggleDishAvailabilityAction(
     throw new Error("Dish not found in your restaurant");
   }
 
-  emitMenuUpdated(session.restaurantId);
+  await emitMenuUpdated(session.restaurantId);
   revalidatePath("/admin");
   return { ok: true, isAvailable: updated.isAvailable };
 }
@@ -51,7 +51,7 @@ export async function updateTableStatusAction(
     throw new Error("Table not found in your restaurant");
   }
 
-  emitTableUpdated(session.restaurantId, updated);
+  await emitTableUpdated(session.restaurantId, updated);
   revalidatePath("/admin");
   return { ok: true, status: updated.status };
 }

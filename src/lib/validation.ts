@@ -185,29 +185,7 @@ export const settingsUpdateSchema = z.object({
   defaultDarkMode: z.boolean().optional(),
 });
 
-export const paymentSettleSchema = z.object({
-  tableId: z.string().min(1).optional(),
-  restaurantSlug: z.string().min(1).optional(),
-  tableToken: z.string().min(1).optional(),
-  method: z.enum(["card_terminal", "apple_pay", "google_pay", "upi", "cash", "split", "razorpay"]),
-  tipPercent: z.number().min(0).max(50).optional(),
-  splitCount: z.number().int().min(1).max(12).default(1),
-});
-
-export const createRazorpayOrderSchema = z.object({
-  restaurantSlug: z.string().min(1),
-  tableToken: z.string().min(1),
-  tipPercent: z.number().min(0).max(50).optional(),
-  splitCount: z.number().int().min(1).max(12).default(1),
-});
-
-export const verifyRazorpayPaymentSchema = z.object({
-  restaurantSlug: z.string().min(1),
-  tableToken: z.string().min(1),
-  tipPercent: z.number().min(0).max(50).optional(),
-  splitCount: z.number().int().min(1).max(12).default(1),
-  razorpay_order_id: z.string().optional(),
-  razorpay_payment_id: z.string().optional(),
-  razorpay_signature: z.string().optional(),
-  demoMode: z.boolean().optional(),
+/** Staff-only: records a cash/UPI/card-terminal payment against one served order. */
+export const markPaidSchema = z.object({
+  method: z.enum(["cash", "upi", "card_terminal"]),
 });

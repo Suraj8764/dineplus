@@ -85,7 +85,7 @@ export async function PATCH(req: NextRequest) {
       ).lean(),
     ]);
 
-    emitSettingsUpdated(session.restaurantId, { restaurant, settings });
+    await emitSettingsUpdated(session.restaurantId, { restaurant, settings });
 
     return NextResponse.json({ restaurant, settings });
   } catch (err) {

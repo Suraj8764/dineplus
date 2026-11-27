@@ -16,7 +16,14 @@ for (const [name, entity] of Object.entries(entities)) {
   if ((entity.timestamps !== "none") !== hasTs) issues.push(`timestamps registry=${entity.timestamps} model=${JSON.stringify(opts.timestamps)}`);
   if (opts.timestamps && typeof opts.timestamps === "object") issues.push(`timestamps opts ${JSON.stringify(opts.timestamps)}`);
   for (const [key, meta] of Object.entries(entity.fields) as [string, FieldMeta][]) {
-    const p = schema.path(key) as any;
+    const p = schema.path(key) as {
+      instance: string;
+      isRequired?: boolean | (() => boolean);
+      enumValues?: string[];
+      caster?: { instance?: string };
+      $isSingleNested?: boolean;
+      options?: Record<string, unknown>;
+    } | undefined;
     if (!p) {
       issues.push(`${key}: missing in model`);
       continue;

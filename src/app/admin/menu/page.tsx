@@ -1,46 +1,58 @@
 import { redirect } from "next/navigation";
-import { connectDB } from "@/lib/db";
+import { getStore } from "@/data";
 import { getStaffSession } from "@/lib/auth";
-import { MenuCategory, MenuItem } from "@/models";
+import { isCloudinaryConfigured } from "@/lib/cloudinary";
+import { hasPermission, normalizeRole } from "@/lib/permissions";
+import { getTenantDb } from "@/lib/tenant-db";
 import MenuManager from "@/components/admin/MenuManager";
 
 export const dynamic = "force-dynamic";
 
 export default async function MenuPage() {
   const session = await getStaffSession();
-  if (!session) redirect("/admin/login");
+  if (!session) redirect("/login");
+  if (session.role === "super_admin") redirect("/super-admin");
 
-  await connectDB();
+  const role = normalizeRole(session.role);
+  if (!role || !hasPermission(role, "menu:write")) {
+    if (role === "kitchen") redirect("/kitchen");
+    if (role === "waiter") redirect("/waiter");
+    redirect("/admin");
+  }
 
-  const [categories, items] = await Promise.all([
-    MenuCategory.find({ restaurantId: session.restaurantId }).sort({ sortOrder: 1 }).lean(),
-    MenuItem.find({ restaurantId: session.restaurantId }).sort({ sortOrder: 1 }).lean(),
+  const [db, store] = await Promise.all([getTenantDb(session), getStore()]);
+  const [categories, items, restaurant] = await Promise.all([
+    db.menuCategories.find({}, { sort: { sortOrder: 1 } }),
+    db.menuItems.find({}, { sort: { sortOrder: 1, createdAt: 1 } }),
+    store.restaurants.findById(session.restaurantId, { select: ["currencySymbol"] }),
   ]);
 
-  const plainCategories = (categories as unknown as Record<string, unknown>[]).map((c) => ({
-    _id: String(c._id),
-    name: String(c.name ?? ""),
+  const plainCategories = categories.map((c) => ({
+    _id: c._id,
+    name: c.name ?? "",
     displayOrder: Number(c.sortOrder ?? 0),
     isActive: Boolean(c.isActive ?? true),
   }));
 
-  const plainItems = (items as unknown as Record<string, unknown>[]).map((m) => ({
-    _id: String(m._id),
-    name: String(m.name ?? ""),
-    description: String(m.description ?? ""),
+  const plainItems = items.map((m) => ({
+    _id: m._id,
+    name: m.name ?? "",
+    description: m.description ?? "",
     basePrice: Number(m.price ?? 0),
-    categoryId: String(m.categoryId),
+    categoryId: m.categoryId,
     isAvailable: Boolean(m.isAvailable ?? true),
     isVegetarian: Boolean(m.isVeg ?? false),
     isVegan: Boolean(Array.isArray(m.dietaryTags) && m.dietaryTags.includes("Vegan")),
-    imageUrl: (m.imageUrl as string) ?? undefined,
-    dietaryTags: (m.dietaryTags as string[]) ?? [],
+    imageUrl: m.imageUrl ?? undefined,
+    dietaryTags: m.dietaryTags ?? [],
   }));
 
   return (
     <MenuManager
       categories={plainCategories}
       items={plainItems}
+      cloudinaryConfigured={isCloudinaryConfigured()}
+      currencySymbol={restaurant?.currencySymbol ?? "₹"}
     />
   );
 }
