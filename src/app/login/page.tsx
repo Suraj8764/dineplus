@@ -61,10 +61,10 @@ export default function LoginPage() {
             className="text-2xl font-bold"
             style={{ fontFamily: "var(--font-heading)", color: "var(--stitch-on-surface)" }}
           >
-            Sign In to DinePlus
+            Sign In
           </h1>
           <p className="text-xs mt-1" style={{ color: "var(--stitch-on-surface-variant)" }}>
-            Central platform & restaurant dispatch portal
+            Super Admin &amp; Restaurant Staff Portal
           </p>
         </div>
 
@@ -81,7 +81,7 @@ export default function LoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
-              placeholder="name@domain.com"
+              placeholder="name@restaurant.com"
               className="w-full px-4 py-3 rounded-xl border text-sm outline-none transition-all"
               style={{
                 background: "var(--stitch-surface-container)",
@@ -137,51 +137,6 @@ export default function LoginPage() {
             {loading ? "Authenticating…" : "Sign In"}
           </button>
         </form>
-
-        <div
-          className="mt-6 pt-5 border-t text-xs space-y-2"
-          style={{
-            borderColor: "var(--stitch-outline-variant)",
-            color: "var(--stitch-on-surface-variant)",
-          }}
-        >
-          <p className="font-semibold uppercase tracking-wider text-[11px]" style={{ color: "var(--stitch-primary)" }}>
-            Quick Demo Credentials:
-          </p>
-          <button
-            type="button"
-            onClick={() => {
-              setEmail("superadmin@dineplus.app");
-              setPassword("DinePlus2026!");
-            }}
-            className="w-full text-left p-2 rounded-lg bg-surface-container/60 hover:bg-surface-container transition-colors block"
-          >
-            <span className="font-bold text-on-surface">👑 Platform Owner (Super Admin):</span>
-            <div className="font-mono text-[11px] text-primary">superadmin@dineplus.app</div>
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setEmail("jennifer@copperpanbistro.com");
-              setPassword("CopperPan2026!");
-            }}
-            className="w-full text-left p-2 rounded-lg bg-surface-container/60 hover:bg-surface-container transition-colors block"
-          >
-            <span className="font-bold text-on-surface">🍽️ The Copper Pan Bistro (Owner):</span>
-            <div className="font-mono text-[11px] text-primary">jennifer@copperpanbistro.com</div>
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setEmail("claire@veloute.dining");
-              setPassword("Veloute2026!");
-            }}
-            className="w-full text-left p-2 rounded-lg bg-surface-container/60 hover:bg-surface-container transition-colors block"
-          >
-            <span className="font-bold text-on-surface">🍷 L&apos;Atelier Velouté (Manager):</span>
-            <div className="font-mono text-[11px] text-primary">claire@veloute.dining</div>
-          </button>
-        </div>
       </div>
     </div>
   );

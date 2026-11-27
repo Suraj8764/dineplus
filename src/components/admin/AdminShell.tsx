@@ -94,17 +94,17 @@ function SidebarContent({ session, pathname, setSidebarOpen, handleLogout, loggi
           className="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold shrink-0"
           style={{ background: "var(--stitch-primary)", color: "var(--stitch-on-primary)" }}
         >
-          V
+          {session.restaurantName?.charAt(0)?.toUpperCase() || "R"}
         </div>
         <div className="min-w-0">
           <p
-            className="text-xs font-bold tracking-widest uppercase"
+            className="text-xs font-bold tracking-widest uppercase truncate"
             style={{ color: "var(--stitch-primary)", fontFamily: "var(--font-cinzel)" }}
           >
-            Velouté
+            {session.restaurantName || "Restaurant"}
           </p>
           <p className="text-xs truncate" style={{ color: "var(--stitch-on-surface-variant)" }}>
-            {session.restaurantName}
+            DinePlus OS
           </p>
         </div>
       </div>
